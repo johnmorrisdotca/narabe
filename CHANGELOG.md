@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-06
+
+### Added
+
+- French: the command line (`--lang fr`, or a French environment), in `src/cli-fr.data.ts`, and the replay element's title, buttons, slider and step (`lang="fr"`); the element's words, which were inline, are now one small table, and it reads any `ja-*` or `fr-*` tag. Every French string of the command line is listed in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`. The builder and embed page offer French.
+
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ## [1.4.0] - 2026-11-02
@@ -138,7 +144,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   measures whether a head start settles a game, and the source and its tests
   ship in the package beside the build.
 
-[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.3.1...v1.4.0
 [1.3.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.2.2...v1.3.0
 [1.2.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.2.0...v1.2.1

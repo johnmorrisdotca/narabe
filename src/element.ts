@@ -4,6 +4,30 @@ import { createGame } from "./engine.ts";
 import { replayMoves } from "./rules/record.ts";
 import type { GameSettings, GameState, MoveInput, OpeningChoice } from "./types.ts";
 
+/** The replay's own words: the board's title, its buttons and slider, and the step it is at. */
+const REPLAY_WORDS = {
+  en: {
+    position: "Board position, step {at}",
+    previous: "Previous position",
+    next: "Next position",
+    slider: "Replay step",
+    step: "Step {at} of {of}",
+  },
+  ja: {
+    position: "盤面、{at}手目",
+    previous: "前の局面",
+    next: "次の局面",
+    slider: "棋譜の手順",
+    step: "{of}手中{at}手目",
+  },
+  fr: {
+    position: "Position du plateau, coup {at}",
+    previous: "Position précédente",
+    next: "Position suivante",
+    slider: "Coup de la partie",
+    step: "Coup {at} sur {of}",
+  },
+} as const;
 const ElementBase = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 const isOn = (value: string | null, fallback = true): boolean =>
   value === null ? fallback : !["off", "false", "no", "0"].includes(value.trim().toLowerCase());
@@ -443,11 +467,9 @@ export class NarabeBoard extends ElementBase {
       const state = this.#timeline[at];
       if (state === undefined) throw new RangeError("No position is available.");
       this.#state = state;
-      const ja = (this.getAttribute("lang") ?? this.ownerDocument.documentElement.lang) === "ja";
-      const title =
-        this.getAttribute("label") ??
-        this.#options.draw?.title ??
-        (ja ? `盤面、${at}手目` : `Board position, step ${at}`);
+      const tag = (this.getAttribute("lang") ?? this.ownerDocument.documentElement.lang).toLowerCase();
+      const say = REPLAY_WORDS[tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en"];
+      const title = this.getAttribute("label") ?? this.#options.draw?.title ?? say.position.replace("{at}", String(at));
       const svgText = boardSvg(state, {
         ...this.#options.draw,
         title,
@@ -471,8 +493,8 @@ export class NarabeBoard extends ElementBase {
         previous.type = next.type = "button";
         previous.textContent = "←";
         next.textContent = "→";
-        previous.setAttribute("aria-label", ja ? "前の局面" : "Previous position");
-        next.setAttribute("aria-label", ja ? "次の局面" : "Next position");
+        previous.setAttribute("aria-label", say.previous);
+        next.setAttribute("aria-label", say.next);
         previous.disabled = at === 0;
         next.disabled = at === this.#timeline.length - 1;
         previous.addEventListener("click", () => {
@@ -487,7 +509,7 @@ export class NarabeBoard extends ElementBase {
         slider.min = "0";
         slider.max = String(this.#timeline.length - 1);
         slider.value = String(at);
-        slider.setAttribute("aria-label", ja ? "棋譜の手順" : "Replay step");
+        slider.setAttribute("aria-label", say.slider);
         slider.addEventListener("input", () => {
           const wanted = Number(slider.value);
           this.seek(wanted);
@@ -499,9 +521,7 @@ export class NarabeBoard extends ElementBase {
       const status = doc.createElement("p");
       status.className = "nb-step";
       status.setAttribute("aria-live", "polite");
-      status.textContent = ja
-        ? `${this.#timeline.length - 1}手中${at}手目`
-        : `Step ${at} of ${this.#timeline.length - 1}`;
+      status.textContent = say.step.replace("{at}", String(at)).replace("{of}", String(this.#timeline.length - 1));
       view.append(status);
       this.#options.onChange?.(state);
       const detail = JSON.parse(JSON.stringify({ step: at, steps: this.#timeline.length - 1, state }));

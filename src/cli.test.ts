@@ -90,7 +90,8 @@ describe("the command line", () => {
     expect(runCli(["dance"]).err).toMatch(/“dance” is not a command/);
     expect(runCli(["play", "chess"])).toMatchObject({ code: 1, out: "" });
     expect(runCli(["--bogus", "--lang", "ja"]).err).toMatch(/^narabe: 不明なオプションです: --bogus/);
-    expect(runCli(["games", "--lang", "fr"]).code).toBe(2);
+    expect(runCli(["games", "--lang", "de"]).code).toBe(2);
+    expect(runCli(["--bogus", "--lang", "fr"]).err).toMatch(/^narabe: option inconnue --bogus/);
   });
 
   it("chooses a language: the flag, then the environment, then the system", () => {

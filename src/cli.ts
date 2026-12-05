@@ -1,3 +1,4 @@
+import { CLI_FR } from "./cli-fr.data.ts";
 import { GAME_STATUS, RULE_VARIANT_LIST } from "./constants.ts";
 import {
   canPass,
@@ -55,7 +56,7 @@ export type CliResult = {
 };
 
 /** The languages the command line speaks. */
-export type CliLanguage = "en" | "ja";
+export type CliLanguage = "en" | "ja" | "fr";
 
 /** Every word the command line says, in both languages. `{n}` and the other braces are filled in when shown. */
 export const CLI_STRINGS: Record<CliLanguage, Record<string, string>> = {
@@ -63,7 +64,7 @@ export const CLI_STRINGS: Record<CliLanguage, Record<string, string>> = {
     unknown: "unknown option {part}",
     needs: "{part} needs a value",
     tryHelp: "Try `narabe --help`.",
-    langBad: "--lang takes en or ja",
+    langBad: "--lang takes en, ja or fr",
     seedBad: "--seed takes a whole number from 0 to {most}",
     sizeBad: "{game} is played on boards of {sizes}",
     countBad: "--games takes a whole number from 1 to {most}",
@@ -102,7 +103,7 @@ Options:
       --record      play: print the saved game as JSON, ready for replay
   -j, --json        print JSON
       --stdin       replay: read the saved game from standard input
-      --lang L      en or ja (the environment's language if not given)
+      --lang L      en, ja or fr (the environment's language if not given)
   -h, --help        this help
   -v, --version     the version
 
@@ -117,7 +118,7 @@ Examples:
     unknown: "不明なオプションです: {part}",
     needs: "{part} には値が必要です",
     tryHelp: "`narabe --help` をご覧ください。",
-    langBad: "--lang は en か ja です",
+    langBad: "--lang は en、ja、fr のどれかです",
     seedBad: "--seed は0〜{most}の整数です",
     sizeBad: "{game} の盤は {sizes} です",
     countBad: "--games は1〜{most}の整数です",
@@ -156,7 +157,7 @@ Examples:
       --record      play: 保存データをJSONで表示します（replay にそのまま渡せます）
   -j, --json        JSONで表示します
       --stdin       replay: 標準入力から保存データを読みます
-      --lang L      en か ja（指定しなければ環境の言語）
+      --lang L      en、ja、fr のどれか（指定しなければ環境の言語）
   -h, --help        このヘルプ
   -v, --version     バージョン
 
@@ -167,6 +168,7 @@ Examples:
   narabe simulate reversi --games 200 --seed 1
 `,
   },
+  fr: CLI_FR,
 };
 
 /** Put values into a string's braces: `fillIn("Seat {n}", { n: 3 })` is "Seat 3". A brace with no value is left as it is. */
@@ -174,7 +176,7 @@ function fillIn(template: string, values: Record<string, string | number>): stri
   return template.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
 }
 
-/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, English for anything else. */
+/** The language the command line speaks: `--lang`, or the environment's, or the system's; Japanese for `ja…`, French for `fr…`, English for anything else. */
 export function cliLanguage(
   flag: string | undefined,
   env: Record<string, string | undefined> = {},
@@ -183,7 +185,8 @@ export function cliLanguage(
   const named = [flag, env.LC_ALL, env.LC_MESSAGES, env.LANG].find(
     (value) => value !== undefined && value !== "" && value !== "C" && value !== "POSIX" && !value.startsWith("C."),
   );
-  return (named ?? locale ?? "en").toLowerCase().startsWith("ja") ? "ja" : "en";
+  const tag = (named ?? locale ?? "en").toLowerCase();
+  return tag.startsWith("ja") ? "ja" : tag.startsWith("fr") ? "fr" : "en";
 }
 
 const SEED_MOST = 2_147_483_647;
@@ -392,7 +395,7 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const t = CLI_STRINGS[language] as Record<string, string>;
   const wrong = (message: string): CliResult => ({ code: 2, out: "", err: `narabe: ${message}\n${t.tryHelp}\n` });
   if (asked.wrong !== null) return wrong(fillIn(t[asked.wrong.message] as string, { part: asked.wrong.part }));
-  if (lang !== undefined && lang !== "en" && lang !== "ja") return wrong(t.langBad as string);
+  if (lang !== undefined && lang !== "en" && lang !== "ja" && lang !== "fr") return wrong(t.langBad as string);
   const [command, ...rest] = asked.words;
   if (asked.flags.has("help") || (command === undefined && !asked.flags.has("version")))
     return { code: 0, out: t.usage as string, err: "" };

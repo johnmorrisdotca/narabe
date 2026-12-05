@@ -71,7 +71,7 @@ const options = [
     choices: RULE_VARIANT_LIST,
     control: "select",
     choiceLabels: Object.fromEntries(
-      ["en", "ja"].map((lang) => [
+      ["en", "ja", "fr"].map((lang) => [
         lang,
         Object.fromEntries(GAMES.map((game) => [game.key, lang === "ja" ? game.kanji : game.name])),
       ]),
@@ -145,7 +145,7 @@ const options = [
     "choice",
     ["Language", "Controls and spoken board positions."],
     ["読み上げる言語", "操作ボタンと局面の読み上げに使います。"],
-    { choices: ["en", "ja"] },
+    { choices: ["en", "ja", "fr"] },
   ),
   row(
     "label",

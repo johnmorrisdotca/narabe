@@ -14,12 +14,12 @@
       "gzip": 11883
     },
     "./element": {
-      "minified": 77382,
-      "gzip": 24723
+      "minified": 77798,
+      "gzip": 24886
     },
     "./element/define": {
-      "minified": 77387,
-      "gzip": 24726
+      "minified": 77803,
+      "gzip": 24893
     },
     "./rules/go": {
       "minified": 18834,

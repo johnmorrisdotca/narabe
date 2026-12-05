@@ -11,7 +11,7 @@ open a *Fix a translation* issue with the string's name. `{n}`, `{seed}` and the
 | `unknown` | unknown option {part} | 不明なオプションです: {part} |
 | `needs` | {part} needs a value | {part} には値が必要です |
 | `tryHelp` | Try `narabe --help`. | `narabe --help` をご覧ください。 |
-| `langBad` | --lang takes en or ja | --lang は en か ja です |
+| `langBad` | --lang takes en, ja or fr | --lang は en、ja、fr のどれかです |
 | `seedBad` | --seed takes a whole number from 0 to {most} | --seed は0〜{most}の整数です |
 | `sizeBad` | {game} is played on boards of {sizes} | {game} の盤は {sizes} です |
 | `countBad` | --games takes a whole number from 1 to {most} | --games は1〜{most}の整数です |
@@ -55,7 +55,7 @@ Options:
       --record      play: print the saved game as JSON, ready for replay
   -j, --json        print JSON
       --stdin       replay: read the saved game from standard input
-      --lang L      en or ja (the environment's language if not given)
+      --lang L      en, ja or fr (the environment's language if not given)
   -h, --help        this help
   -v, --version     the version
 
@@ -88,7 +88,7 @@ and in Japanese:
       --record      play: 保存データをJSONで表示します（replay にそのまま渡せます）
   -j, --json        JSONで表示します
       --stdin       replay: 標準入力から保存データを読みます
-      --lang L      en か ja（指定しなければ環境の言語）
+      --lang L      en、ja、fr のどれか（指定しなければ環境の言語）
   -h, --help        このヘルプ
   -v, --version     バージョン
 

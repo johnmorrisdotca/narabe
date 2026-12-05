@@ -248,54 +248,61 @@ describe("the README's command line", () => {
   });
 });
 
-describe("docs/strings-ja.md", () => {
-  const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
-  const keys = Object.keys(CLI_STRINGS.en).filter((key) => key !== "usage");
-  const lines = [
-    "# Narabe's command line, in English and Japanese",
-    "",
-    "Made from `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
-    "The engine itself holds no words for people: names, rules text and pictures belong to the app that shows the games.",
-    "",
-    "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
-    "open a *Fix a translation* issue with the string's name. `{n}`, `{seed}` and the other braces are filled in when shown.",
-    "",
-    "| Name | English | Japanese |",
-    "| --- | --- | --- |",
-    ...keys.map((key) => `| \`${key}\` | ${escapeCell(CLI_STRINGS.en[key])} | ${escapeCell(CLI_STRINGS.ja[key])} |`),
-    "",
-    "## The help",
-    "",
-    "`usage`, in English:",
-    "",
-    "```",
-    CLI_STRINGS.en.usage.trimEnd(),
-    "```",
-    "",
-    "and in Japanese:",
-    "",
-    "```",
-    CLI_STRINGS.ja.usage.trimEnd(),
-    "```",
-    "",
-  ];
-  const made = lines.join("\n");
+for (const [code, name] of [
+  ["ja", "Japanese"],
+  ["fr", "French"],
+]) {
+  describe(`docs/strings-${code}.md`, () => {
+    const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
+    const keys = Object.keys(CLI_STRINGS.en).filter((key) => key !== "usage");
+    const lines = [
+      `# Narabe's command line, in English and ${name}`,
+      "",
+      "Made from `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+      "The engine itself holds no words for people: names, rules text and pictures belong to the app that shows the games.",
+      "",
+      `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
+      "open a *Fix a translation* issue with the string's name. `{n}`, `{seed}` and the other braces are filled in when shown.",
+      "",
+      `| Name | English | ${name} |`,
+      "| --- | --- | --- |",
+      ...keys.map(
+        (key) => `| \`${key}\` | ${escapeCell(CLI_STRINGS.en[key])} | ${escapeCell(CLI_STRINGS[code][key])} |`,
+      ),
+      "",
+      "## The help",
+      "",
+      "`usage`, in English:",
+      "",
+      "```",
+      CLI_STRINGS.en.usage.trimEnd(),
+      "```",
+      "",
+      `and in ${name}:`,
+      "",
+      "```",
+      CLI_STRINGS[code].usage.trimEnd(),
+      "```",
+      "",
+    ];
+    const made = lines.join("\n");
 
-  it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
-  });
+    it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
+      if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+      expect(readFileSync(`docs/strings-${code}.md`, "utf8")).toBe(made);
+    });
 
-  it("has a Japanese line for every English one, and keeps every place to fill in", () => {
-    expect(Object.keys(CLI_STRINGS.ja)).toEqual(Object.keys(CLI_STRINGS.en));
-    const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]))].sort();
-    for (const key of Object.keys(CLI_STRINGS.en)) {
-      expect(CLI_STRINGS.ja[key].trim(), key).not.toBe("");
-      if (!["gameLine"].includes(key)) expect(CLI_STRINGS.ja[key], key).not.toBe(CLI_STRINGS.en[key]);
-      expect(places(CLI_STRINGS.ja[key]), key).toEqual(places(CLI_STRINGS.en[key]));
-    }
+    it(`has a ${name} line for every English one, and keeps every place to fill in`, () => {
+      expect(Object.keys(CLI_STRINGS[code])).toEqual(Object.keys(CLI_STRINGS.en));
+      const places = (text) => [...new Set([...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]))].sort();
+      for (const key of Object.keys(CLI_STRINGS.en)) {
+        expect(CLI_STRINGS[code][key].trim(), key).not.toBe("");
+        if (!["gameLine"].includes(key)) expect(CLI_STRINGS[code][key], key).not.toBe(CLI_STRINGS.en[key]);
+        expect(places(CLI_STRINGS[code][key]), key).toEqual(places(CLI_STRINGS.en[key]));
+      }
+    });
   });
-});
+}
 
 describe("the version", () => {
   it("is package.json's, and the changelog has it", () => {

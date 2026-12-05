@@ -593,7 +593,7 @@ npx @johnmorrisdotca/narabe simulate reversi --games 200 --seed 1 # count how ra
 | `--record` | `play`: prints the saved game as JSON, ready for `replay` |
 | `--stdin` | `replay`: reads the saved game from standard input |
 | `-j`, `--json` | prints JSON |
-| `--lang L` | `en` or `ja` |
+| `--lang L` | `en`, `ja` or `fr` |
 
 The moves are random: this is a way to see the engine work and to check a
 record, not a player. A game of moving pieces need not end under random play,
@@ -790,11 +790,13 @@ shows the games, in its own languages; the names in the table above are the
 ones [Itsutsu](https://itsutsu.com/games) uses, and the demo page has its own
 English and Japanese.
 
-The command line is the one thing here that talks, and it speaks English and
-Japanese (`--lang`, or the environment's language). **The Japanese is not yet
-reviewed by a native reader. Corrections welcome.** Every Japanese string of
-the command line is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md), and there is an
+The command line is the one thing here that talks, and it speaks English,
+Japanese and French (`--lang`, or the environment's language); the replay
+element's few words (its title, buttons and step) are in the same three,
+following its `lang`. **The Japanese and French are not yet reviewed by a
+native reader. Corrections welcome.** Every string of the command line is
+listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and
+[docs/strings-fr.md](./docs/strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)
 for fixing one.
 
@@ -830,6 +832,7 @@ src/
 ├── element-define.ts            # default tag registration
 ├── board.constants.ts    the board's geometry: line directions, star points and column letters
 ├── cli.ts                the command line as a pure function, with its words in English and Japanese
+├── cli-fr.data.ts        the command line's words in French
 ├── constants.ts          the choices a game is made from, and every number the rules use
 ├── draw.ts               the "/draw" entry: a position as one SVG string, drawn the way its game is traditionally drawn
 ├── engine.ts             the engine: create a game, ask what is legal, play a move, pass, forfeit
@@ -1020,7 +1023,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.4.0, adds Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
+The latest release, 1.5.0, adds French to the command line and the replay element; 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
 
 ## Licence
 
