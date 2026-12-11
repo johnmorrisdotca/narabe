@@ -1003,13 +1003,19 @@ Narabe is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types and tests, including the rules checked a second way by the simulator
-pnpm test:demo         # build the demo and tap through it in a real browser
+pnpm check             # Biome, strict types, build, Vitest coverage, packed package and source size
+pnpm test:coverage     # run Vitest and write the V8 coverage report to coverage/
+NARABE_TEST_PORT=8801 pnpm test:demo  # build the demo and run Playwright with axe and screenshots
 pnpm test:cli          # the command line, as a child process
 pnpm test:package      # pack it, install the tarball, and use it as published
 pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
+pnpm site && pnpm docs:site  # build the demo and documentation with Narabe's palette
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```
+
+`pnpm lint` checks formatting and lint rules with Biome, and `pnpm format` applies safe fixes. The Vitest coverage floors are in `vitest.config.ts`. Playwright compares the screenshot baselines in the pinned Linux Chromium environment used by CI and runs axe in Chromium and WebKit.
+
+`pnpm check` では Biome、型チェック、ビルド、Vitest のカバレッジ、パッケージを確認します。Playwright では axe でアクセシビリティを検査し、CI の Linux Chromium でスクリーンショットを比較します。
 
 The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs. [CONTRIBUTING.md](./CONTRIBUTING.md) also says how to add a game.
 

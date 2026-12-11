@@ -2,8 +2,10 @@
 // screen and nothing was complained of. `pnpm test:demo` builds the demo and runs these.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
@@ -13,27 +15,28 @@ const TYPES = {
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".webp": "image/webp",
 };
 
-/** Open the demo (or another page of it), the computers moving at once, and collect anything the page complains of. */
-async function open(page, address = "?lang=en") {
+/** Open a page from the static build and collect anything the page complains of. */
+async function open(page, address = "?lang=en", ready = 'html[data-ready="true"]') {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://narabe.test/**", (route) => {
+  await page.route(`${test.info().project.use.baseURL}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname === "/" ? "index.html" : pathname);
+    const file = join(site, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({
       body: readFileSync(file),
       contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
     });
   });
-  await page.goto(`http://narabe.test/${address}`);
-  if (!address.startsWith("api")) await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
-  else await expect(page.locator("h1")).toBeVisible();
+  await page.goto(`/${address}`);
+  await expect(page.locator(ready)).toBeVisible();
   return errors;
 }
 
@@ -174,7 +177,7 @@ test("every game's Japanese rule and group name is there", async ({ page }) => {
 });
 
 test("the API reference is in the family's frame and links back", async ({ page }) => {
-  const errors = await open(page, "api.html?lang=en");
+  const errors = await open(page, "api.html?lang=en", "h1");
   await expect(page.locator("h1")).toHaveText("Narabe API: every export");
   expect(await page.locator("article[id]").count()).toBeGreaterThan(100);
   await expect(page.locator("#main-createGame")).toBeVisible();
@@ -254,8 +257,48 @@ for (const path of ["/", "/builder.html"]) {
     await expect(docs).toHaveAttribute("href", "docs/index.html");
     await tap(page, '[data-lang="ja"]');
     await tap(page, '[data-say="pageDocs"]');
-    await expect(page).toHaveURL("http://narabe.test/docs/ja/index.html");
+    await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     expect(errors).toEqual([]);
   });
+}
+
+const demoViews = [
+  { name: "game table", address: "?lang=en&game=reversi", ready: "#board svg", screenshot: "game-table.png" },
+  { name: "embed builder", address: "builder.html?lang=en", ready: "#bld-stage svg", screenshot: "embed-builder.png" },
+  {
+    name: "replay viewer",
+    address: `embed/?seed=7&moves=${encodeURIComponent(
+      JSON.stringify([
+        { row: 7, col: 7 },
+        { row: 7, col: 8 },
+      ]),
+    )}`,
+    ready: "narabe-board svg",
+    screenshot: "replay-viewer.png",
+  },
+  { name: "documentation home", address: "docs/index.html", ready: "main h1" },
+];
+
+for (const { name, address, ready, screenshot } of demoViews) {
+  test(`axe checks the ${name}`, async ({ page }) => {
+    await open(page, address, ready);
+    const result = await new AxeBuilder({ page }).analyze();
+    expect(result.violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) }))).toEqual([]);
+  });
+
+  if (screenshot) {
+    test(`the ${name} matches its baseline`, async ({ page }, testInfo) => {
+      test.skip(
+        process.platform !== "linux" || process.arch !== "x64" || testInfo.project.name !== "chromium-desk",
+        "baselines use x64 Linux Chromium",
+      );
+      await page.emulateMedia({ colorScheme: "light" });
+      await open(page, address, ready);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+      });
+      await expect(page).toHaveScreenshot(screenshot, { animations: "disabled" });
+    });
+  }
 }

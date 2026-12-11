@@ -98,9 +98,9 @@ it is a failing test: `createGame(settings)`, the moves through `playMove` or
 ### Commands and rules
 
 ```sh
-pnpm check            # lint, types and tests: the same as CI
+pnpm check            # Biome, types, build, Vitest coverage, packed package and source size
 pnpm site             # builds the demo into ./site
-pnpm test:demo        # the demo, tapped through in a real browser
+NARABE_TEST_PORT=8801 pnpm test:demo  # Playwright, axe and Linux screenshot baselines
 pnpm test:cli         # the command line, as a child process
 pnpm test:package     # packed, installed from the tarball, and used as published
 ```

@@ -41,7 +41,10 @@ ${body}
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
-for (const file of ["family.css", "narabe.css", "page.js", "games.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["narabe.css", "page.js", "games.js"]) cpSync(`demo/${file}`, `site/${file}`);
+// The demo, builder and generated docs all read this palette. Dark mode keeps the family's muted colour.
+const familyCss = readFileSync("demo/family.css", "utf8");
+writeFileSync("site/family.css", `${familyCss.slice(familyCss.indexOf("\n") + 1)}\n:root { --muted: #62675f; }\n`);
 cpSync("dist", "site/dist", { recursive: true });
 
 writeFileSync(

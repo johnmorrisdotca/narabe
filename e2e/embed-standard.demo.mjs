@@ -10,7 +10,7 @@ const moves = [
   { row: 8, col: 7 },
 ];
 async function serve(page) {
-  await page.route("http://narabe.test/**", (route) => {
+  await page.route(`${test.info().project.use.baseURL}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -24,7 +24,7 @@ test("the shared builder covers board and drawing options and every host format"
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await serve(page);
-  await page.goto("http://narabe.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage svg")).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
@@ -38,7 +38,7 @@ test("the shared builder covers board and drawing options and every host format"
 });
 test("the viewer's positions match the engine and every native game draws", async ({ page }) => {
   await serve(page);
-  await page.goto(`http://narabe.test/embed/?moves=${encodeURIComponent(JSON.stringify(moves))}&step=2&size=small`);
+  await page.goto(`/embed/?moves=${encodeURIComponent(JSON.stringify(moves))}&step=2&size=small`);
   await expect(page.locator("svg")).toBeVisible();
   const result = await page.locator("narabe-board").evaluate(async (element) => {
     const { createGame, replayMoves, RULE_VARIANT_LIST } = await import("../dist/index.js");
@@ -58,7 +58,7 @@ test("the viewer's positions match the engine and every native game draws", asyn
 });
 test("buttons, focused arrows and slider keyboard stay on the same replay timeline", async ({ page }) => {
   await serve(page);
-  await page.goto(`http://narabe.test/embed/?moves=${encodeURIComponent(JSON.stringify(moves))}&size=small`);
+  await page.goto(`/embed/?moves=${encodeURIComponent(JSON.stringify(moves))}&size=small`);
   const board = page.locator("narabe-board");
   await expect(board.locator(".nb-step")).toHaveText("Step 3 of 3");
   await board.focus();
@@ -76,7 +76,7 @@ test("buttons, focused arrows and slider keyboard stay on the same replay timeli
 });
 test("custom tags, properties, host state and composed events work in a shadow root", async ({ page }) => {
   await serve(page);
-  await page.goto("http://narabe.test/embed/");
+  await page.goto("/embed/");
   await expect(page.locator("svg")).toBeVisible();
   const result = await page.evaluate(async () => {
     const { defineBoard } = await import("../dist/element.js");
@@ -123,24 +123,25 @@ test("custom tags, properties, host state and composed events work in a shadow r
     style: true,
   });
 });
-test("copied iframe forwards JSON detail and malformed parameters are ignored", async ({ page }) => {
+test("copied iframe forwards JSON detail and malformed parameters are ignored", async ({ page, baseURL }) => {
   await serve(page);
-  await page.goto("http://narabe.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage svg")).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())
-    .replaceAll("https://johnmorrisdotca.github.io/narabe/", "http://narabe.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/narabe/", `${baseURL}/`)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  const article = `http://article.test:${new URL(baseURL).port}/`;
+  await page.route(article, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article);
   await expect(page.frameLocator("iframe").locator("svg")).toBeVisible();
   await expect.poll(() => page.evaluate(() => globalThis.messages.some((m) => m.type === "narabe-load"))).toBe(true);
-  const frame = page.frames().find((f) => f.url().includes("narabe.test/embed/"));
+  const frame = page.frames().find((f) => f.url().startsWith(`${baseURL}/embed/`));
   expect(
     await frame.evaluate(
       () =>
@@ -149,7 +150,7 @@ test("copied iframe forwards JSON detail and malformed parameters are ignored", 
         globalThis.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto("http://narabe.test/embed/?game=__proto__&grid=999&moves=%5Bnull%5D&step=-1&width=Infinity");
+  await page.goto("/embed/?game=__proto__&grid=999&moves=%5Bnull%5D&step=-1&width=Infinity");
   await expect(page.locator("svg")).toBeVisible();
   for (const name of ["game", "grid", "moves", "step", "width"])
     await expect(page.locator("narabe-board")).not.toHaveAttribute(name, /.*/);

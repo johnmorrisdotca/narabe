@@ -1,3 +1,5 @@
 # Agents: narabe
 
 - **Ports.** Only 8800 to 8824 (this repo's block): 8800 demo and dev server, 8801 browser tests, 8802 pictures, 8803 and up for anything else and for worktrees. Nothing here opens a port today: the demo tests and the README pictures serve `site/` to the browser through routes. A server or Playwright run of your own names its port explicitly, inside the block, and never falls back to a tool default. Check `lsof -iTCP:<port> -sTCP:LISTEN` before taking one.
+- **Gate.** Run `pnpm check` for Biome, strict TypeScript, the build, Vitest with V8 coverage, the packed package smoke test and the source size check. Use `pnpm lint` and `pnpm format` for the two Biome commands and `pnpm test:coverage` to inspect coverage. The whole-number floors in `vitest.config.ts` may only rise.
+- **Browser checks.** Run `NARABE_TEST_PORT=8801 pnpm test:demo` for Playwright with axe and screenshots. Use your assigned port when working in a worktree. The public CI demo job uses the versioned Linux Playwright image for visual comparisons.
