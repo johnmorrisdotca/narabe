@@ -12,7 +12,6 @@
       "!**/*.data.ts",
       "!**/tsconfig*.json",
       "!demo/family.css",
-      "!demo/builder.html",
       "!e2e/docs-site.demo.mjs",
       "!scripts/api.mjs",
       "!scripts/biome-family.json",
@@ -26,8 +25,6 @@
       "!scripts/release-notes.mjs",
       "!**/api.test.js",
       "!**/docs-site.test.js",
-      "!**/embed-day.ts",
-      "!**/embed-day.test.ts",
       "!**/family.test.js",
       "!**/readme.test.js"
     ]
