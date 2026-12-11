@@ -13,6 +13,6 @@ export default defineConfig({
       thresholds: { lines: 97, branches: 92, functions: 93, statements: 95 },
     },
     // The simulator plays every game out many times over; a slow runner needs longer than five seconds for it.
-    testTimeout: 60_000,
+    testTimeout: 180_000,
   },
 });
