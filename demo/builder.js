@@ -221,7 +221,11 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     if (parseEmbedMoves(settings.moves ?? null) === null) {
       note.textContent = say("badMoves");
-      return { destroy() {} };
+      return {
+        destroy() {
+          // A rejected record never mounted a board.
+        },
+      };
     }
     const board = globalThis.document.createElement("narabe-board");
     for (const [name, value] of attrs) board.setAttribute(name, value);

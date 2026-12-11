@@ -1,4 +1,79 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"]
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.html",
+      "!**/*.yml",
+      "!**/*.yaml",
+      "!docs",
+      "!**/*.data.ts",
+      "!**/tsconfig*.json",
+      "!demo/family.css",
+      "!demo/builder.html",
+      "!e2e/docs-site.demo.mjs",
+      "!scripts/api.mjs",
+      "!scripts/biome-family.json",
+      "!scripts/check-readme-examples.mjs",
+      "!scripts/docs-site.mjs",
+      "!scripts/docs.mjs",
+      "!scripts/family-readme.mjs",
+      "!scripts/family-template.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!**/api.test.js",
+      "!**/docs-site.test.js",
+      "!**/embed-day.ts",
+      "!**/embed-day.test.ts",
+      "!**/family.test.js",
+      "!**/readme.test.js"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "globals": ["familyLanguage"]
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "domains": {
+      "react": "recommended"
+    },
+    "rules": {
+      "complexity": {
+        "noImportantStyles": "off"
+      },
+      "correctness": {
+        "noUnusedImports": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      }
+    }
+  }
 }
