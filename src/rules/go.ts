@@ -129,8 +129,10 @@ export function applyGoMove(
 /**
  * Whether `stone` may play `point`: on the board, empty, not suicide, and
  * not the one point the simple ko rule forbids retaking this move —
- * exactly the point a single-stone capture just vacated, so the immediate
- * recapture cannot instantly restore the position it broke. Any other move
+ * exactly the point a single-stone capture just vacated, when the stone
+ * that took it stands alone with that point its only liberty, so the
+ * immediate recapture cannot instantly restore the position it broke. A
+ * snapback, which takes back more than one stone, is legal. Any other move
  * lifts the restriction; it is not the whole of positional superko, but it
  * is the actual rule most rule sets call "simple ko".
  *
@@ -304,8 +306,8 @@ export function areaWinner(board: Cell[], size: number, komi: number): Stone {
 
 /**
  * Plays a stone at `point`, already known legal: captures whatever it takes,
- * sets a fresh ko point when that capture was exactly one stone (and clears
- * it otherwise), and passes the turn — Go has no further move of its own to
+ * sets a fresh ko point when one lone stone took exactly one stone and can
+ * itself be retaken at once (and clears it otherwise), and passes the turn — Go has no further move of its own to
  * settle, unlike the twist games or a piece game's line.
  *
  * @param state - The current immutable game position.
@@ -328,6 +330,8 @@ export function playGoMove(state: GameState, point: Point): GameState {
 
   const move: Move = { ...point, stone: toPlay, kind: MOVE_KINDS.place, koPointBefore: koPoint };
   if (result.captured.length > 0) move.captured = result.captured;
+  const own = groupAt(result.board, settings.size, point);
+  const isKo = result.captured.length === 1 && own.stones.length === 1 && own.liberties.size === 1;
   const captures = {
     ...state.captures,
     [toPlay]: state.captures[toPlay] + result.captured.length,
@@ -338,7 +342,7 @@ export function playGoMove(state: GameState, point: Point): GameState {
     board: result.board,
     moves: [...state.moves, move],
     captures,
-    koPoint: result.captured.length === 1 ? result.captured[0] : null,
+    koPoint: isKo ? result.captured[0] : null,
     toPlay: otherStone(toPlay),
   });
 }

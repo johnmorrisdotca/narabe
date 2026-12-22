@@ -12,6 +12,12 @@ All notable changes to this project are written here. The format follows
 
 - A game catalogue with English, Japanese and French rule tags, searchable through `findGames` and `narabe games [query]`, with counts by tag. Rules and play results are unchanged.
 
+## [1.5.1] - 2026-12-23
+
+### Fixed
+
+- Go allows a snapback. Any capture of one stone used to forbid the recapture; now only a true ko does, where the capturing stone stands alone with the captured point its only liberty.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added
@@ -151,7 +157,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   ship in the package beside the build.
 
 [Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.0...HEAD
-[1.6.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...v1.6.0
+[1.6.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...v1.6.0
+[1.5.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.3.1...v1.4.0
 [1.3.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.2.2...v1.3.0

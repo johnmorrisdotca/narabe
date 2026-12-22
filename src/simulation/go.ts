@@ -59,8 +59,8 @@ function groupByHand(board: readonly Cell[], size: number, from: Point): { stone
 /**
  * What must hold after a Go move: the enemy groups a hand-rolled liberty
  * count says have none left are gone, nothing else changed, the mover's own
- * group breathes, and the ko point is set exactly when the capture was a
- * single stone.
+ * group breathes, and the ko point is set exactly when one lone stone took a
+ * single stone and that point is its only liberty.
  */
 export function checkGoMove(before: GameState, after: GameState, played: Point, where: string) {
   const size = after.settings.size;
@@ -98,8 +98,8 @@ export function checkGoMove(before: GameState, after: GameState, played: Point, 
     `${where}: the played stone's group has no liberty — suicide should have been refused`,
   ).toBeGreaterThan(0);
 
-  if (capturedByHand.size === 1) {
-    expect(after.koPoint, `${where}: a single-stone capture did not set a ko point`).toEqual(
+  if (capturedByHand.size === 1 && ownGroup.stones.length === 1 && ownGroup.liberties === 1) {
+    expect(after.koPoint, `${where}: a lone stone's single-stone capture did not set a ko point`).toEqual(
       [...capturedByHand.values()][0],
     );
   } else {
