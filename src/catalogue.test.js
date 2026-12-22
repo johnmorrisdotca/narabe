@@ -21,7 +21,7 @@ describe("the game catalogue", () => {
     expect(tagsById.size).toBe(TAGS.length);
     for (const tag of TAGS) {
       expect(tag.id).toMatch(/^[a-z]+(?:-[a-z]+)*$/);
-      expect(tag.reading).toMatch(/^\p{Script=Hiragana}+$/u);
+      expect(tag.reading).toMatch(/^[\p{Script=Hiragana}ー]+$/u);
       for (const locale of ["en", "ja", "fr"]) {
         expect(tag[locale].trim()).not.toBe("");
         expect(tag.search[locale].length).toBeGreaterThan(0);

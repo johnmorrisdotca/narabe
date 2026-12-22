@@ -110,10 +110,10 @@ and in Japanese:
 | `five-in-a-row` | Five in a row | 五目並べ系 (ごもくならべけい) | gomoku, five in a line | 五目並べ, ごもくならべ |
 | `flipping` | Flipping | 駒を裏返す (こまをうらがえす) | disc flipping, flip discs | ひっくり返す |
 | `jumping-capture` | Jumping capture | 飛び越えて駒を取る (とびこえてこまをとる) | capture by jumping, jump captures | 飛び越しで取る |
-| `misere` | Misère | 逆ルール (ぎゃくるうる) | misère games, giveaway | 逆の勝ち方, ぎゃくルール |
+| `misere` | Misère | 逆ルール (ぎゃくるーる) | misère games, giveaway | 逆の勝ち方, ぎゃくルール |
 | `movement` | Movement | 駒を動かす (こまをうごかす) | moving pieces, piece movement | 駒の移動 |
 | `obstacles` | Obstacles | 障害物 (しょうがいぶつ) | obstacle, blocked squares, rocks | じゃまなマス |
 | `opening-protocol` | Opening protocol | 最初の手の決まり (さいしょのてのきまり) | opening protocols, opening rules, set openings | 初手のルール |
-| `race` | Race | 先にゴールを目指す (さきにごおるをめざす) | race games, racing | 駒の競走 |
+| `race` | Race | 先にゴールを目指す (さきにごーるをめざす) | race games, racing | 駒の競走 |
 | `territory` | Territory | 陣取り (じんとり) | territory games, area scoring | 陣取りゲーム |
 | `wraparound` | Wraparound | 盤の端がつながる (ばんのはしがつながる) | wrap around, toroidal, cylindrical | 端と端がつながる |

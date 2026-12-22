@@ -62,7 +62,7 @@ const TAG_DEFINITIONS = [
     en: "Misère",
     ja: "逆ルール",
     fr: "Misère",
-    reading: "ぎゃくるうる",
+    reading: "ぎゃくるーる",
     search: { en: ["misère games", "giveaway"], ja: ["逆の勝ち方", "ぎゃくルール"], fr: ["jeux de misère", "règles inversées"] },
   },
   {
@@ -94,7 +94,7 @@ const TAG_DEFINITIONS = [
     en: "Race",
     ja: "先にゴールを目指す",
     fr: "Course",
-    reading: "さきにごおるをめざす",
+    reading: "さきにごーるをめざす",
     parent: "movement",
     search: { en: ["race games", "racing"], ja: ["駒の競走"], fr: ["jeux de course", "courses"] },
   },
