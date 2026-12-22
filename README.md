@@ -569,6 +569,27 @@ The engine holds no names or rules text, on purpose: those belong to the app
 that shows the games, in its own words and languages. The names above are the
 ones [Itsutsu](https://itsutsu.com/games) uses.
 
+### Find games by kind
+
+The game catalogue lists each variant's ID, board sizes and rule tags. Search
+uses tag IDs, names, readings and search terms in English, Japanese and French.
+Each game's tags include their broader tags, so a game with jumping captures
+also appears under capture.
+
+```ts
+import { facets, findGames, TAGS } from "@johnmorrisdotca/narabe/catalogue";
+
+console.log(findGames("territory games").map(({ variant }) => variant)); // ["go"]
+console.log(findGames({ tag: ["territory", "connection"], size: 13 }).map(({ variant }) => variant)); // ["hex", "go"]
+console.log(facets({ tag: "jumping-capture" }).tags.capture); // 6
+console.log(TAGS.find(({ id }) => id === "territory")?.en); // "Territory"
+```
+
+`GAME_CATALOGUE` gives the full list in the same order as `RULE_VARIANT_LIST`.
+`findGames()` takes text or a filter with `text`, `tag` and `size`. A list of
+tags matches any of them. `facets(query).tags` counts the matching games once
+per tag. The command line takes the same search words in `narabe games [query]`.
+
 ## The command line
 
 ```sh
@@ -582,7 +603,7 @@ npx @johnmorrisdotca/narabe simulate reversi --games 200 --seed 1 # count how ra
 
 | Command or option | What it does |
 | --- | --- |
-| `games` | lists every game with the boards it is played on and the one it opens on |
+| `games [query]` | lists game IDs, board sizes and default boards, with optional search by tag or game ID |
 | `board <game>` | prints the starting position as text: X for Black, O for White, `#` for a sealed square |
 | `play <game>` | random play to the end, or until it is called off; prints the position and the result |
 | `replay <file>` | reads a saved game back through the engine, from a file or from `--stdin`; exits 1 if the engine cannot play it out |
@@ -790,11 +811,11 @@ shows the games, in its own languages; the names in the table above are the
 ones [Itsutsu](https://itsutsu.com/games) uses, and the demo page has its own
 English and Japanese.
 
-The command line is the one thing here that talks, and it speaks English,
+The command line speaks English,
 Japanese and French (`--lang`, or the environment's language); the replay
 element's few words (its title, buttons and step) are in the same three,
 following its `lang`. **The Japanese and French are not yet reviewed by a
-native reader. Corrections welcome.** Every string of the command line is
+native reader. Corrections welcome.** The command-line strings and game tags are
 listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and
 [docs/strings-fr.md](./docs/strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)
@@ -831,11 +852,13 @@ src/
 ├── element.ts                   # board-position and replay embed
 ├── element-define.ts            # default tag registration
 ├── board.constants.ts    the board's geometry: line directions, star points and column letters
+├── catalogue.ts          the "/catalogue" entry with game tags, search and counts
 ├── cli.ts                the command line as a pure function, with its words in English and Japanese
 ├── cli-fr.data.ts        the command line's words in French
 ├── constants.ts          the choices a game is made from, and every number the rules use
 ├── draw.ts               the "/draw" entry: a position as one SVG string, drawn the way its game is traditionally drawn
 ├── engine.ts             the engine: create a game, ask what is legal, play a move, pass, forfeit
+├── gameTags.data.ts      game tag labels, readings and search terms in English, Japanese and French
 ├── index.ts              the main entry: the engine, the variants table, notation, replay and everything the rules modules export
 ├── length.ts             how long a game can get, and what stops one that would never end
 ├── notation.ts           points written as column letters and row numbers, and read back
@@ -1029,7 +1052,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.5.1, lets Go play a snapback; 1.5.0 added French to the command line and the replay element, and 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
+The latest release, 1.6.0, adds a tagged game catalogue that can be searched by name or kind; 1.5.1 let Go play a snapback; 1.5.0 added French to the command line and the replay element; 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
 
 ## Licence
 

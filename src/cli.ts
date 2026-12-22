@@ -1,3 +1,4 @@
+import { findGames } from "./catalogue.ts";
 import { CLI_FR } from "./cli-fr.data.ts";
 import { GAME_STATUS, RULE_VARIANT_LIST } from "./constants.ts";
 import {
@@ -90,7 +91,7 @@ One rules engine for the abstract board games. The engine makes every move
 and decides every result; nothing here plays well, moves are random.
 
 Commands:
-  games                  every game, with the boards it is played on
+  games [query]          list games and their boards, optionally by tag or game ID
   board <game>           the starting position, as text
   play <game>            random play to the end (or until it is called off)
   replay <file>          read a saved game back through the engine (or --stdin)
@@ -144,7 +145,7 @@ Examples:
 ここでの手はランダムで、上手に打つものではありません。
 
 コマンド:
-  games                  すべてのゲームと、遊べる盤の大きさ
+  games [query]          ゲームと盤の大きさの一覧（タグやゲームIDで検索できます）
   board <ゲーム>         初期の盤面をテキストで表示します
   play <ゲーム>          ランダムな手で最後まで（または打ち切るまで）遊びます
   replay <ファイル>      保存したゲームをエンジンで再現します（--stdin でも可）
@@ -406,7 +407,11 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const who = (stone: "black" | "white" | null) => (stone === null ? "" : (t[stone] as string));
 
   if (command === "games") {
-    const games = RULE_VARIANT_LIST.map((key) => ({ game: key, sizes: boardSizesFor(key), size: usualBoard(key) }));
+    const games = findGames(rest.join(" ")).map(({ variant, sizes }) => ({
+      game: variant,
+      sizes,
+      size: usualBoard(variant),
+    }));
     if (json) return { code: 0, out: print({ games }), err: "" };
     const wide = Math.max(...RULE_VARIANT_LIST.map((key) => key.length));
     return {

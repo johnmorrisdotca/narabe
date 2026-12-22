@@ -1,6 +1,6 @@
-# Narabe's command line, in English and Japanese
+# Narabe's command line and game tags, in English and Japanese
 
-Made from `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/cli.ts` and `src/gameTags.data.ts` by `pnpm docs:make`; a test checks this list against the source.
 The engine itself holds no words for people: names, rules text and pictures belong to the app that shows the games.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
@@ -42,7 +42,7 @@ One rules engine for the abstract board games. The engine makes every move
 and decides every result; nothing here plays well, moves are random.
 
 Commands:
-  games                  every game, with the boards it is played on
+  games [query]          list games and their boards, optionally by tag or game ID
   board <game>           the starting position, as text
   play <game>            random play to the end (or until it is called off)
   replay <file>          read a saved game back through the engine (or --stdin)
@@ -75,7 +75,7 @@ and in Japanese:
 ここでの手はランダムで、上手に打つものではありません。
 
 コマンド:
-  games                  すべてのゲームと、遊べる盤の大きさ
+  games [query]          ゲームと盤の大きさの一覧（タグやゲームIDで検索できます）
   board <ゲーム>         初期の盤面をテキストで表示します
   play <ゲーム>          ランダムな手で最後まで（または打ち切るまで）遊びます
   replay <ファイル>      保存したゲームをエンジンで再現します（--stdin でも可）
@@ -98,3 +98,22 @@ and in Japanese:
   narabe play hex --size 11 --seed 7 --record > hex.json && narabe replay hex.json
   narabe simulate reversi --games 200 --seed 1
 ```
+
+## Game tags
+
+| ID | English | Japanese | English search terms | Japanese search terms |
+| --- | --- | --- | --- | --- |
+| `alignment` | Alignment | 駒を並べる (こまをならべる) | line games, in a row | 並べる |
+| `capture` | Capture | 駒を取る (こまをとる) | captures, capturing pieces | 駒取り |
+| `connection` | Connection | 駒をつなぐ (こまをつなぐ) | connection games, joining pieces | つなげる |
+| `drop` | Drop | 落とし (おとし) | drop games, gravity | 落下 |
+| `five-in-a-row` | Five in a row | 五目並べ系 (ごもくならべけい) | gomoku, five in a line | 五目並べ, ごもくならべ |
+| `flipping` | Flipping | 駒を裏返す (こまをうらがえす) | disc flipping, flip discs | ひっくり返す |
+| `jumping-capture` | Jumping capture | 飛び越えて駒を取る (とびこえてこまをとる) | capture by jumping, jump captures | 飛び越しで取る |
+| `misere` | Misère | 逆ルール (ぎゃくるーる) | misère games, giveaway | 逆の勝ち方, ぎゃくルール |
+| `movement` | Movement | 駒を動かす (こまをうごかす) | moving pieces, piece movement | 駒の移動 |
+| `obstacles` | Obstacles | 障害物 (しょうがいぶつ) | obstacle, blocked squares, rocks | じゃまなマス |
+| `opening-protocol` | Opening protocol | 最初の手の決まり (さいしょのてのきまり) | opening protocols, opening rules, set openings | 初手のルール |
+| `race` | Race | 先にゴールを目指す (さきにごーるをめざす) | race games, racing | 駒の競走 |
+| `territory` | Territory | 陣取り (じんとり) | territory games, area scoring | 陣取りゲーム |
+| `wraparound` | Wraparound | 盤の端がつながる (ばんのはしがつながる) | wrap around, toroidal, cylindrical | 端と端がつながる |

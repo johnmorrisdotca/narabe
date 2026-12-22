@@ -6,6 +6,7 @@ import process from "node:process";
 
 import { describe, expect, it } from "vitest";
 
+import { TAGS } from "./catalogue.ts";
 import { CLI_STRINGS, runCli } from "./cli.ts";
 import * as draw from "./draw.ts";
 import * as narabe from "./index.ts";
@@ -256,9 +257,9 @@ for (const [code, name] of [
     const escapeCell = (text) => text.replaceAll("|", "\\|").replaceAll("\n", "<br>");
     const keys = Object.keys(CLI_STRINGS.en).filter((key) => key !== "usage");
     const lines = [
-      `# Narabe's command line, in English and ${name}`,
+      `# Narabe's command line and game tags, in English and ${name}`,
       "",
-      "Made from `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+      "Made from `src/cli.ts` and `src/gameTags.data.ts` by `pnpm docs:make`; a test checks this list against the source.",
       "The engine itself holds no words for people: names, rules text and pictures belong to the app that shows the games.",
       "",
       `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
@@ -283,6 +284,15 @@ for (const [code, name] of [
       "```",
       CLI_STRINGS[code].usage.trimEnd(),
       "```",
+      "",
+      "## Game tags",
+      "",
+      `| ID | English | ${name} | English search terms | ${name} search terms |`,
+      "| --- | --- | --- | --- | --- |",
+      ...TAGS.map((tag) => {
+        const label = code === "ja" ? `${tag.ja} (${tag.reading})` : tag.fr;
+        return `| \`${tag.id}\` | ${tag.en} | ${label} | ${tag.search.en.join(", ")} | ${tag.search[code].join(", ")} |`;
+      }),
       "",
     ];
     const made = lines.join("\n");

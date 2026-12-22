@@ -6,6 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-22
+
+### Added
+
+- A game catalogue with English, Japanese and French rule tags, searchable through `findGames` and `narabe games [query]`, with counts by tag. Rules and play results are unchanged.
+
 ## [1.5.1] - 2026-12-23
 
 ### Fixed
@@ -150,7 +156,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   measures whether a head start settles a game, and the source and its tests
   ship in the package beside the build.
 
-[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.3.1...v1.4.0

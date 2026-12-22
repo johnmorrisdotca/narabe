@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/narabe",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Narabe \u4e26\u3079 \u2014 Board game rules engine: gomoku, Reversi, Go, checkers: fifty-two abstract games, immutable moves, replay, SVG boards and React. Pure TypeScript, zero dependencies.",
   "keywords": [
     "abstract-board-games",
@@ -100,6 +100,11 @@
       "types": "./dist/draw.d.ts",
       "import": "./dist/draw.js",
       "default": "./dist/draw.js"
+    },
+    "./catalogue": {
+      "types": "./dist/catalogue.d.ts",
+      "import": "./dist/catalogue.js",
+      "default": "./dist/catalogue.js"
     },
     "./*": {
       "types": "./dist/*.d.ts",
