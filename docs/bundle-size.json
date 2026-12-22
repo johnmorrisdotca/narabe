@@ -13,6 +13,10 @@
       "minified": 36453,
       "gzip": 11883
     },
+    "./catalogue": {
+      "minified": 17114,
+      "gzip": 5394
+    },
     "./element": {
       "minified": 77798,
       "gzip": 24886

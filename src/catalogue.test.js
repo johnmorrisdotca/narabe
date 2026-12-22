@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GAMES } from "../demo/games.js";
 import { facets, findGames, GAME_CATALOGUE, TAGS } from "./catalogue.ts";
 import { runCli } from "./cli.ts";
-import { boardSizesFor, createGame, RULE_VARIANT_LIST } from "./index.ts";
+import { boardSizesFor, createGame, defaultBoardFor, RULE_VARIANT_LIST } from "./index.ts";
 
 const variants = (games) => games.map(({ variant }) => variant);
 const tagsById = new Map(TAGS.map((tag) => [tag.id, tag]));
@@ -13,7 +13,7 @@ describe("the game catalogue", () => {
     expect(GAMES.map(({ key }) => key).sort()).toEqual([...RULE_VARIANT_LIST].sort());
     for (const { variant, sizes, defaultSize } of GAME_CATALOGUE) {
       expect(sizes, variant).toEqual(boardSizesFor(variant));
-      expect(defaultSize, variant).toBe(createGame({ variant }, 0).settings.size);
+      expect(defaultSize, variant).toBe(defaultBoardFor(variant));
     }
   });
 
@@ -104,6 +104,7 @@ describe("finding games by kind", () => {
     expect(all.code).toBe(0);
     const { games } = JSON.parse(all.out);
     expect(games.map(({ game }) => game)).toEqual(RULE_VARIANT_LIST);
+    for (const { game, size } of games) expect(size, game).toBe(createGame({ variant: game }, 0).settings.size);
     expect(games).toContainEqual({ game: "go", sizes: [9, 13, 19], size: 19 });
     expect(JSON.parse(run("territory", "games").out).games).toEqual([{ game: "go", sizes: [9, 13, 19], size: 19 }]);
     expect(JSON.parse(run("五目並べ系", "--lang", "fr").out).games[0].game).toBe("freestyle");

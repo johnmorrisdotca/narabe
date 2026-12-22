@@ -407,10 +407,10 @@ export function runCli(args: readonly string[], around: CliSurroundings = {}): C
   const who = (stone: "black" | "white" | null) => (stone === null ? "" : (t[stone] as string));
 
   if (command === "games") {
-    const games = findGames(rest.join(" ")).map(({ variant, sizes, defaultSize }) => ({
+    const games = findGames(rest.join(" ")).map(({ variant, sizes }) => ({
       game: variant,
       sizes,
-      size: defaultSize,
+      size: usualBoard(variant),
     }));
     if (json) return { code: 0, out: print({ games }), err: "" };
     const wide = Math.max(...RULE_VARIANT_LIST.map((key) => key.length));
