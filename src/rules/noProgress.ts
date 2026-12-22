@@ -142,7 +142,7 @@ export const NO_PROGRESS_RULES: Partial<Record<RuleVariant, NoProgressRule>> = {
   [RULE_VARIANTS.linesOfAction]: { plies: 200, measure: PROGRESS_MEASURES.milling },
   /*
    * Chinese Checkers is a race like Halma, and its stall is Halma's: a draw by
-   * the no-progress rule, said in the same words (John, 2026-09-15).
+   * the no-progress rule, said in the same words (the owner, 2026-09-15).
    *
    * It was left out until its star camps were wired in, because the rule was
    * reading an empty camp for them and would have drawn every game for a

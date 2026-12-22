@@ -7,7 +7,7 @@ import { otherStone } from "./board.ts";
 /**
  * The pass nobody should have to click for.
  *
- * John, on Othello: "when you CANNOT make a move… probably don't need to wait
+ * The owner, on Othello: "when you CANNOT make a move… probably don't need to wait
  * for the player to skip. we skip for him I presume." The flipping games always
  * did — `playFlip` hands the turn straight back when the other colour has
  * nowhere to go — but every other game with a forced pass stopped and waited:

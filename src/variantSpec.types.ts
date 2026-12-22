@@ -77,7 +77,7 @@ export type VariantSpec = {
    * Board sizes this game is played on, or null for the standard list.
    *
    * IN NUMERICAL ORDER, ALWAYS, because that is the order they are drawn in —
-   * John, 2026-09-21: "the order of the Boards, on all pages should be
+   * The owner, 2026-09-21: "the order of the Boards, on all pages should be
    * numerical." They used to be written default-first, which put Halma at 16,
    * 10, 8 and Honeycomb at 11, 7, 9, 13 in every picker on the site.
    */

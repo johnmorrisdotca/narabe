@@ -309,7 +309,7 @@ describe("a stalled game names the rule that drew it", () => {
 
   it("names the no-progress rule for a stalled Chinese Checkers game, as it does for Halma", () => {
     /*
-     * John, 2026-09-15: a stalled Chinese Checkers game is a draw by the
+     * The owner, 2026-09-15: a stalled Chinese Checkers game is a draw by the
      * no-progress rule, in Halma's words. It used to be the one game whose
      * stall said it "could not be finished"; all 50 measured bot games were
      * won, so it can be.

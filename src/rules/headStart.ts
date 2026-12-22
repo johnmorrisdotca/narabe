@@ -19,7 +19,7 @@ import { leavesNoStone } from "./stoneless.ts";
 
 /*
  * A HEAD START: what a stronger player gives a weaker one so the game is worth
- * playing — John's "Free moves + traditional".
+ * playing — the owner's "Free moves + traditional".
  *
  * Two parts, and a game may carry either or both. Free turns are for every
  * game: the colour given them plays its first turns with nothing between, and

@@ -5,7 +5,7 @@ import { VARIANT_SPECS } from "./variantSpecs.ts";
 /**
  * How long a game can get, and whether anything stops it.
  *
- * John's question is about cost rather than patience: a game that never ends
+ * The owner's question is about cost rather than patience: a game that never ends
  * is a row written to, read and drawn for ever. The answer is not the same for
  * every game here, and the difference is mechanical rather than a matter of
  * degree.

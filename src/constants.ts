@@ -508,7 +508,7 @@ export const NO_HANDICAP: Handicap = {
  */
 export const NO_HEAD_START: HeadStart = { stone: null, freeTurns: 0, traditional: 0 };
 
-/** The free turns a head start may give, none included. John chose one to three.
+/** The free turns a head start may give, none included. The owner chose one to three.
  *
  * @example
  * ```ts
