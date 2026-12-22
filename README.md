@@ -202,7 +202,7 @@ Each picture is a real board drawn by the package's `boardSvg`, taken from [the 
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/twist-five-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/twist-five-desk-light.webp" alt="Twist Five on a six by six board cut by thick lines into four quadrants: a few black and white stones, one marked as the last, and the quadrant lines showing which quarters turn." width="300">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/twist-five-desk-light.webp" alt="Twist Five on a six by six board cut by thick lines into four quadrants: a few black and white stones, one marked as the last." width="300">
 </picture>
 <br><em><strong>Twist Five</strong>: place a stone, then turn one quarter of the board.</em><br><em><strong>Twist Five</strong>は石を置いてから、盤の4分の1を回します。</em>
 </td>
