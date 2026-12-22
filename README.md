@@ -1029,7 +1029,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.5.0, adds French to the command line and the replay element; 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
+The latest release, 1.5.1, lets Go play a snapback; 1.5.0 added French to the command line and the replay element, and 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
 
 ## Licence
 

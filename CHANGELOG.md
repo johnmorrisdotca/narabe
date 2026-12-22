@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-23
+
 ### Fixed
 
 - Go allows a snapback. Any capture of one stone used to forbid the recapture; now only a true ko does, where the capturing stone stands alone with the captured point its only liberty.
@@ -148,7 +150,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   measures whether a head start settles a game, and the source and its tests
   ship in the package beside the build.
 
-[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.3.1...v1.4.0
 [1.3.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.2.2...v1.3.0
