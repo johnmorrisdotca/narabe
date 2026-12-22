@@ -252,9 +252,8 @@ describe("a game that cannot be drawn is given no length", () => {
 
 describe("a board too small to need a length", () => {
   /*
-   * The owner's objection, and he is right: a 3×3 board holds nine points and is
-   * finished in nine moves, so "half the board" is four. Ending a game of
-   * noughts and crosses after four moves is not a rule anybody would want.
+   * Noughts and crosses has nine points. A half-board limit would stop it at
+   * four moves, before the board can fill.
    * The length is for a board two careful players can fail to resolve, and
    * that starts at nine by nine.
    */

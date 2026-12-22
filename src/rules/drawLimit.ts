@@ -56,9 +56,8 @@ export function canBeDrawn(settings: GameSettings): boolean {
 /**
  * Whether the board is big enough for a length to mean anything.
  *
- * A small board resolves on its own before any share of it has been played.
- * Ending a game of noughts and crosses after four moves is not a rule anybody
- * would want; it is this setting misapplied.
+ * Small boards can resolve in a few moves. A half-board limit would cut
+ * noughts and crosses short after four moves.
  */
 export function bigEnoughForLength(settings: GameSettings): boolean {
   return settings.size * settings.size >= DRAW_LIMIT_MIN_POINTS;
