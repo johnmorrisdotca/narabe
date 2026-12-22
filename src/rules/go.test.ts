@@ -104,6 +104,42 @@ describe("go", () => {
     expect(elsewhere.koPoint).toBeNull();
   });
 
+  it("allows a snapback, which takes back more than the one stone just lost", () => {
+    const size = 9;
+    const board = new Array(size * size).fill(null);
+    // White's lone corner stone has one liberty left, and taking it leaves
+    // black's three stones with only the corner to breathe through.
+    board[0] = STONES.white;
+    board[size] = STONES.black;
+    board[size + 1] = STONES.black;
+    board[2] = STONES.white;
+    board[size + 2] = STONES.white;
+    board[2 * size] = STONES.white;
+    board[2 * size + 1] = STONES.white;
+    const game: GameState = { ...createGame({ variant: "go", size }), board, toPlay: STONES.black };
+
+    const taken = playMove(game, p(0, 1));
+    expect(taken.captures.black).toBe(1);
+    expect(taken.koPoint).toBeNull();
+
+    const snapped = playMove(taken, p(0, 0));
+    expect(snapped.captures.white).toBe(3);
+    expect(snapped.board[0]).toBe(STONES.white);
+    expect([snapped.board[1], snapped.board[size], snapped.board[size + 1]]).toEqual([null, null, null]);
+  });
+
+  it("sets no ko point when the stone that captured has another liberty", () => {
+    const size = 9;
+    const board = new Array(size * size).fill(null);
+    board[0] = STONES.white;
+    board[size] = STONES.black;
+    const game: GameState = { ...createGame({ variant: "go", size }), board, toPlay: STONES.black };
+
+    const taken = playMove(game, p(0, 1));
+    expect(taken.captures.black).toBe(1);
+    expect(taken.koPoint).toBeNull();
+  });
+
   it("ends the game on two passes in a row and scores by area", () => {
     // Black owns the whole board; white has nothing. Two passes end it at once.
     let game = createGame({ variant: "go", size: 9 });

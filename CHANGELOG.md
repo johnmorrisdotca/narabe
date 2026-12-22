@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Go allows a snapback. Any capture of one stone used to forbid the recapture; now only a true ko does, where the capturing stone stands alone with the captured point its only liberty.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added
