@@ -26,9 +26,9 @@ const TAG_DEFINITIONS = [
   {
     id: "drop",
     en: "Drop",
-    ja: "駒を落とす",
+    ja: "落とし",
     fr: "Chute de pièces",
-    reading: "こまをおとす",
+    reading: "おとし",
     search: { en: ["drop games", "gravity"], ja: ["落下"], fr: ["gravité", "jeux de chute"] },
   },
   {

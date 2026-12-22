@@ -106,7 +106,7 @@ and in Japanese:
 | `alignment` | Alignment | 駒を並べる (こまをならべる) | line games, in a row | 並べる |
 | `capture` | Capture | 駒を取る (こまをとる) | captures, capturing pieces | 駒取り |
 | `connection` | Connection | 駒をつなぐ (こまをつなぐ) | connection games, joining pieces | つなげる |
-| `drop` | Drop | 駒を落とす (こまをおとす) | drop games, gravity | 落下 |
+| `drop` | Drop | 落とし (おとし) | drop games, gravity | 落下 |
 | `five-in-a-row` | Five in a row | 五目並べ系 (ごもくならべけい) | gomoku, five in a line | 五目並べ, ごもくならべ |
 | `flipping` | Flipping | 駒を裏返す (こまをうらがえす) | disc flipping, flip discs | ひっくり返す |
 | `jumping-capture` | Jumping capture | 飛び越えて駒を取る (とびこえてこまをとる) | capture by jumping, jump captures | 飛び越しで取る |
