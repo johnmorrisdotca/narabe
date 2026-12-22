@@ -87,7 +87,7 @@ const TAG_DEFINITIONS = [
     ja: "最初の手の決まり",
     fr: "Règle d’ouverture",
     reading: "さいしょのてのきまり",
-    search: { en: ["opening protocols", "opening rules", "swap opening"], ja: ["初手のルール"], fr: ["règles d’ouverture", "ouverture"] },
+    search: { en: ["opening protocols", "opening rules", "set openings"], ja: ["初手のルール"], fr: ["règles d’ouverture", "ouverture"] },
   },
   {
     id: "race",

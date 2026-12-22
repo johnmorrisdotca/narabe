@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A game catalogue with English, Japanese and French rule tags, searchable through `findGames` and `narabe games [query]`, with counts by tag. Rules and play results are unchanged.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added

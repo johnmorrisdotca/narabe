@@ -101,6 +101,11 @@
       "import": "./dist/draw.js",
       "default": "./dist/draw.js"
     },
+    "./catalogue": {
+      "types": "./dist/catalogue.d.ts",
+      "import": "./dist/catalogue.js",
+      "default": "./dist/catalogue.js"
+    },
     "./*": {
       "types": "./dist/*.d.ts",
       "import": "./dist/*.js",

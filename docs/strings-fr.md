@@ -1,6 +1,6 @@
-# Narabe's command line, in English and French
+# Narabe's command line and game tags, in English and French
 
-Made from `src/cli.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/cli.ts` and `src/gameTags.data.ts` by `pnpm docs:make`; a test checks this list against the source.
 The engine itself holds no words for people: names, rules text and pictures belong to the app that shows the games.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
@@ -42,7 +42,7 @@ One rules engine for the abstract board games. The engine makes every move
 and decides every result; nothing here plays well, moves are random.
 
 Commands:
-  games                  every game, with the boards it is played on
+  games [query]          list games and their boards, optionally by tag or game ID
   board <game>           the starting position, as text
   play <game>            random play to the end (or until it is called off)
   replay <file>          read a saved game back through the engine (or --stdin)
@@ -76,7 +76,7 @@ chaque coup et décide chaque résultat; rien ici ne joue bien, les coups sont
 tirés au hasard.
 
 Commandes :
-  games                  tous les jeux, avec les plateaux où ils se jouent
+  games [query]          liste des jeux et de leurs plateaux, avec recherche par catégorie ou identifiant
   board <jeu>            la position de départ, en texte
   play <jeu>             une partie au hasard, jusqu'à la fin ou à l'arrêt
   replay <fichier>       relire un fichier de partie avec le moteur (ou --stdin)
@@ -99,3 +99,22 @@ Exemples :
   narabe play hex --size 11 --seed 7 --record > hex.json && narabe replay hex.json
   narabe simulate reversi --games 200 --seed 1
 ```
+
+## Game tags
+
+| ID | English | French | English search terms | French search terms |
+| --- | --- | --- | --- | --- |
+| `alignment` | Alignment | Alignement | line games, in a row | jeux d’alignement, en ligne |
+| `capture` | Capture | Prise | captures, capturing pieces | prises, capture |
+| `connection` | Connection | Connexion | connection games, joining pieces | jeux de connexion, relier |
+| `drop` | Drop | Chute de pièces | drop games, gravity | gravité, jeux de chute |
+| `five-in-a-row` | Five in a row | Cinq en ligne | gomoku, five in a line | aligner cinq pièces |
+| `flipping` | Flipping | Retournement de pièces | disc flipping, flip discs | retourner des pions, retournement |
+| `jumping-capture` | Jumping capture | Prise par saut | capture by jumping, jump captures | prises par saut, sauter pour prendre |
+| `misere` | Misère | Misère | misère games, giveaway | jeux de misère, règles inversées |
+| `movement` | Movement | Déplacement de pièces | moving pieces, piece movement | déplacer des pions, déplacement |
+| `obstacles` | Obstacles | Obstacles | obstacle, blocked squares, rocks | cases bloquées, obstacle |
+| `opening-protocol` | Opening protocol | Règle d’ouverture | opening protocols, opening rules, set openings | règles d’ouverture, ouverture |
+| `race` | Race | Course | race games, racing | jeux de course, courses |
+| `territory` | Territory | Territoire | territory games, area scoring | jeux de territoire, contrôle du territoire |
+| `wraparound` | Wraparound | Bords reliés | wrap around, toroidal, cylindrical | bords joints, torique, cylindrique |

@@ -22,6 +22,10 @@
       "en": "SVG boards",
       "ja": "SVGの盤面"
     },
+    "./catalogue": {
+      "en": "Game catalogue",
+      "ja": "ゲーム一覧"
+    },
     "./element": {
       "en": "Board element",
       "ja": "盤面の要素"

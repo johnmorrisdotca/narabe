@@ -31,7 +31,7 @@ chaque coup et décide chaque résultat; rien ici ne joue bien, les coups sont
 tirés au hasard.
 
 Commandes :
-  games                  tous les jeux, avec les plateaux où ils se jouent
+  games [query]          liste des jeux et de leurs plateaux, avec recherche par catégorie ou identifiant
   board <jeu>            la position de départ, en texte
   play <jeu>             une partie au hasard, jusqu'à la fin ou à l'arrêt
   replay <fichier>       relire un fichier de partie avec le moteur (ou --stdin)
