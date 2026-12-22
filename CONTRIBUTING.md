@@ -150,5 +150,5 @@ it is, and says so in its changelog line.
 3. If it needs a mechanism no game has yet, add the field to `VariantSpec`, the
    rule to `src/rules/`, and the check to `src/simulation/`.
 4. Write the test that shows its rule working, and run `pnpm check`.
-5. Add it to the table of games in `README.md` and to the demo's list in
+5. Add it to the table of games in `docs/guides/games.md` (and `docs/guides/ja/games.md`) and to the demo's list in
    `demo/games.js`.

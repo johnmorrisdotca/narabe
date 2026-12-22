@@ -28,7 +28,7 @@ const {
 
 const readme = readFileSync("README.md", "utf8");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const cell = (text) => text.replace(/\\\|/g, "|").trim();
+const cell = (text) => text.replace(/\\\|/g, "|").split("<br>")[0].trim();
 
 /** The rows of the table whose header line is `header`: each row's cells. */
 function table(header, doc = readme) {
@@ -59,7 +59,8 @@ const section = (heading) => {
 };
 
 /** A line of a README example, as written. */
-const says = (code) => expect(readme, code).toContain(code);
+const basics = readFileSync("docs/guides/react-drawing-saving.md", "utf8");
+const says = (code) => expect(`${readme}\n${basics}`, code).toContain(code);
 
 describe("how many games", () => {
   it("is what the README, its badge and the package description say", () => {
@@ -68,11 +69,11 @@ describe("how many games", () => {
     expect(readme).toContain("One rules engine for fifty-two abstract board games.");
     expect(readme).toContain('<img alt="52 games" src="https://img.shields.io/badge/games-52-2f5d4a">');
     expect(pkg.description).toContain("fifty-two");
-    expect(readme).toContain("| Games | 52 | `RULE_VARIANT_LIST` |");
+    expect(readme).toContain("| Games<br>ゲーム | 52 | `RULE_VARIANT_LIST` |");
   });
 
   it("the table of games names every game once, by its key, and nothing else", () => {
-    const rows = table("| Family | Games |");
+    const rows = table("| Family | Games |", readFileSync("docs/guides/games.md", "utf8"));
     const keys = rows.flatMap((row) => [...row[1].matchAll(/\(`(\w+)`\)/g)].map((match) => match[1]));
     expect(keys.sort()).toEqual([...RULE_VARIANT_LIST].sort());
     expect(new Set(keys).size).toBe(52);
@@ -153,7 +154,7 @@ describe("the README's examples", () => {
 
   it("the names in the API section are real exports", () => {
     const real = new Set([...Object.keys(narabe), ...Object.keys(react), ...Object.keys(draw)]);
-    const api = section("## API").replace(/\/\/.*$/gm, "");
+    const api = readFileSync("docs/guides/api-overview.md", "utf8").split("## Find games by kind")[0].replace(/\/\/.*$/gm, "");
     const calls = new Set([...api.matchAll(/(?<![\w.])([a-z][A-Za-z]+)(?=\()/g)].map((match) => match[1]));
     // The members of what the hook returns are not exports of their own.
     const members = new Set(["play", "move", "place", "twist", "pass", "undo", "reset"]);
@@ -164,7 +165,7 @@ describe("the README's examples", () => {
 });
 
 describe("the README's Limits", () => {
-  const rows = table("| Limit | Value | Constant |");
+  const rows = table("| Limit / 上限 | Value / 値 | Constant / 定数 |");
   const named = (start) => rows.find((row) => row[0].startsWith(start));
 
   it("are the engine's own", () => {
@@ -205,7 +206,7 @@ describe("the README's theming", () => {
     const palette = code.slice(code.indexOf("const PALETTE"), code.indexOf("} as const;"));
     for (const [, name] of palette.matchAll(/^\s+(\w+):/gm))
       used.add(`--nb-${name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`);
-    const listed = new Set(section("## Theming").match(/--nb-[\w-]+/g));
+    const listed = new Set(section("## Theming / テーマ").match(/--nb-[\w-]+/g));
     expect([...listed].sort()).toEqual([...used].sort());
     expect(draw.boardSvg(createGame({ variant: "hex", size: 11 }))).toContain("var(--nb-wood, ");
   });
@@ -215,7 +216,7 @@ describe("the README's command line", () => {
   const usage = CLI_STRINGS.en.usage;
 
   it("lists the options and commands the help does", () => {
-    const rows = table("| Command or option | What it does |").map((row) => row[0]);
+    const rows = table("| Command or option | What it does |", readFileSync("docs/guides/command-line.md", "utf8")).map((row) => row[0]);
     const flags = [...usage.matchAll(/^\s+(?:-\w, )?(--[\w-]+)/gm)].map((match) => match[1]);
     for (const flag of flags.filter((one) => one !== "--help" && one !== "--version"))
       expect(rows.join(" "), flag).toContain(flag);
