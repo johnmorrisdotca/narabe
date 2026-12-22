@@ -154,7 +154,9 @@ describe("the README's examples", () => {
 
   it("the names in the API section are real exports", () => {
     const real = new Set([...Object.keys(narabe), ...Object.keys(react), ...Object.keys(draw)]);
-    const api = readFileSync("docs/guides/api-overview.md", "utf8").split("## Find games by kind")[0].replace(/\/\/.*$/gm, "");
+    const api = readFileSync("docs/guides/api-overview.md", "utf8")
+      .split("## Find games by kind")[0]
+      .replace(/\/\/.*$/gm, "");
     const calls = new Set([...api.matchAll(/(?<![\w.])([a-z][A-Za-z]+)(?=\()/g)].map((match) => match[1]));
     // The members of what the hook returns are not exports of their own.
     const members = new Set(["play", "move", "place", "twist", "pass", "undo", "reset"]);
@@ -216,7 +218,9 @@ describe("the README's command line", () => {
   const usage = CLI_STRINGS.en.usage;
 
   it("lists the options and commands the help does", () => {
-    const rows = table("| Command or option | What it does |", readFileSync("docs/guides/command-line.md", "utf8")).map((row) => row[0]);
+    const rows = table("| Command or option | What it does |", readFileSync("docs/guides/command-line.md", "utf8")).map(
+      (row) => row[0],
+    );
     const flags = [...usage.matchAll(/^\s+(?:-\w, )?(--[\w-]+)/gm)].map((match) => match[1]);
     for (const flag of flags.filter((one) => one !== "--help" && one !== "--version"))
       expect(rows.join(" "), flag).toContain(flag);

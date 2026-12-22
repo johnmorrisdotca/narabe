@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in English and Japanese in one file, with its longer parts moved into guides that have Japanese copies. The demo, the documentation site and a guide give the game count as 52, and the keywords are cut to 40.
+
 ## [1.6.0] - 2026-12-22
 
 ### Added
