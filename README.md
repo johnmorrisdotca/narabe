@@ -19,7 +19,7 @@ Gomoku and renju, Connect Four, tic-tac-toe, Reversi, Hex, Go, Halma, Chinese Ch
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/narabe#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
-<p align="center"><a href="https://johnmorrisdotca.github.io/narabe/"><strong>Play any of them →</strong></a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/">Documentation</a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/guides/getting-started.html">Getting started</a> · <a href="https://johnmorrisdotca.github.io/narabe/api.html">API reference</a> · <a href="#the-games--ゲーム一覧">The 48 games</a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/narabe/"><strong>Play any of them →</strong></a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/">Documentation</a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/guides/getting-started.html">Getting started</a> · <a href="https://johnmorrisdotca.github.io/narabe/api.html">API reference</a> · <a href="#the-games--ゲーム一覧">The 52 games</a></p>
 
 <table align="center">
 <tr>
@@ -28,14 +28,14 @@ Gomoku and renju, Connect Four, tic-tac-toe, Reversi, Hex, Go, Halma, Chinese Ch
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, playing renju on a 15 by 15 board sixteen moves in, under the page's header with its language chooser and cloth swatches: the game chooser with its one-line rule, the board size, opponent and buttons on the left, the board of black and white stones on a wooden board in the middle and the move list on the right." width="720">
 </picture>
-<br><em>Renju on a desk, sixteen moves in: the game chooser, the rule, the board and the move list.</em><br><em>机の画面で連珠を16手まで。ゲームの選択、ルール、盤、手の一覧があります。</em>
+<br><em>Renju on a desk, sixteen moves in: the game chooser, the rule, the board and the move list.</em><br><em>パソコンの画面で、16手進んだ連珠。ゲームの選択欄、ルール、盤、手の一覧があります。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: a Hex board of eleven by eleven hexagonal cells with black and white stones part way along two chains, the status line above it and the move list under it." width="220">
 </picture>
-<br><em>Hex on a phone, in Japanese, in the device's light or dark.</em><br><em>スマートフォンで日本語のHex。端末の明るい表示と暗い表示に合わせます。</em>
+<br><em>Hex on a phone, in Japanese, in the device's light or dark.</em><br><em>スマートフォンで見る、日本語表示のHex。端末の明るい表示と暗い表示に合わせます。</em>
 </td>
 </tr>
 </table>
@@ -45,7 +45,7 @@ five in a row. It began as the rules behind [Itsutsu](https://itsutsu.com), a
 site where people play all of these games against each other and against
 graded computer players, and it is the same code the site runs.
 
-*Narabe*（並べ）は「並べる」という意味で、五目並べの「並べ」です。もともとは[Itsutsu](https://itsutsu.com)のルールとして作りました。Itsutsuでは、これらのゲームを人同士や、強さを選べるコンピューターと遊べます。サイトで動いているのも同じコードです。
+*Narabe*（並べ）は「並べる」という意味で、五目並べの「並べ」です。もともとは[Itsutsu](https://itsutsu.com)のルールとして作りました。Itsutsuでは、これらのゲームで人と対戦したり、強さを選べるコンピューターと遊んだりできます。サイトで動いているのも同じコードです。
 
 ## In 30 seconds / 30秒で使う
 
@@ -75,7 +75,7 @@ npx @johnmorrisdotca/narabe play hex --size 11 --seed 7
   results and records of fifty-two games are done behind one set of
   functions, and `turnChoices` tells a board what to highlight without knowing
   a rule. You draw the board, or take the SVG one.
-  **盤上ゲームのサイトやアプリを作る人。** 52種類のゲームのルール、合法手、結果、棋譜を、ひとまとまりの関数で扱えます。`turnChoices`を使うと、盤はルールを知らなくても強調する場所が分かります。盤は自分で描くか、SVGの盤を使います。
+  **盤上ゲームのサイトやアプリを作る人。** 52種類のゲームのルール、合法手、結果、棋譜を、ひとまとまりの関数で扱えます。`turnChoices`を使うと、盤の側はルールを知らなくても、どこを強調すればよいかが分かります。盤は自分で描くか、SVGの盤を使います。
 - **Computer players and research.** Pure functions over plain data, so a
   search can copy a state freely and play a million games in a loop. A bot is
   yours to write; this is what it plays on.
@@ -98,7 +98,7 @@ npx @johnmorrisdotca/narabe play hex --size 11 --seed 7
   Boards can wrap into a cylinder or a torus, carry dead squares, hotspots
   and wormholes, grow and shrink mid-game, or have gravity from one edge or
   all four.
-  **四角の盤と六角形の格子。** Hexのひし形、六角形を並べた六角形、ダイヤモンドゲームの星形は、どれも同じ四角の格子の上にあり、六角形の6方向を使い、形の外のマスを閉じます。盤は筒やドーナツ形につながったり、使えないマス、ホットスポット、ワームホールを持ったり、対局中に大きくしたり小さくしたり、1辺か4辺に重力を持たせたりできます。
+  **四角の盤と六角形の格子。** Hexのひし形、六角形を並べた六角形、ダイヤモンドゲームの星形は、どれも同じ四角の格子の上にあり、六角形の6方向を使い、形の外のマスを閉じます。盤は、端がつながって筒やドーナツ形になったり、使えないマス、ホットスポット、ワームホールを持ったり、対局中に大きくしたり小さくしたり、1辺か4辺に重力を持たせたりできます。
 - **Pure and immutable.** Every function takes a `GameState` and returns a new
   one. An illegal move returns the state it was given, unchanged, so a caller
   can test `next === state` and never needs a try block.
@@ -135,7 +135,7 @@ npx @johnmorrisdotca/narabe play hex --size 11 --seed 7
 
 Each picture is a real board drawn by the package's `boardSvg`, taken from [the demo](https://johnmorrisdotca.github.io/narabe/) with `pnpm screenshots:readme`, in light and dark. The moves are played by the demo's "Random move" button on a seeded random, so the same pictures come again. These are nine of the fifty-two games: [The games](#the-games--ゲーム一覧) lists them all.
 
-どの画像も、パッケージの`boardSvg`で描いた実際の盤です。[デモ](https://johnmorrisdotca.github.io/narabe/)から`pnpm screenshots:readme`で、明るい表示と暗い表示を撮っています。手はシード付きの乱数でデモの「Random move」ボタンを使うため、同じ画像をもう一度作れます。ここは52種類のうち9種類です。全部は[ゲーム一覧](#the-games--ゲーム一覧)にあります。
+どの画像も、パッケージの`boardSvg`で描いた実際の盤です。[デモ](https://johnmorrisdotca.github.io/narabe/)から`pnpm screenshots:readme`で、明るい表示と暗い表示を撮っています。手は、シード付きの乱数を使うデモの「Random move」ボタンで打っているので、同じ画像をもう一度作れます。ここは52種類のうち9種類です。全部は[ゲーム一覧](#the-games--ゲーム一覧)にあります。
 
 <table>
 <tr>
@@ -250,7 +250,7 @@ TypeScript型付きのESモジュールです。エンジンに依存パッケ�
 
 [Build a board position](https://johnmorrisdotca.github.io/narabe/builder.html), preview a native game and move record, and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. Choices stay in the URL; embeds read no storage. `<narabe-board game="freestyle" grid="15" size="small">` draws the starting board. Set `moves` to a JSON move array and `step` to inspect a replay position.
 
-[盤の局面を作り](https://johnmorrisdotca.github.io/narabe/builder.html)、ゲームと棋譜をその場で確かめて、element、iframe、module、React 19、Vue、Svelte、Angular、HTML、URL用のコードをコピーできます。選んだ内容はURLに残り、埋め込みはストレージを読みません。`<narabe-board game="freestyle" grid="15" size="small">`は開始の盤を描きます。`moves`にJSONの手の配列、`step`を指定すると、途中の局面を見られます。
+[盤の局面を作り](https://johnmorrisdotca.github.io/narabe/builder.html)、ゲームと棋譜をその場で確かめて、element、iframe、module、React 19、Vue、Svelte、Angular、HTML、URL用のコードをコピーできます。選んだ内容はURLに残り、埋め込みはストレージを読みません。`<narabe-board game="freestyle" grid="15" size="small">`は開始の盤を描きます。`moves`にJSONの手の配列を、`step`に手数を指定すると、途中の局面を見られます。
 
 For Svelte, register the custom element in the browser.
 
@@ -340,7 +340,7 @@ console.log(playMove(game, point!) === game);                          // → tr
 
 For a game of moving pieces, `turnChoices` says what the player to move may do, and `pieceMoves` where one piece may go. A board needs nothing else to highlight moves:
 
-駒を動かすゲームでは、`turnChoices`が手番の人のできることを、`pieceMoves`が1つの駒の行き先を返します。手を強調するために、盤はほかに何も必要ありません。
+駒を動かすゲームでは、`turnChoices`が手番の人のできることを、`pieceMoves`が1つの駒の行き先を返します。手を強調表示するのに、盤の側で必要な情報はこれだけです。
 
 ```ts
 import { createGame, movePiece, pieceMoves, turnChoices } from "@johnmorrisdotca/narabe";
@@ -453,7 +453,7 @@ line length wins over the player's choice, an opening the game does not offer
 falls back to free) rather than refusing them, and every move function returns
 the state it was given when a move is not allowed.
 
-`createGame`は、ゲームに合わない設定を断らず、合うように直します（固定の列の長さは利用者の指定より優先し、そのゲームにない序盤ルールは自由になります）。どの手の関数も、認められない手では元の局面を返します。
+`createGame`は、ゲームに合わない設定を断らず、合うように直します（ゲームで決まっているそろえる数は利用者の指定より優先し、そのゲームにない序盤ルールは自由になります）。どの手の関数も、認められない手では元の局面を返します。
 
 ## Accessibility / アクセシビリティ
 
@@ -496,7 +496,7 @@ listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and
 [issue template](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)
 for fixing one.
 
-コマンドラインは英語、日本語、フランス語に対応します（`--lang`か環境の言語）。再生用の要素の少ない文言（タイトル、ボタン、手数）も同じ3言語で、`lang`に従います。**日本語とフランス語は、まだ母語話者の確認を受けていません。修正を歓迎します。** コマンドラインの文言とゲームのタグは、英語と並べて[docs/strings-ja.md](./docs/strings-ja.md)と[docs/strings-fr.md](./docs/strings-fr.md)にあります。直すための[issueテンプレート](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)もあります。
+コマンドラインは英語、日本語、フランス語に対応します（`--lang`か環境の言語）。再生用の要素にあるわずかな文言（タイトル、ボタン、手数）も同じ3言語で、`lang`に従います。**日本語とフランス語は、まだ母語話者の確認を受けていません。修正を歓迎します。** コマンドラインの文言とゲームのタグは、英語と並べて[docs/strings-ja.md](./docs/strings-ja.md)と[docs/strings-fr.md](./docs/strings-fr.md)にあります。直すための[issueテンプレート](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)もあります。
 
 ## Roadmap / 今後の予定
 
@@ -531,7 +531,7 @@ every function returns a new game. The rules are checked a second way by
 `simulation/`, which plays whole games and restates each family's rules by
 hand, so a wrong row cannot agree with itself.
 
-どのゲームもルール一覧の表の1行です。エンジンはゲームの名前ではなく行の内容を読むため、同じ仕組みを持つゲームは同じコードを使います。エンジン本体（`engine.ts`）は小さく、仕組みごとに`rules/`のモジュールを使い、どの関数も新しいゲームを返します。ルールは`simulation/`でもう一度確かめます。
+どのゲームもルール一覧の表の1行です。エンジンはゲームの名前ではなく行の内容を読むため、同じ仕組みを持つゲームは同じコードを使います。エンジン本体（`engine.ts`）は小さく、仕組みごとに`rules/`のモジュールを使い、どの関数も新しいゲームを返します。ルールは`simulation/`でもう一度確かめます。ゲームを最後まで打ち、系統ごとのルールを手で書き直して照合するため、間違った行が自分自身と一致して通ることはありません。
 
 Every source file is listed in [the architecture guide](docs/guides/architecture.md).
 
@@ -545,7 +545,7 @@ Every source file is listed in [the architecture guide](docs/guides/architecture
 *na-ra-be*. Most of the games here are won by lining stones up, which is why
 the package carries it.
 
-*Narabe*（並べ）は、*naraberu*（並べる）の命令の形です。物を一列や横並びに置くことを指します。五目並べの後半で、*na-ra-be*と3拍で読みます。ここにあるゲームの多くは石を並べると勝つため、この名前にしました。
+*Narabe*（並べ）は、*naraberu*（並べる）の命令形です。物を一列や横並びに置くことを指します。五目並べの後半で、*na-ra-be*と3拍で読みます。ここにあるゲームの多くは石を並べると勝つため、この名前にしました。
 
 ## Where it comes from, and where it is used / 由来と使われている場所
 
@@ -555,7 +555,7 @@ it is the same code the site runs: Itsutsu installs this package at a released
 version. The [demo](https://johnmorrisdotca.github.io/narabe/) plays any of
 them in the browser.
 
-[Itsutsu](https://itsutsu.com)のルールです。Itsutsuでは、これらのゲームを人同士や、強さを選べるコンピューターと遊べます。サイトで動くのも同じコードで、Itsutsuはこのパッケージの公開版をインストールしています。[デモ](https://johnmorrisdotca.github.io/narabe/)では、どのゲームもブラウザーで遊べます。
+[Itsutsu](https://itsutsu.com)を動かしているルールです。Itsutsuでは、これらのゲームで人と対戦したり、強さを選べるコンピューターと遊んだりできます。サイトで動くのも同じコードで、Itsutsuはこのパッケージの公開版をインストールしています。[デモ](https://johnmorrisdotca.github.io/narabe/)では、どのゲームもブラウザーで遊べます。
 
 **Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/narabe/issues/new?template=add-my-project.md).**
 
@@ -652,15 +652,17 @@ pnpm screenshots:readme  # retake the README's pictures into docs/images (builds
 
 `pnpm lint` checks formatting and lint rules with Biome, and `pnpm format` applies safe fixes. The Vitest coverage floors are in `vitest.config.ts`. Playwright compares the screenshot baselines in the pinned Linux Chromium environment used by CI and runs axe in Chromium and WebKit.
 
-`pnpm check` では Biome、型チェック、ビルド、Vitest のカバレッジ、パッケージを確認します。Playwright では axe でアクセシビリティを検査し、CI の Linux Chromium でスクリーンショットを比較します。
+`pnpm lint`はBiomeで書式とlintのルールを確認し、`pnpm format`は安全な修正を適用します。Vitestのカバレッジの下限は`vitest.config.ts`にあります。Playwrightは、CIと同じ固定バージョンのLinux Chromiumの環境でスクリーンショットを基準の画像と比較し、ChromiumとWebKitでaxeを実行します。
 
 The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs. [CONTRIBUTING.md](./CONTRIBUTING.md) also says how to add a game.
+
+画像は管理者のMacで撮り、見た目が変わったときだけ撮り直します。画像は`docs/images`にあり、npmでインストールするパッケージには入りません。ゲームの追加方法は[CONTRIBUTING.md](./CONTRIBUTING.md)にもあります。
 
 ## Contributing / 貢献
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md), which also says how to add a game. In short: run `pnpm check` before you push (see [Development](#development--開発)).
 
-[CONTRIBUTING.md](./CONTRIBUTING.md)をご覧ください。ゲームの追加方法もあります。push の前に`pnpm check`を実行してください（[開発](#development--開発)をご覧ください）。
+[CONTRIBUTING.md](./CONTRIBUTING.md)をご覧ください。ゲームの追加方法もあります。pushする前に`pnpm check`を実行してください（[開発](#development--開発)をご覧ください）。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 

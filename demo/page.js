@@ -12,7 +12,7 @@ const SQRT3_2 = Math.sqrt(3) / 2;
 const WORDS = {
   en: {
     pitch:
-      "Forty-eight board games, one rules engine. Pick a game and play it here, two to a screen or against a random mover.",
+      "Fifty-two board games, one rules engine. Pick a game and play it here, two to a screen or against a random mover.",
     name: "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.",
     nameLink: "About the name",
     pageDocs: "Docs",
@@ -69,7 +69,7 @@ const WORDS = {
   },
   ja: {
     pitch:
-      "48種類の盤上ゲームを、ひとつのルールエンジンで。ゲームを選んで、ここで遊べます。ひとつの画面で二人で、またはランダムに打つ相手と。",
+      "52種類の盤上ゲームを、ひとつのルールエンジンで。ゲームを選んで、ここで遊べます。ひとつの画面で二人で、またはランダムに打つ相手と。",
     name: "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
