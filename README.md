@@ -5,6 +5,9 @@
 <p align="center"><strong>One rules engine for fifty-two abstract board games.</strong><br>
 Gomoku and renju, Connect Four, tic-tac-toe, Reversi, Hex, Go, Halma, Chinese Checkers, checkers and five draughts rule sets. Every game is a row of data, every move returns a new state, and nothing depends on anything.</p>
 
+<p align="center"><strong>52種類の盤上ゲームを、1つのルールエンジンで扱います。</strong><br>
+五目並べと連珠、四目並べ、三目並べ、リバーシ、Hex、囲碁、Halma、ダイヤモンドゲーム、チェッカー、5種類のドラフツに対応します。どのゲームもデータの1行で、手を打つと新しい局面が返り、依存パッケージはありません。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/narabe/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/narabe/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/narabe"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/narabe?color=2f5d4a"></a>
@@ -16,23 +19,23 @@ Gomoku and renju, Connect Four, tic-tac-toe, Reversi, Hex, Go, Halma, Chinese Ch
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/narabe#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
-<p align="center"><a href="https://johnmorrisdotca.github.io/narabe/"><strong>Play any of them →</strong></a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/">Documentation</a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/guides/getting-started.html">Getting started</a> · <a href="https://johnmorrisdotca.github.io/narabe/api.html">API reference</a> · <a href="#the-games">The 48 games</a></p>
+<p align="center"><a href="https://johnmorrisdotca.github.io/narabe/"><strong>Play any of them →</strong></a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/">Documentation</a> · <a href="https://johnmorrisdotca.github.io/narabe/docs/guides/getting-started.html">Getting started</a> · <a href="https://johnmorrisdotca.github.io/narabe/api.html">API reference</a> · <a href="#the-games--ゲーム一覧">The 52 games</a></p>
 
 <table align="center">
 <tr>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, playing renju on a 15 by 15 board sixteen moves in, under the page's header with its language chooser and cloth swatches: the game chooser with its one-line rule, the board size, opponent and buttons on the left, the board of black and white stones on a wooden board in the middle and the move list on the right." width="720">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, playing renju on a 15 by 15 board sixteen moves in, under the page's header: the game chooser and its settings on the left, the board of black and white stones on a wooden board in the middle and the move list on the right." width="720">
 </picture>
-<br><em>Renju on a desk, sixteen moves in: the game chooser, the rule, the board and the move list.</em>
+<br><em>Renju on a desk, sixteen moves in: the game chooser, the rule, the board and the move list.</em><br><em>パソコンの画面で、16手進んだ連珠。ゲームの選択欄、ルール、盤、手の一覧があります。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: a Hex board of eleven by eleven hexagonal cells with black and white stones part way along two chains, the status line above it and the move list under it." width="220">
 </picture>
-<br><em>Hex on a phone, in Japanese, in the device's light or dark.</em>
+<br><em>Hex on a phone, in Japanese, in the device's light or dark.</em><br><em>スマートフォンで見る、日本語表示のHex。端末の明るい表示と暗い表示に合わせます。</em>
 </td>
 </tr>
 </table>
@@ -42,7 +45,9 @@ five in a row. It began as the rules behind [Itsutsu](https://itsutsu.com), a
 site where people play all of these games against each other and against
 graded computer players, and it is the same code the site runs.
 
-## In 30 seconds
+*Narabe*（並べ）は「並べる」という意味で、五目並べの「並べ」です。もともとは[Itsutsu](https://itsutsu.com)のルールとして作りました。Itsutsuでは、これらのゲームで人と対戦したり、強さを選べるコンピューターと遊んだりできます。サイトで動いているのも同じコードです。
+
+## In 30 seconds / 30秒で使う
 
 ```sh
 npm install @johnmorrisdotca/narabe    # or pnpm add, or yarn add
@@ -58,42 +63,51 @@ game.toPlay;                                 // "white"
 
 Or, with nothing to install:
 
+インストールせずに試すこともできます。
+
 ```sh
 npx @johnmorrisdotca/narabe play hex --size 11 --seed 7
 ```
 
-## Who it is for
+## Who it is for / 対象
 
 - **Anybody building a board-game site or app.** The rules, legal moves,
   results and records of fifty-two games are done behind one set of
   functions, and `turnChoices` tells a board what to highlight without knowing
   a rule. You draw the board, or take the SVG one.
+  **盤上ゲームのサイトやアプリを作る人。** 52種類のゲームのルール、合法手、結果、棋譜を、ひとまとまりの関数で扱えます。`turnChoices`を使うと、盤の側はルールを知らなくても、どこを強調すればよいかが分かります。盤は自分で描くか、SVGの盤を使います。
 - **Computer players and research.** Pure functions over plain data, so a
   search can copy a state freely and play a million games in a loop. A bot is
   yours to write; this is what it plays on.
+  **コンピューターの打ち手や研究。** 普通のデータに対する副作用のない関数なので、探索は局面を自由にコピーし、ループで100万局打てます。打ち手は自分で作ります。これはその土台です。
 - **Teaching and rulebooks.** Each game's rules are a row of data and a few
   modules, with tests beside them, and a second hand-written statement of the
   rules that the simulator checks them against.
+  **教材やルールブック。** 各ゲームのルールはデータの1行といくつかのモジュールで、横にテストがあります。手で別に書いたルールもあり、シミュレーターが照合します。
 
-## Features
+## Features / 機能
 
-- **Forty-eight games, one engine.** Lines, drops, captures, flips, races,
+- **Fifty-two games, one engine.** Lines, drops, captures, flips, races,
   connections, territory and jumps. Each game is one row in `VARIANT_SPECS`,
   and the engine reads the row's fields rather than the game's name, so games
   that share a mechanism share its code, and a new game is often a new row.
+  **52種類のゲームを1つのエンジンで。** 並べる、落とす、取る、返す、競走、つなぐ、地を取る、飛び越す。各ゲームは`VARIANT_SPECS`の1行です。エンジンはゲームの名前ではなく行の項目を読むため、同じ仕組みは同じコードを使い、新しいゲームは多くの場合1行の追加で済みます。
 - **Square boards and the hexagon lattice.** Hex's rhombus, a hexagon of
   hexagons and the Chinese Checkers star all live on the same square grid,
   with the lattice's six directions and the cells outside the shape sealed.
   Boards can wrap into a cylinder or a torus, carry dead squares, hotspots
   and wormholes, grow and shrink mid-game, or have gravity from one edge or
   all four.
+  **四角の盤と六角形の格子。** Hexのひし形、六角形を並べた六角形、ダイヤモンドゲームの星形は、どれも同じ四角の格子の上にあり、六角形の6方向を使い、形の外のマスを閉じます。盤は、端がつながって筒やドーナツ形になったり、使えないマス、ホットスポット、ワームホールを持ったり、対局中に大きくしたり小さくしたり、1辺か4辺に重力を持たせたりできます。
 - **Pure and immutable.** Every function takes a `GameState` and returns a new
   one. An illegal move returns the state it was given, unchanged, so a caller
   can test `next === state` and never needs a try block.
+  **副作用がなく、値を書き換えません。** どの関数も`GameState`を受け取り、新しい局面を返します。認められない手では受け取った局面がそのまま返るため、`next === state`で判断でき、tryは不要です。
 - **Reproducible.** Anything decided by chance (where the rocks fall, the next
   domino, who opens) comes from a seed stored in the settings. A game is a
   move list, and replaying it through the same engine can never disagree with
   the game that was played.
+  **同じ対局を再現できます。** 偶然で決まること（岩の落ちる場所、次のドミノ、最初の手番）は、設定に保存したシードから決めます。ゲームは手の一覧で、同じエンジンで再生すれば実際の対局と食い違いません。
 - **The real rules, down to the corners.** Renju's forbidden double three,
   double four and overline for Black; Caro's blocked five; Go's suicide, simple
   ko and area scoring with komi; Reversi's forced pass; forced and maximal
@@ -101,43 +115,50 @@ npx @johnmorrisdotca/narabe play hex --size 11 --seed 7
   across six checkers and draughts rule sets; seven opening protocols (pro,
   long pro, swap, swap2, RIF, Sakata, Tarannikov); handicaps, head starts and
   a draw limit.
+  **細かい所まで本来のルール。** 連珠の黒の三々、四々、長連の禁じ手。Caroの両側を止められた五。囲碁の自殺手、コウ、コミ付きの中国式の数え方。リバーシのパス。6種類のチェッカーとドラフツの取りの強制、最も多く取る手、遠くまで動くキング、取りの途中の成り、千日手と終盤の数え方。7種類の序盤ルール（pro、long pro、swap、swap2、RIF、Sakata、Tarannikov）、ハンデ、有利な開始、引き分けの上限があります。
 - **Checked twice.** Every game is played to its end, over and over, by a
   simulator that re-checks each move against the rules written out a second
   way, by hand. Hundreds of tests in all.
+  **2通りで確認。** シミュレーターがどのゲームも何度も最後まで打ち、各手を、別の方法で手で書いたルールと照合します。テストは全部で数百件あります。
 - **Small, typed and dependency-free.** ES modules with full TypeScript types,
   a plain-function core that runs in any browser, Node, Deno or Bun, and an
   optional React hook.
+  **小さく、型付きで、依存なし。** 完全なTypeScript型を持つESモジュールです。普通の関数でできた本体は、ブラウザー、Node、Deno、Bunで動きます。Reactフックは任意です。
 - **A picture of any position.** `boardSvg(state)` draws it as one SVG string,
   the way its game is traditionally drawn, in colours a page can restyle.
+  **どの局面も画像に。** `boardSvg(state)`は、そのゲームの伝統的な描き方で1つのSVG文字列にします。色はページから変えられます。
 - **A command line**, `narabe`, that lists the games, draws a starting board,
   plays a game out at random and reads a saved game back through the engine.
+  **コマンドライン。** `narabe`は、ゲームの一覧、開始の盤、ランダムな対局、保存したゲームの再生に対応します。
 
-### What's in it
+### What's in it / 中身
 
-Each picture is a real board drawn by the package's `boardSvg`, taken from [the demo](https://johnmorrisdotca.github.io/narabe/) with `pnpm screenshots:readme`, in light and dark. The moves are played by the demo's "Random move" button on a seeded random, so the same pictures come again. These are nine of the fifty-two games: [The games](#the-games) lists them all.
+Each picture is a real board drawn by the package's `boardSvg`, taken from [the demo](https://johnmorrisdotca.github.io/narabe/) with `pnpm screenshots:readme`, in light and dark. The moves are played by the demo's "Random move" button on a seeded random, so the same pictures come again. These are nine of the fifty-two games: [The games](#the-games--ゲーム一覧) lists them all.
+
+どの画像も、パッケージの`boardSvg`で描いた実際の盤です。[デモ](https://johnmorrisdotca.github.io/narabe/)から`pnpm screenshots:readme`で、明るい表示と暗い表示を撮っています。手は、シード付きの乱数を使うデモの「Random move」ボタンで打っているので、同じ画像をもう一度作れます。ここは52種類のうち9種類です。全部は[ゲーム一覧](#the-games--ゲーム一覧)にあります。
 
 <table>
 <tr>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/gomoku-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/gomoku-desk-light.webp" alt="Gomoku on a fifteen by fifteen board of crossings: black and white stones scattered after twenty-one random moves on a light wood board, the last move marked with a small dot." width="300">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/gomoku-desk-light.webp" alt="Gomoku on a fifteen by fifteen board of crossings: black and white stones scattered after twenty-one random moves on a light wood board." width="300">
 </picture>
-<br><em><strong>Gomoku</strong> and the other four-and-five-in-a-row games, drawn on the crossings.</em>
+<br><em><strong>Gomoku</strong> and the other four-and-five-in-a-row games, drawn on the crossings.</em><br><em><strong>五目並べ</strong>など、4つや5つを並べるゲームは交点に描きます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/drop-four-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/drop-four-desk-light.webp" alt="Drop Four on seven columns of six: stones stacked from the bottom of their columns, black and white, in a blue-edged frame." width="300">
 </picture>
-<br><em><strong>Drop Four</strong> and the gravity games: stones fall to the bottom of a column.</em>
+<br><em><strong>Drop Four</strong> and the gravity games: stones fall to the bottom of a column.</em><br><em><strong>Drop Four</strong>など、重力があるゲームでは石が列の下に落ちます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/reversi-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/reversi-desk-light.webp" alt="Reversi on an eight by eight board of squares, with black and white discs and small green dots on the squares where the next player may play." width="300">
 </picture>
-<br><em><strong>Reversi</strong>: a stone goes where it brackets the other side's, which flip.</em>
+<br><em><strong>Reversi</strong>: a stone goes where it brackets the other side's, which flip.</em><br><em><strong>リバーシ</strong>では相手の石を挟むように置き、挟んだ石を返します。</em>
 </td>
 </tr>
 <tr>
@@ -146,21 +167,21 @@ Each picture is a real board drawn by the package's `boardSvg`, taken from [the 
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/go-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/go-desk-light.webp" alt="Go on a nine by nine board of crossings, with black and white stones in several groups, some touching, and the last move marked." width="300">
 </picture>
-<br><em><strong>Go</strong>: liberties, capture, ko and area scoring with komi.</em>
+<br><em><strong>Go</strong>: liberties, capture, ko and area scoring with komi.</em><br><em><strong>囲碁</strong>は呼吸点、石の取り、コウ、コミ付きの地と石の数え方に対応します。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hex-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hex-desk-light.webp" alt="Hex on an eleven by eleven rhombus of hexagonal cells, black and white stones in two chains, each side's two edges coloured to show where its chain must reach." width="300">
 </picture>
-<br><em><strong>Hex</strong>: connect your two sides; a rhombus on the hexagon lattice.</em>
+<br><em><strong>Hex</strong>: connect your two sides; a rhombus on the hexagon lattice.</em><br><em><strong>Hex</strong>は自分の2辺をつなぎます。六角形の格子のひし形の盤です。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/checkers-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/checkers-desk-light.webp" alt="Checkers on an eight by eight board of dark and light squares: men of both colours in their camps after seven moves each, the pieces able to move marked." width="300">
 </picture>
-<br><em><strong>Checkers</strong> and five draughts rule sets: forced captures, kings, flying kings.</em>
+<br><em><strong>Checkers</strong> and five draughts rule sets: forced captures, kings, flying kings.</em><br><em><strong>チェッカー</strong>と5種類のドラフツ。取りの強制、キング、遠くまで動くキングがあります。</em>
 </td>
 </tr>
 <tr>
@@ -169,28 +190,28 @@ Each picture is a real board drawn by the package's `boardSvg`, taken from [the 
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/chinese-checkers-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/chinese-checkers-desk-light.webp" alt="Chinese Checkers on a six-pointed star of holes on the hexagon lattice, with black and white pieces starting out of their opposite camps and some jumped forward." width="300">
 </picture>
-<br><em><strong>Chinese Checkers</strong>: a star board; race to fill the opposite point.</em>
+<br><em><strong>Chinese Checkers</strong>: a star board; race to fill the opposite point.</em><br><em><strong>ダイヤモンドゲーム</strong>は星形の盤で、反対側の角を先に埋めます。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/honeycomb-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/honeycomb-desk-light.webp" alt="Honeycomb, Reversi on a hexagon of hexagons: black and white discs in lines across the board with a sealed empty hexagon in the middle and green dots for the legal moves." width="300">
 </picture>
-<br><em><strong>Honeycomb</strong>: Reversi with six ways to bracket, and a sealed centre.</em>
+<br><em><strong>Honeycomb</strong>: Reversi with six ways to bracket, and a sealed centre.</em><br><em><strong>Honeycomb</strong>は6方向に挟むリバーシで、中央は使えません。</em>
 </td>
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/twist-five-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/twist-five-desk-light.webp" alt="Twist Five on a six by six board cut by thick lines into four quadrants: a few black and white stones, one marked as the last, and the quadrant lines showing which quarters turn." width="300">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/twist-five-desk-light.webp" alt="Twist Five on a six by six board cut by thick lines into four quadrants: a few black and white stones, one marked as the last." width="300">
 </picture>
-<br><em><strong>Twist Five</strong>: place a stone, then turn one quarter of the board.</em>
+<br><em><strong>Twist Five</strong>: place a stone, then turn one quarter of the board.</em><br><em><strong>Twist Five</strong>は石を置いてから、盤の4分の1を回します。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install board-games@npm:@johnmorrisdotca/narabe
@@ -201,7 +222,7 @@ import { createGame } from "board-games";
 console.log(createGame().settings.variant);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/narabe
@@ -217,91 +238,23 @@ yarn add @johnmorrisdotca/narabe
 
 ES modules with TypeScript types. The engine has no dependencies; the React hook needs React 18 or later. A page with no bundler can import the files from a CDN, naming the major version:
 
+TypeScript型付きのESモジュールです。エンジンに依存パッケージはありません。ReactフックにはReact 18以降が必要です。バンドラーを使わないページでは、メジャーバージョンを指定してCDNから読み込めます。
+
 ```html
 <script type="module">
   import { createGame, playMove } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/narabe@1/dist/index.js";
 </script>
 ```
 
-### The engine alone
-
-```ts
-import { createGame, playMove, pointName, RULE_VARIANTS } from "@johnmorrisdotca/narabe";
-
-let game = createGame({ variant: RULE_VARIANTS.renju, size: 15 });
-game = playMove(game, { row: 7, col: 7 });   // Black takes the centre
-game = playMove(game, { row: 7, col: 8 });   // White answers beside it
-
-game.toPlay;                                 // "black"
-game.status;                                 // "playing"
-pointName(15, { row: 7, col: 7 });           // "H8"
-playMove(game, { row: 7, col: 7 }) === game; // true: an occupied point changes nothing
-```
-
-### Games where pieces move
-
-```ts no-check
-import { createGame, movePiece, pieceMoves, turnChoices } from "@johnmorrisdotca/narabe";
-
-let board = createGame({ variant: "checkers" });
-const choices = turnChoices(board);
-// { kind: "move", pieces: [{ row: 2, col: 1 }, …], count: 7, narrowedBy: null }
-
-const from = choices.pieces[0];
-board = movePiece(board, from, pieceMoves(board, from)[0]);
-```
-
-`turnChoices` answers "what may the player to move do?" for every game: the
-pieces that can move, or the points that can be played, and the rule that
-narrowed them (a forced capture, say). It is what a board needs to highlight
-moves without knowing any rules itself.
-
-### In React
-
-```tsx
-import { useNarabe } from "@johnmorrisdotca/narabe/react";
-
-export function Reversi() {
-  const { state, choices, play, undo, canUndo } = useNarabe({ variant: "reversi" });
-  // Draw state.board your own way, call play(point) on a click,
-  // and mark choices.points as the legal moves.
-}
-```
-
-### Drawing a board
-
-```ts no-check
-import { boardSvg } from "@johnmorrisdotca/narabe/draw";
-
-element.innerHTML = boardSvg(game, { width: 400, title: "Renju, move 2" });
-```
-
-The string is one `<svg>` element, so it can be a file, an `innerHTML` or part
-of a server-rendered page. Lines games are drawn on the crossings, checkers and
-Reversi in squares, Hex and Chinese Checkers on the hexagon lattice. It draws a
-state it is given and decides nothing. Or draw your own: `VARIANT_SPECS[variant].grid`
-says how a game is traditionally drawn, and `turnChoices` says what to mark.
-
-### Saving and replaying a game
-
-A game is stored as its settings and a list of moves. Nothing else is needed
-to rebuild every position it passed through.
-
-```ts no-check
-import { createGame, replayMoves } from "@johnmorrisdotca/narabe";
-
-const record = game.moves.map(({ row, col, kind }) => ({ row, col, kind }));
-const positions = replayMoves(createGame(game.settings), record);
-positions.at(-1);   // the game as it stands, rebuilt from its record
-```
-
-The cookbook, with the output of each example, is under [Examples](#examples).
-
-### Embed builder
+### Embed builder / 埋め込みビルダー
 
 [Build a board position](https://johnmorrisdotca.github.io/narabe/builder.html), preview a native game and move record, and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. Choices stay in the URL; embeds read no storage. `<narabe-board game="freestyle" grid="15" size="small">` draws the starting board. Set `moves` to a JSON move array and `step` to inspect a replay position.
 
+[盤の局面を作り](https://johnmorrisdotca.github.io/narabe/builder.html)、ゲームと棋譜をその場で確かめて、element、iframe、module、React 19、Vue、Svelte、Angular、HTML、URL用のコードをコピーできます。選んだ内容はURLに残り、埋め込みはストレージを読みません。`<narabe-board game="freestyle" grid="15" size="small">`は開始の盤を描きます。`moves`にJSONの手の配列を、`step`に手数を指定すると、途中の局面を見られます。
+
 For Svelte, register the custom element in the browser.
+
+Svelteでは、ブラウザーでカスタム要素を登録します。
 
 ```svelte
 <script>
@@ -313,7 +266,11 @@ For Svelte, register the custom element in the browser.
 
 The optional `@johnmorrisdotca/narabe/element` entry exports `NarabeBoard`, `defineBoard`, `parseEmbedMoves`, `NARABE_EMBED_OPTION_KEYS`, `NARABE_DRAW_OPTION_KEYS` and `NarabeElementOptions`. `@johnmorrisdotca/narabe/element/define` registers the tag and reexports that entry. `state` exposes the structured position; `options` accepts advanced native settings and SVG drawing options. See [the embed guide](docs/embeds.md).
 
+任意の`@johnmorrisdotca/narabe/element`エントリーは、`NarabeBoard`、`defineBoard`、`parseEmbedMoves`、`NARABE_EMBED_OPTION_KEYS`、`NARABE_DRAW_OPTION_KEYS`、`NarabeElementOptions`をエクスポートします。`@johnmorrisdotca/narabe/element/define`はタグを登録し、同じ内容を再エクスポートします。`state`は構造化した局面を返し、`options`にはくわしいゲーム設定とSVG描画の設定を渡せます。[埋め込みのガイド](docs/embeds.md)もご覧ください。
+
 For Vue, register the element in the browser and configure `isCustomElement` to accept `narabe-board`.
+
+Vueでは、ブラウザーで要素を登録し、`isCustomElement`が`narabe-board`を受け付けるように設定します。
 
 ```vue
 <script setup>
@@ -323,41 +280,34 @@ onMounted(() => { void import("@johnmorrisdotca/narabe/element/define"); });
 <template><narabe-board game="freestyle" grid="15" size="small"></narabe-board></template>
 ```
 
-## Examples
+### Guides / ガイド
+
+| Guide / ガイド | What it covers / 内容 |
+| --- | --- |
+| [More examples / そのほかの例](docs/guides/more-examples.md) ([日本語](docs/guides/ja/more-examples.md)) | A CDN page, seeded games, captures, openings, pictures and colours<br>CDNのページ、シード付きの対局、石の取り、序盤ルール、画像と色 |
+| [Engine, React, drawing, saving / エンジン・React・描画・保存](docs/guides/react-drawing-saving.md) ([日本語](docs/guides/ja/react-drawing-saving.md)) | The engine alone, moving pieces, the React hook, SVG boards and saved games<br>エンジンだけの使い方、駒の移動、Reactフック、SVGの盤、棋譜の保存 |
+| [The games / ゲーム一覧](docs/guides/games.md) ([日本語](docs/guides/ja/games.md)) | All fifty-two games by family and key<br>52種類すべてのゲームを系統とキーで一覧 |
+| [Command line / コマンドライン](docs/guides/command-line.md) ([日本語](docs/guides/ja/command-line.md)) | Every command and option<br>すべてのコマンドとオプション |
+| [API at a glance / APIの一覧](docs/guides/api-overview.md) ([日本語](docs/guides/ja/api-overview.md)) | Exports by task, and finding games by kind<br>用途別のエクスポートと、種類からゲームを探す方法 |
+| [Architecture / 構成](docs/guides/architecture.md) ([日本語](docs/guides/ja/architecture.md)) | How the source is laid out<br>ソースの配置 |
+| [Accessibility / アクセシビリティ](docs/guides/accessibility.md) ([日本語](docs/guides/ja/accessibility.md)) | What the drawing provides and where it falls short<br>描画が用意するものと足りない点 |
+| [Embedding / 埋め込み](docs/embeds.md) | The board element and its options<br>盤の要素とオプション |
+
+## Examples / 例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The engine runs anywhere JavaScript does and draws nothing, so nothing here needs a browser or a network unless it says so.
 
-### A page with nothing else
+実行できるTypeScriptとJavaScriptの例は、`pnpm test:readme`でビルドしたパッケージを使って型チェックと実行をします。`// →`の後は実際の出力です。エンジンはJavaScriptが動く場所なら使え、何も描きません。断りがない限り、ブラウザーもネットワークも不要です。
 
-Save this as a file and open it. The engine decides who may play where; `boardSvg` draws the position as one SVG string, here from the CDN, and a click plays the point it lands on:
+More are in [More examples](docs/guides/more-examples.md).
 
-```html
-<!doctype html>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renju</title>
-<div id="board"></div>
-<script type="module">
-  import { createGame, playMove, indexOf } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/narabe@1/dist/index.js";
-  import { boardSvg } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/narabe@1/dist/draw.js";
+ほかの例は[そのほかの例](docs/guides/ja/more-examples.md)にあります。
 
-  let game = createGame({ variant: "renju", size: 15 });
-  const board = document.getElementById("board");
-  const draw = () => (board.innerHTML = boardSvg(game, { width: 480, title: "Renju", legal: true }));
-  board.addEventListener("click", (event) => {
-    const { left, top, width } = board.getBoundingClientRect();
-    const cell = width / 16;                        // the drawing has a margin of 0.9 of a cell
-    const point = { row: Math.round((event.clientY - top) / cell - 0.9), col: Math.round((event.clientX - left) / cell - 0.9) };
-    game = playMove(game, point);                   // an illegal point returns the same game
-    draw();
-  });
-  draw();
-</script>
-```
-
-### Play a few moves
+### Play a few moves / 何手か打つ
 
 A game is a value, `playMove` returns the next one, and an illegal move returns the state it was given, so a caller tests `next === state` and never needs a `try`:
+
+ゲームは1つの値です。`playMove`は次の局面を返します。認められない手では元の局面が返るため、`next === state`で判断でき、`try`は不要です。
 
 ```ts
 import { createGame, playMove, pointName, RULE_VARIANTS } from "@johnmorrisdotca/narabe";
@@ -369,26 +319,11 @@ console.log(pointName(15, { row: 7, col: 7 }));               // → H8
 console.log(playMove(game, { row: 7, col: 7 }) === game);     // → true: an occupied point changes nothing
 ```
 
-### Play a whole game, seeded
-
-A bot is yours to write; this is what it plays on. A seeded random and the engine's `legalPoints` play a game of gomoku to its end, the same game on every machine:
-
-```ts
-import { createGame, legalPoints, playMove, seededRandom } from "@johnmorrisdotca/narabe";
-
-const random = seededRandom(3);
-let game = createGame({ variant: "freestyle", size: 15 });
-while (game.status === "playing") {
-  const points = legalPoints(game);
-  game = playMove(game, points[Math.floor(random() * points.length)]!);
-}
-console.log(game.status, game.winner, game.winBy, game.moves.length);   // → won white line 136
-console.log(game.winningLine?.length);                                   // → 5
-```
-
-### Renju's forbidden moves
+### Renju's forbidden moves / 連珠の禁じ手
 
 Black may not make a double three, a double four or an overline in Renju; the engine knows which points are forbidden now, and why. Black has three in a row either way through H8 here, so H8 is a double three:
+
+連珠の黒は、三々、四々、長連を打てません。エンジンは、いま打てない点とその理由を知っています。この例では、黒がH8を通る2方向に石を2つずつ持つため、H8は三々です。
 
 ```ts
 import { createGame, forbiddenPoints, forbiddenReason, playMove, pointName } from "@johnmorrisdotca/narabe";
@@ -401,9 +336,11 @@ console.log(pointName(15, point!), forbiddenReason(game, point!));     // → H8
 console.log(playMove(game, point!) === game);                          // → true: the move is refused
 ```
 
-### Where a piece may go
+### Where a piece may go / 駒を動かせる場所
 
 For a game of moving pieces, `turnChoices` says what the player to move may do, and `pieceMoves` where one piece may go. A board needs nothing else to highlight moves:
+
+駒を動かすゲームでは、`turnChoices`が手番の人のできることを、`pieceMoves`が1つの駒の行き先を返します。手を強調表示するのに、盤の側で必要な情報はこれだけです。
 
 ```ts
 import { createGame, movePiece, pieceMoves, turnChoices } from "@johnmorrisdotca/narabe";
@@ -418,74 +355,11 @@ game = movePiece(game, from, pieceMoves(game, from)[0]!);
 console.log(game.toPlay);                                                 // → white
 ```
 
-### Flipping, and a count
-
-Reversi's discs flip where a stone brackets them, and `discCount` reads the position:
-
-```ts
-import { createGame, discCount, playMove } from "@johnmorrisdotca/narabe";
-
-let game = createGame({ variant: "reversi" });
-console.log(discCount(game.board));                                       // → { black: 2, white: 2 }
-game = playMove(game, { row: 2, col: 3 });
-console.log(discCount(game.board), game.toPlay);                          // → { black: 4, white: 1 } white
-```
-
-### Go: capture
-
-A stone with no liberties is captured. Here White's corner stone is taken the moment Black closes its second neighbour:
-
-```ts
-import { createGame, discCount, playMove } from "@johnmorrisdotca/narabe";
-
-let game = createGame({ variant: "go", size: 9 });
-for (const [row, col] of [[1, 0], [0, 0], [0, 1]]) game = playMove(game, { row, col });
-console.log(discCount(game.board));                                       // → { black: 2, white: 0 }
-```
-
-### The games that start with an opening protocol
-
-Which openings a game offers is the engine's to say, so a set-up screen asks it:
-
-```ts
-import { availableOpenings, createGame } from "@johnmorrisdotca/narabe";
-
-console.log(availableOpenings(createGame({ variant: "renju", size: 15 }).settings));
-// → [ 'free', 'rif', 'sakata', 'tarannikov', 'pro', 'longPro' ]
-```
-
-### Keep a game and play it back
-
-A game is its settings and its list of moves, and nothing else is needed to rebuild every position it passed through. A replay through the same engine can never disagree with the game that was played:
-
-```ts
-import { createGame, playMove, replayMoves } from "@johnmorrisdotca/narabe";
-
-let game = createGame({ variant: "renju", size: 15 });
-for (const [row, col] of [[7, 7], [7, 8], [6, 7], [8, 8]]) game = playMove(game, { row, col });
-
-const saved = JSON.stringify({ settings: game.settings, moves: game.moves.map(({ row, col, kind }) => ({ row, col, kind })) });
-const { settings, moves } = JSON.parse(saved);
-const positions = replayMoves(createGame(settings), moves);
-console.log(positions.length, positions.at(-1)!.board.every((cell, at) => cell === game.board[at]));   // → 5 true
-```
-
-### A picture of a position
-
-`boardSvg` draws a position as one SVG string, the way its game is traditionally drawn, with CSS variables a page can restyle:
-
-```ts
-import { createGame, playMove } from "@johnmorrisdotca/narabe";
-import { boardSvg } from "@johnmorrisdotca/narabe/draw";
-
-const game = playMove(createGame({ variant: "go", size: 9 }), { row: 4, col: 4 });
-const svg = boardSvg(game, { width: 300, title: "Go, move 1" });
-console.log(svg.startsWith("<svg"), svg.includes('role="img"'), svg.includes('aria-label="Go, move 1"'));   // → true true true
-```
-
-### A hook for React
+### A hook for React / Reactのフック
 
 `useNarabe` holds one game's state and its moves. It draws nothing, so the board is yours:
+
+`useNarabe`は1局の局面と手を保持します。何も描かないので、盤は自分で作ります。
 
 ```tsx no-run
 import { useNarabe } from "@johnmorrisdotca/narabe/react";
@@ -505,9 +379,11 @@ export function Reversi() {
 }
 ```
 
-### Use the command line
+### Use the command line / コマンドラインで使う
 
 Every command is a function of its arguments, and the same seed plays the same game on every machine:
+
+どのコマンドも引数だけで動きが決まります。同じシードなら、どのコンピューターでも同じ対局になります。
 
 ```sh
 npx @johnmorrisdotca/narabe play renju --size 9 --seed 7 --lang en
@@ -528,234 +404,27 @@ renju on 9 by 9, seed 7: 52 moves.
 White won by line.
 ```
 
-X is Black and O is White, and the random play is the same on every machine. The other commands are in [The command line](#the-command-line).
+X is Black and O is White, and the random play is the same on every machine. The other commands are in [The command line](docs/guides/command-line.md).
 
-### A look of your own
+Xが黒、Oが白です。ランダムな対局はどのコンピューターでも同じです。ほかのコマンドは[コマンドライン](docs/guides/ja/command-line.md)にあります。
 
-`boardSvg` paints with CSS variables, so a page restyles a board from outside, in light and dark:
+## The games / ゲーム一覧
 
-```css
-.board {
-  --nb-wood: #d9b26f;
-  --nb-line: #3b2a14;
-  --nb-black: #1b1b1b;
-  --nb-white: #fbf8ef;
-}
-@media (prefers-color-scheme: dark) {
-  .board { --nb-wood: #8a6b3a; --nb-line: #1b1206; }
-}
-```
+All fifty-two, by family and key, are in [The games](docs/guides/games.md). To search them by rule tags, see [Find games by kind](docs/guides/api-overview.md#find-games-by-kind).
 
-## The games
-
-| Family | Games |
-| --- | --- |
-| Five in a row | Gomoku (`freestyle`), Tournament Gomoku (`standard`), Renju (`renju`), Omok (`omok`), Caro (`caro`), Connect6 (`connect6`), Misère Five (`misereFive`), Hex Five (`hexFive`) |
-| Captures | Ninuki-renju (`ninuki`), Sannuki-renju (`sannuki`) |
-| Drops | Drop Four (`dropFour`), Ring Drop (`ringDrop`), Hole Drop (`holeDrop`), Hot Drop (`hotDrop`), Clear Drop (`clearDrop`), Giveaway Drop (`giveawayDrop`), Edge Drop (`edgeDrop`), Wormhole Drop (`wormDrop`) |
-| Small boards | Tic-tac-toe (`tictactoe`), Wild Tic-tac-toe (`wildTicTacToe`), Notakto (`notakto`), Trap Three (`trapThree`), Square Four (`squareFour`), Maker and Breaker (`makerBreaker`), Nine Men's Morris (`nineMensMorris`) |
-| Strange boards | Toroidal Five (`toroidalFive`), Obstacle Five (`obstacleFive`), Scattered Rocks (`scatteredRocks`), Rockfall (`rockfall`), Domino Five (`dominoFive`), Block Five (`blockFive`), Twist Five (`twistFive`), Twist Four (`twistFour`) |
-| Moving men | Breakthrough (`breakthrough`), Lines of Action (`linesOfAction`), Amazons (`amazons`) |
-| Flipping | Reversi (`reversi`), Classic Reversi (`classicReversi`), Anti-Reversi (`antiReversi`), Mini Reversi (`miniReversi`), Grand Reversi (`grandReversi`), Honeycomb (`honeycomb`) |
-| Races | Halma (`halma`), Chinese Checkers (`chineseCheckers`) |
-| Connection and territory | Hex (`hex`), Go (`go`) |
-| Checkers and draughts | Checkers (`checkers`), International Draughts (`internationalDraughts`), Brazilian Draughts (`brazilianDraughts`), Canadian Checkers (`canadianCheckers`), Russian Draughts (`russianDraughts`), Pool Checkers (`poolCheckers`) |
-
-The key in brackets is the game's `RuleVariant`. `RULE_VARIANT_LIST` lists
-them all, `boardSizesFor(variant)` says which boards each is played on, and
-`VARIANT_SPECS[variant]` is its row of rules.
-
-The engine holds no names or rules text, on purpose: those belong to the app
-that shows the games, in its own words and languages. The names above are the
-ones [Itsutsu](https://itsutsu.com/games) uses.
-
-### Find games by kind
-
-The game catalogue lists each variant's ID, board sizes and rule tags. Search
-uses tag IDs, names, readings and search terms in English, Japanese and French.
-Each game's tags include their broader tags, so a game with jumping captures
-also appears under capture.
-
-```ts
-import { facets, findGames, TAGS } from "@johnmorrisdotca/narabe/catalogue";
-
-console.log(findGames("territory games").map(({ variant }) => variant)); // ["go"]
-console.log(findGames({ tag: ["territory", "connection"], size: 13 }).map(({ variant }) => variant)); // ["hex", "go"]
-console.log(facets({ tag: "jumping-capture" }).tags.capture); // 6
-console.log(TAGS.find(({ id }) => id === "territory")?.en); // "Territory"
-```
-
-`GAME_CATALOGUE` gives the full list in the same order as `RULE_VARIANT_LIST`.
-`findGames()` takes text or a filter with `text`, `tag` and `size`. A list of
-tags matches any of them. `facets(query).tags` counts the matching games once
-per tag. The command line takes the same search words in `narabe games [query]`.
-
-## The command line
-
-```sh
-npx @johnmorrisdotca/narabe games                                 # every game, with its boards
-npx @johnmorrisdotca/narabe board renju --size 9                  # a starting position, as text
-npx @johnmorrisdotca/narabe play renju --size 9 --seed 7          # random play to the end
-npx @johnmorrisdotca/narabe play hex --size 11 --seed 7 --record > hex.json
-npx @johnmorrisdotca/narabe replay hex.json                       # read it back through the engine
-npx @johnmorrisdotca/narabe simulate reversi --games 200 --seed 1 # count how random games end
-```
-
-| Command or option | What it does |
-| --- | --- |
-| `games [query]` | lists game IDs, board sizes and default boards, with optional search by tag or game ID |
-| `board <game>` | prints the starting position as text: X for Black, O for White, `#` for a sealed square |
-| `play <game>` | random play to the end, or until it is called off; prints the position and the result |
-| `replay <file>` | reads a saved game back through the engine, from a file or from `--stdin`; exits 1 if the engine cannot play it out |
-| `simulate <game>` | plays many random games and counts Black's wins, White's wins, draws and games not finished |
-| `-s`, `--seed N` | the number a game's chance comes from; a fresh one is named on standard error if not given |
-| `--size N` | the board's side; the one the game opens on if not given |
-| `--games N` | `simulate`: how many games |
-| `--record` | `play`: prints the saved game as JSON, ready for `replay` |
-| `--stdin` | `replay`: reads the saved game from standard input |
-| `-j`, `--json` | prints JSON |
-| `--lang L` | `en`, `ja` or `fr` |
-
-The moves are random: this is a way to see the engine work and to check a
-record, not a player. A game of moving pieces need not end under random play,
-so `play` calls it off after a while and says so. The exit code is 0 when all
-went well, 1 when what was asked for could not be done and 2 when the command
-itself was wrong. The same seed plays the same game on every machine.
+52種類すべてを系統とキーで並べた一覧は、[ゲーム一覧](docs/guides/ja/games.md)にあります。ルールのタグで探すには、[種類からゲームを探す](docs/guides/ja/api-overview.md#種類からゲームを探す)をご覧ください。
 
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/narabe/docs/) has bilingual guides, local search, public signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/narabe/api.html) preserves export anchors.
 
-Everything below is exported from the package root, and every type is
-exported too. Deeper modules are reachable by path, such as
-`@johnmorrisdotca/narabe/rules/go`, for the pieces the root leaves out.
+[ドキュメント](https://johnmorrisdotca.github.io/narabe/docs/)には、2つの言語のガイド、サイト内検索、公開している型と引数と戻り値、確認済みの例があります。`pnpm docs:site`でソースから作ります。[APIの索引](https://johnmorrisdotca.github.io/narabe/api.html)は、各エクスポートへの以前のリンクを残しています。
 
-### Starting a game
+The signatures by task are in [The API at a glance](docs/guides/api-overview.md). `@johnmorrisdotca/narabe/draw` draws boards, `@johnmorrisdotca/narabe/react` is the React hook, `@johnmorrisdotca/narabe/catalogue` searches the games, and deeper modules such as `@johnmorrisdotca/narabe/rules/go` are reachable by path.
 
-```ts no-check
-createGame(settings?: Partial<GameSettings>, roll?: number): GameState
-normaliseSettings(settings: GameSettings): GameSettings  // clamps a size, a line length, an opening
-availableOpenings(settings: GameSettings): OpeningRule[]
-boardSizesFor(variant: RuleVariant): readonly number[]
-defaultBoardFor(variant: RuleVariant): number
+用途別の一覧は[APIの一覧](docs/guides/ja/api-overview.md)にあります。`@johnmorrisdotca/narabe/draw`は盤を描き、`@johnmorrisdotca/narabe/react`はReactフック、`@johnmorrisdotca/narabe/catalogue`はゲーム検索です。`@johnmorrisdotca/narabe/rules/go`のような深いモジュールも、パスで読み込めます。
 
-type GameSettings = {
-  variant: RuleVariant; size: number; winLength: number;
-  opening: OpeningRule;           // "free", "pro", "swap2", "rif", …
-  handicap: Handicap; headStart: HeadStart;
-  seed: number;                   // decides everything left to chance
-  capturesToWin: number; firstPlayer: "black" | "white" | "random";
-  obstacles: "none" | "hoshi"; drawLimit: "none" | "half" | "threeQuarters";
-  allowUndo: boolean; allowSkip: boolean; allowSwap: boolean; swapsPerSeat: number; allowResize: boolean;
-};
-```
-
-`roll`, a number from 0 to 1, draws the seed and a random opener where the
-settings leave them open. Pass `Math.random()` for a fresh game.
-
-### Playing
-
-```ts no-check
-playMove(state, point, kind?, colour?): GameState    // place a stone; colour where the mover picks it
-movePiece(state, from, to): GameState                 // step, slide or jump
-placePiece(state, cells): GameState                   // lay a queued domino or block
-twistBoard(state, quadrant, clockwise): GameState     // finish a twist game's move
-passTurn(state): GameState
-chooseColour(state, stone) / extendOpening(state)     // the swap openings' decisions
-swapSeats(state) / resign(state, loser) / winOnTime(state, loser) / forfeitTurn(state)
-growBoard(state) / shrinkBoard(state)
-undoMove(state): GameState
-skipMove(state, roll?): GameState
-```
-
-Each returns the state unchanged when the move is not allowed. The `can…`
-questions say so first: `isLegalMove`, `canPass`, `mustPass`, `canTwist`,
-`canUndo`, `canSkip`, `canSwapSeats`, `canChooseColour`, `canExtendOpening`,
-`canGrowBoard`, `canShrinkBoard`.
-
-### Asking
-
-```ts no-check
-turnChoices(state): TurnChoices | null   // what the player to move may do
-legalPoints(state): Point[]              // every point a stone may go now
-pieceMoves(state, from): Point[]         // where the piece on `from` may go
-piecePlacements(state): PieceCell[][]    // every fit for the queued piece
-forbiddenPoints(state): Point[]          // renju's and omok's forbidden shapes
-forbiddenReason(state, point): ForbiddenPattern | null
-findWinningLine(board, settings, point): Point[]
-rulesFor(settings, stone): ColourRules   // the rules for one colour, handicap included
-discCount(board) / scoreArea(board, size) / piecesHome(…)
-lastMove(state): Point | null
-longestPossibleGame(settings): number | null
-endsOnItsOwn(settings): boolean          // false where pieces can wander for ever
-```
-
-A finished game has `status` `"won"` or `"draw"`, `winner`, `winBy` (a
-`WinReason` such as `"line"`, `"captures"`, `"count"`, `"camp"`,
-`"connection"`, `"territory"` or `"blocked"`) and, for a line, the
-`winningLine`.
-
-### The board
-
-```ts no-check
-type Cell = "black" | "white" | "blocked" | "hot" | "worm" | null;
-type Point = { row: number; col: number };
-
-state.board: Cell[]                      // row-major, size × size
-indexOf(size, point) / pointOf(size, index) / isOnBoard(size, point)
-otherStone(stone)
-```
-
-`VARIANT_SPECS[variant].grid` says how a game is traditionally drawn: on the
-crossings of the lines (`"lines"`, like Go) or inside the squares (`"cells"`,
-like checkers). The hexagon-lattice games (`connects`, `hexagon`,
-`chineseCheckers` on the spec) are drawn with each row slid half a cell:
-`x = col + row / 2`, `y = row × √3 / 2`.
-
-### Records and notation
-
-```ts no-check
-replayMoves(start, moves, choices?, facts?): GameState[]   // every position a record passed through
-replayGame(stored: StoredGame): GameState                  // a stored game, as it stands
-replayTimeline(stored: StoredGame): GameState[]
-pointName(size, point): string            // "H8", counted from the bottom, with no I column
-columnLetter(col) / rowNumber(size, row)
-stonelessWord(kind): string | null        // "pass" or "timed out", for a move with no point
-seededRandom(seed): () => number          // the generator every seeded choice uses
-```
-
-### Constants
-
-`RULE_VARIANTS`, `RULE_VARIANT_LIST`, `VARIANT_SPECS`, `STONES`,
-`GAME_STATUS`, `MOVE_KINDS`, `WIN_REASONS`, `OPENING_RULES`, `DRAW_LIMITS`,
-`DEFAULT_SETTINGS`, `STAR_POINTS` and the rest compare a value without a
-string literal: `state.status === GAME_STATUS.won`.
-
-### Drawing
-
-```ts no-check
-boardSvg(state, options?): string        // one <svg> element, from "@johnmorrisdotca/narabe/draw"
-
-type DrawBoardOptions = {
-  width?: number; title?: string;        // pixels; what a screen reader says
-  lastMove?: boolean; winningLine?: boolean;   // marked unless false
-  forbidden?: boolean; legal?: boolean;  // off unless asked
-  selected?: Point;                      // a piece picked up
-}
-```
-
-### React
-
-```ts no-check
-useNarabe(settings?): {
-  state: GameState; choices: TurnChoices | null;
-  play(point, kind?, colour?): void; move(from, to): void; place(cells): void;
-  twist(quadrant, clockwise): void; pass(): void;
-  undo(): void; canUndo: boolean; reset(settings?): void;
-}
-```
-
-## Theming
+## Theming / テーマ
 
 `boardSvg` paints with CSS variables that each have a default, so a page
 restyles a board from outside: `--nb-wood`, `--nb-wood-deep`, `--nb-line`,
@@ -764,37 +433,39 @@ restyles a board from outside: `--nb-wood`, `--nb-wood-deep`, `--nb-line`,
 or on any ancestor. The engine and the React hook draw nothing, so have no
 theme.
 
-## Limits
+`boardSvg`は、それぞれに初期値があるCSS変数で色を塗ります。ページの側から盤の色を変えられます。変数は`--nb-wood`、`--nb-wood-deep`、`--nb-line`、`--nb-cell-light`、`--nb-cell-dark`、`--nb-black`、`--nb-white`、`--nb-accent`、`--nb-good`、`--nb-hot`、`--nb-worm`です。SVGを入れた要素か、その親の要素に設定します。エンジンとReactフックは何も描かないので、テーマはありません。
 
-| Limit | Value | Constant |
+## Limits / 上限
+
+| Limit / 上限 | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
-| Games | 52 | `RULE_VARIANT_LIST` |
-| Players | two colours, Black and White | `STONES` |
-| Board sides | 3 to 19; each game offers some of them | `ALL_BOARD_SIZES`, `boardSizesFor(variant)` |
-| Rule sets of checkers and draughts | 6 | `VARIANT_SPECS[…].checkers` |
-| Opening protocols besides none | 7 | `OPENING_RULE_LIST` |
-| A seed | a whole number below 2,147,483,648, when the engine draws one | `SEED_RANGE` |
-| The command line's seed | a whole number from 0 to 2,147,483,647 | |
-| The command line's `--games` | 1 to 10,000 | |
+| Games<br>ゲーム | 52 | `RULE_VARIANT_LIST` |
+| Players<br>対局者 | two colours, Black and White<br>黒と白の2色 | `STONES` |
+| Board sides<br>盤の一辺 | 3 to 19; each game offers some of them<br>3から19。ゲームごとに使える大きさが違います | `ALL_BOARD_SIZES`, `boardSizesFor(variant)` |
+| Rule sets of checkers and draughts<br>チェッカーとドラフツのルール | 6 | `VARIANT_SPECS[…].checkers` |
+| Opening protocols besides none<br>序盤ルール（なしを除く） | 7 | `OPENING_RULE_LIST` |
+| A seed<br>シード | a whole number below 2,147,483,648, when the engine draws one<br>エンジンが選ぶ場合は2,147,483,648未満の整数 | `SEED_RANGE` |
+| The command line's seed<br>コマンドラインのシード | a whole number from 0 to 2,147,483,647<br>0から2,147,483,647までの整数 | |
+| The command line's `--games`<br>コマンドラインの`--games` | 1 to 10,000<br>1から10,000 | |
 
 `createGame` brings settings that disagree with their game into line (a pinned
 line length wins over the player's choice, an opening the game does not offer
 falls back to free) rather than refusing them, and every move function returns
 the state it was given when a move is not allowed.
 
-## Accessibility
+`createGame`は、ゲームに合わない設定を断らず、合うように直します（ゲームで決まっているそろえる数は利用者の指定より優先し、そのゲームにない序盤ルールは自由になります）。どの手の関数も、認められない手では元の局面を返します。
+
+## Accessibility / アクセシビリティ
 
 A board is a picture, so what a person who cannot see it hears, and what a person who cannot point at it can do, are the host's to build; the package gives it what it needs to.
 
-- **One label for the drawing.** `boardSvg(state, { title })` gives the SVG `role="img"` and the title as its `aria-label`; with no title the drawing is `aria-hidden`, for a page that says the position some other way. Say the position in words beside it (the demo's status line says whose turn it is, the score and the result, and the move list is an ordered list of every move in plain text).
-- **Moves can be played without a pointer.** The engine has no pointer in it. `turnChoices` lists every point or piece that may be played now, `legalPoints` and `pieceMoves` give the squares, and `pointName` names a point as a person says it ("H8"), so a host can offer a list of moves, a text box or arrow keys. The package supplies no keyboard handling of its own.
-- **Not by colour alone.** The two sides differ in lightness (black and white stones, dark and light squares), and the last move, the winning line, the legal points and a selected piece are each marked by a shape and not only a colour, on the drawing.
-- **Motion.** The drawing has none. The demo fades a stone in over 160 ms only where the visitor has not asked for reduced motion.
-- **Colour and contrast.** Every colour of the drawing is a CSS variable (see [Theming](#theming)), so a page can raise contrast, and the demo follows the browser's light or dark.
-- **Touch.** The engine decides nothing about size. The demo's board fits a 390 px phone and its buttons are at least 44 pixels each way, which its browser test holds.
-- **Known to fall short.** The demo's board is played by pointer or touch only, and a screen reader hears its board as one image with a label. The Japanese words of the demo and of the command line have not been reviewed by a native reader.
+盤は画像です。見えない人に何を読み上げるか、指し示せない人がどう操作するかは、使う側で作ります。このパッケージは、そのために必要なものを用意します。
 
-## Browser support
+What the drawing provides, and where it is known to fall short, is in [the accessibility guide](docs/guides/accessibility.md).
+
+描画が用意するものと、分かっている不足は、[アクセシビリティのガイド](docs/guides/ja/accessibility.md)にあります。
+
+## Browser support / 対応ブラウザー
 
 Any browser from the last few years: the engine needs ES2020 and nothing else,
 and the SVG is plain SVG with CSS variables. It also runs in Node 22 and later,
@@ -803,13 +474,17 @@ installed from the tarball npm makes. The demo is a static page with no build
 step beyond the package's own, and its tests run in Chromium and WebKit,
 Safari's engine.
 
-## Languages
+ここ数年のブラウザーで使えます。エンジンに必要なのはES2020だけで、SVGはCSS変数を使う普通のSVGです。Node 22以降、Deno、Bunでも動きます。npmが作るtarballから入れた状態で、Linux、macOS、WindowsのNode 22と24でテストしています。デモは、パッケージ自体のビルド以外の手順がない静的ページで、テストはChromiumとWebKit（Safariのエンジン）で実行します。
+
+## Languages / 言語
 
 The engine speaks in constants, never in words: `RULE_VARIANTS.renju`,
 `WIN_REASONS.captures`. Names, rules text and pictures belong to the app that
-shows the games, in its own languages; the names in the table above are the
+shows the games, in its own languages; the names in [the games table](docs/guides/games.md) are the
 ones [Itsutsu](https://itsutsu.com/games) uses, and the demo page has its own
 English and Japanese.
+
+エンジンは言葉ではなく定数でやり取りします。例は`RULE_VARIANTS.renju`や`WIN_REASONS.captures`です。名前、ルール文、画像は、ゲームを見せるアプリが自分の言語で持ちます。ゲーム一覧の名前は[Itsutsu](https://itsutsu.com/games)で使っているもので、デモには独自の英語と日本語があります。
 
 The command line speaks English,
 Japanese and French (`--lang`, or the environment's language); the replay
@@ -821,23 +496,32 @@ listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and
 [issue template](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)
 for fixing one.
 
-## Roadmap
+コマンドラインは英語、日本語、フランス語に対応します（`--lang`か環境の言語）。再生用の要素にあるわずかな文言（タイトル、ボタン、手数）も同じ3言語で、`lang`に従います。**日本語とフランス語は、まだ母語話者の確認を受けていません。修正を歓迎します。** コマンドラインの文言とゲームのタグは、英語と並べて[docs/strings-ja.md](./docs/strings-ja.md)と[docs/strings-fr.md](./docs/strings-fr.md)にあります。直すための[issueテンプレート](https://github.com/johnmorrisdotca/narabe/issues/new?template=fix-a-translation.md)もあります。
+
+## Roadmap / 今後の予定
 
 - **narabe-bots**, the computer players, as a companion package beside this
   one (`@johnmorrisdotca/narabe-bots`): graded players from a random mover to
   a threat-space search, and specialists for Reversi, Go, draughts and the
   races. Apart, so that a project that wants only the rules never downloads a
   search
+  **narabe-bots**。このパッケージと並ぶ、コンピューターの打ち手のパッケージ（`@johnmorrisdotca/narabe-bots`）です。ランダムな打ち手から脅威を読む探索まで強さを分け、リバーシ、囲碁、ドラフツ、競走ゲーム専用の打ち手も用意します。ルールだけ使いたい場合に探索をダウンロードしないよう、分けます。
 - Seeded choices through [Tane](https://github.com/johnmorrisdotca/tane), the
   family's seeded-random package
+  このシリーズのシード付き乱数パッケージ[Tane](https://github.com/johnmorrisdotca/tane)を使った選択
 - Standard notations in and out: SGF for Go, PDN for draughts, RIF records for
   renju
+  標準の棋譜形式の読み書き。囲碁のSGF、ドラフツのPDN、連珠のRIF
 - A board component for React on top of `turnChoices` and `boardSvg`
-- More games: Pente, Lines of Action, Breakthrough, Amazons
+  `turnChoices`と`boardSvg`を使うReactの盤コンポーネント
+- More games: Pente
+  ゲームの追加: Pente
 
 Ideas and pull requests are welcome.
 
-## Architecture
+アイデアとプルリクエストを歓迎します。
+
+## Architecture / 構成
 
 Every game is a row of data in the variants table, and the engine reads the
 row, never the game's name, so games that share a mechanism share its code.
@@ -847,92 +531,13 @@ every function returns a new game. The rules are checked a second way by
 `simulation/`, which plays whole games and restates each family's rules by
 hand, so a wrong row cannot agree with itself.
 
-```text
-src/
-├── element.ts                   # board-position and replay embed
-├── element-define.ts            # default tag registration
-├── board.constants.ts    the board's geometry: line directions, star points and column letters
-├── catalogue.ts          the "/catalogue" entry with game tags, search and counts
-├── cli.ts                the command line as a pure function, with its words in English and Japanese
-├── cli-fr.data.ts        the command line's words in French
-├── constants.ts          the choices a game is made from, and every number the rules use
-├── draw.ts               the "/draw" entry: a position as one SVG string, drawn the way its game is traditionally drawn
-├── engine.ts             the engine: create a game, ask what is legal, play a move, pass, forfeit
-├── gameTags.data.ts      game tag labels, readings and search terms in English, Japanese and French
-├── index.ts              the main entry: the engine, the variants table, notation, replay and everything the rules modules export
-├── length.ts             how long a game can get, and what stops one that would never end
-├── notation.ts           points written as column letters and row numbers, and read back
-├── obstacles.ts          the rocks and hotspots laid on an obstacle board, from the game's seed
-├── react.ts              the "/react" entry: useNarabe, a hook over one game's state and its moves
-├── replay.ts             the stored shape of a game, and playing a stored game again
-├── spec.types.ts         the words a rule set is written in: the closed choices each game makes
-├── test-support.ts       helpers the tests share, such as drawing a position from a diagram
-├── types.ts              the engine's domain types: stones, points, settings, and the game state
-├── variantSpec.types.ts  one rule set as data, a row of the table the engine consults
-├── variantSpecs.ts       the table of variants, one row per game, which the engine reads instead of the game's name
-├── version.ts            the version, held to package.json by a test
-├── rules/  the rules, one module per mechanic, each delegated to by the engine
-│   ├── board.ts             board geometry shared by the engine and the rules, kept apart so a rule need not import the engine
-│   ├── camps.ts             the race games: pieces start in one corner and the aim is to fill the far one
-│   ├── captures.ts          the enemy stones a placed stone would capture, in the pair and triple capture games
-│   ├── checkers.ts          the checkers family: pieces on the board from the start, moving diagonally, with forced captures
-│   ├── checkers.types.ts    one jump of a capture: the piece taken and the square landed on
-│   ├── checkersCaptures.ts  how men and kings take in every game of the checkers family
-│   ├── checkersDraws.ts     the draws the checkers family writes down: a repeated position, and endings that must be won in time
-│   ├── chineseCheckers.ts   Chinese Checkers: the star board, stepping and jumping to the opposite point
-│   ├── choices.ts           what the colour to move may do this turn, and whether a rule narrowed it
-│   ├── creation.ts          the settings a game starts from, and the empty board laid out for them
-│   ├── drawLimit.ts         calling a game that could run for ever a draw
-│   ├── drop.ts              gravity: a stone played in a column comes to rest on its lowest empty cell
-│   ├── farCamp.ts           whether a game is a race to fill the opposite camp
-│   ├── flips.ts             the flipping games, Reversi and Othello: a stone goes where it brackets the other side's discs
-│   ├── forbidden.ts         forbidden moves as Renju and Omok define them, which need reading ahead
-│   ├── forcedPass.ts        the pass nobody should have to click for: skipped when no move exists
-│   ├── go.ts                Go: liberties, capture, the ko rule and the area count
-│   ├── growth.ts            changing the board's size in the middle of a game
-│   ├── handicap.ts          the rules a colour plays under: its variant's spec with the handicap laid over it
-│   ├── headStart.ts         head starts: handicap stones, free turns and the komi that goes with them
-│   ├── hex.ts               the connection game Hex: a rhombus of hexagons with a side each
-│   ├── hexagon.ts           a hexagon of hexagons embedded in a square grid
-│   ├── lines.ts             the line rule: runs of stones, wrapping edges and what wins
-│   ├── movers.ts            the moving games: Breakthrough, Lines of Action and Amazons, their moves and their endings
-│   ├── mills.ts             the mill games: the board of three squares, its lines, mills, and the man a mill takes
-│   ├── mechanics.ts         the extras some games add to placing a stone: drops, arrival effects, quarter turns and slides
-│   ├── noProgress.ts        a game nobody is getting anywhere in is a draw
-│   ├── opening.ts           opening protocols: placement limits and swap openings
-│   ├── pieces.ts            games with a fixed handful of pieces that move once all are down
-│   ├── queue.ts             the piece games: dominoes and tetrominoes drawn from one seeded queue
-│   ├── random.ts            a small seeded random, so anything left to chance replays the same
-│   ├── record.ts            what a game's record says about clocks and forfeits
-│   ├── rockfall.ts          rocks that land part way through a game
-│   ├── rocks.constants.ts   how an obstacle game's rocks are laid out
-│   ├── rocks.ts             the obstacle games' furniture as numbers to tune
-│   ├── rocks.types.ts       the types of those numbers
-│   ├── seats.ts             who sits where: seats are separate from colours because a swap can move a colour
-│   ├── stoneless.ts         whether a recorded move put nothing on the board, such as a pass
-│   ├── turns.ts             how many stones the colour to move has already placed this turn
-│   └── twist.ts             quadrant rotation: a turn ends by turning one quarter of the board
-└── simulation/  whole games played end to end by the tests, and the rules restated by hand to check them
-    ├── checkers.ts          the checkers family checked move by move against its hand-written rules
-    ├── checkersByHand.ts    the checkers family restated by hand, never read from the variants table
-    ├── checks.ts            the invariants checked after every kind of move, and an independent win scan
-    ├── chineseCheckers.ts   Chinese Checkers restated by hand
-    ├── connections.ts       the connection game restated by hand
-    ├── flips.ts             the flipping games restated by hand
-    ├── movers.ts            the moving games restated by hand: each move asked as yes or no, and each ending from the board
-    ├── mills.ts             the mill games restated by hand: the board from its shape, mills, takings and losses
-    ├── go.ts                Go restated by hand: liberties, capture, suicide, ko and the area count
-    ├── headStart.ts         each game's traditional head start, written out rather than read from the spec
-    ├── headStartBounds.ts   whether the favoured colour has made a turn of its own yet
-    ├── headStartDecides.ts  the replies from the other side after the free turns
-    ├── scan.ts              an independent reading of the board that knows nothing of the engine's checks
-    └── support.ts           the whole-game simulation harness the simulation tests share
-```
+どのゲームもルール一覧の表の1行です。エンジンはゲームの名前ではなく行の内容を読むため、同じ仕組みを持つゲームは同じコードを使います。エンジン本体（`engine.ts`）は小さく、仕組みごとに`rules/`のモジュールを使い、どの関数も新しいゲームを返します。ルールは`simulation/`でもう一度確かめます。ゲームを最後まで打ち、系統ごとのルールを手で書き直して照合するため、間違った行が自分自身と一致して通ることはありません。
 
-Tests sit beside the code they test (`*.test.ts`). `scripts/` builds the demo
-and its API reference page, and `demo/` is the page published on GitHub Pages.
+Every source file is listed in [the architecture guide](docs/guides/architecture.md).
 
-## The name
+すべてのソースファイルは[構成のガイド](docs/guides/ja/architecture.md)にあります。
+
+## The name / 名前
 
 *Narabe* (並べ) is Japanese for "line them up", the command form of *naraberu*
 (並べる), to set things in a row or side by side. It is the second half of
@@ -940,7 +545,9 @@ and its API reference page, and `demo/` is the page published on GitHub Pages.
 *na-ra-be*. Most of the games here are won by lining stones up, which is why
 the package carries it.
 
-## Where it comes from, and where it is used
+*Narabe*（並べ）は、*naraberu*（並べる）の命令形です。物を一列や横並びに置くことを指します。五目並べの後半で、*na-ra-be*と3拍で読みます。ここにあるゲームの多くは石を並べると勝つため、この名前にしました。
+
+## Where it comes from, and where it is used / 由来と使われている場所
 
 It is the rules behind [Itsutsu](https://itsutsu.com), a site where people play
 all of these games against each other and against graded computer players, and
@@ -948,15 +555,22 @@ it is the same code the site runs: Itsutsu installs this package at a released
 version. The [demo](https://johnmorrisdotca.github.io/narabe/) plays any of
 them in the browser.
 
+[Itsutsu](https://itsutsu.com)を動かしているルールです。Itsutsuでは、これらのゲームで人と対戦したり、強さを選べるコンピューターと遊んだりできます。サイトで動くのも同じコードで、Itsutsuはこのパッケージの公開版をインストールしています。[デモ](https://johnmorrisdotca.github.io/narabe/)では、どのゲームもブラウザーで遊べます。
+
 **Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/narabe/issues/new?template=add-my-project.md).**
 
-### Used by
+**どこかで使っていますか。[お知らせください](https://github.com/johnmorrisdotca/narabe/issues/new?template=add-my-project.md)。**
+
+### Used by / 使っているプロジェクト
 
 - [Itsutsu](https://itsutsu.com), which installs this package at a released version and runs every one of its games on it.
+  [Itsutsu](https://itsutsu.com)は、このパッケージの公開版をインストールし、すべてのゲームを動かしています。
 
 That is the whole list so far. Using Narabe in something? Open an [*Add my project*](https://github.com/johnmorrisdotca/narabe/issues/new?template=add-my-project.md) issue and we will add you.
 
-### The family
+今のところはこれだけです。Narabeを使っていますか。[*Add my project*](https://github.com/johnmorrisdotca/narabe/issues/new?template=add-my-project.md)のissueを開いてください。追加します。
+
+### The family / シリーズ
 
 <!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
 Narabe is one of thirty-two packages, each made for the same site, each at
@@ -1022,7 +636,7 @@ Narabe is one of thirty-two packages, each made for the same site, each at
 **This package is Narabe.** The demos of all thirty-two share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install --frozen-lockfile
@@ -1038,24 +652,38 @@ pnpm screenshots:readme  # retake the README's pictures into docs/images (builds
 
 `pnpm lint` checks formatting and lint rules with Biome, and `pnpm format` applies safe fixes. The Vitest coverage floors are in `vitest.config.ts`. Playwright compares the screenshot baselines in the pinned Linux Chromium environment used by CI and runs axe in Chromium and WebKit.
 
-`pnpm check` では Biome、型チェック、ビルド、Vitest のカバレッジ、パッケージを確認します。Playwright では axe でアクセシビリティを検査し、CI の Linux Chromium でスクリーンショットを比較します。
+`pnpm lint`はBiomeで書式とlintのルールを確認し、`pnpm format`は安全な修正を適用します。Vitestのカバレッジの下限は`vitest.config.ts`にあります。Playwrightは、CIと同じ固定バージョンのLinux Chromiumの環境でスクリーンショットを基準の画像と比較し、ChromiumとWebKitでaxeを実行します。
 
 The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs. [CONTRIBUTING.md](./CONTRIBUTING.md) also says how to add a game.
 
-## Contributing
+画像は管理者のMacで撮り、見た目が変わったときだけ撮り直します。画像は`docs/images`にあり、npmでインストールするパッケージには入りません。ゲームの追加方法は[CONTRIBUTING.md](./CONTRIBUTING.md)にもあります。
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md), which also says how to add a game. In short: run `pnpm check` before you push (see [Development](#development)).
+## Contributing / 貢献
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md), which also says how to add a game. In short: run `pnpm check` before you push (see [Development](#development--開発)).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md)をご覧ください。ゲームの追加方法もあります。pushする前に`pnpm check`を実行してください（[開発](#development--開発)をご覧ください）。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md).
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。
+
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
+[CHANGELOG.md](./CHANGELOG.md)をご覧ください。
+
 The latest release, 1.6.0, adds a tagged game catalogue that can be searched by name or kind; 1.5.1 let Go play a snapback; 1.5.0 added French to the command line and the replay element; 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
 
-## Licence
+最新の1.6.0では、名前や種類で探せるタグ付きのゲーム一覧を追加しました。1.5.1で囲碁のウッテガエシを打てるようにし、1.5.0でコマンドラインと再生用の要素にフランス語を追加し、1.4.0でNine Men's Morris、Breakthrough、Lines of Action、Amazonsを追加しました。
+
+## Licence / ライセンス
 
 [MIT](./LICENSE) © John Morris
 
+[MIT](./LICENSE)ライセンスです。
+
 The code is the only thing that ships: the package carries no data, art or sound of anyone else's, and the demo's pictures are drawn by the package.
+
+配布するのはコードだけです。パッケージにはほかの人のデータ、画像、音は含まれません。デモの画像はパッケージが描いています。

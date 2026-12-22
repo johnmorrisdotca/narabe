@@ -2,7 +2,7 @@
 title: State and data-driven rules
 section: explanation
 order: 7
-description: See how one state value and data-driven variant specs hold 48 games, and how seats differ from colours.
+description: See how one state value and data-driven variant specs hold 52 games, and how seats differ from colours.
 ---
 
 ## One position value
@@ -11,7 +11,7 @@ GameState holds settings, cells, moves, colour to play, seats, captures, opening
 
 ## The variant selects mechanics
 
-VARIANT_SPECS describes line rules, forbidden shapes, captures, turns, placement, grids, queues, camps, connections, draughts and Go. Settings normalize against that data. The root composes native mechanics rather than giving the UI fifty-two different engines. [The games](../../README.md#the-games) preserves the complete catalogue.
+VARIANT_SPECS describes line rules, forbidden shapes, captures, turns, placement, grids, queues, camps, connections, draughts and Go. Settings normalize against that data. The root composes native mechanics rather than giving the UI fifty-two different engines. [The games](games.md) preserves the complete catalogue.
 
 ## Seats differ from colours
 
