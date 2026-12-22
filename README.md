@@ -26,7 +26,7 @@ Gomoku and renju, Connect Four, tic-tac-toe, Reversi, Hex, Go, Halma, Chinese Ch
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, playing renju on a 15 by 15 board sixteen moves in, under the page's header with its language chooser and cloth swatches: the game chooser with its one-line rule, the board size, opponent and buttons on the left, the board of black and white stones on a wooden board in the middle and the move list on the right." width="720">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, playing renju on a 15 by 15 board sixteen moves in, under the page's header: the game chooser and its settings on the left, the board of black and white stones on a wooden board in the middle and the move list on the right." width="720">
 </picture>
 <br><em>Renju on a desk, sixteen moves in: the game chooser, the rule, the board and the move list.</em><br><em>パソコンの画面で、16手進んだ連珠。ゲームの選択欄、ルール、盤、手の一覧があります。</em>
 </td>
@@ -142,7 +142,7 @@ Each picture is a real board drawn by the package's `boardSvg`, taken from [the 
 <td align="center" valign="top" width="33%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/gomoku-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/gomoku-desk-light.webp" alt="Gomoku on a fifteen by fifteen board of crossings: black and white stones scattered after twenty-one random moves on a light wood board, the last move marked with a small dot." width="300">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/narabe/main/docs/images/gomoku-desk-light.webp" alt="Gomoku on a fifteen by fifteen board of crossings: black and white stones scattered after twenty-one random moves on a light wood board." width="300">
 </picture>
 <br><em><strong>Gomoku</strong> and the other four-and-five-in-a-row games, drawn on the crossings.</em><br><em><strong>五目並べ</strong>など、4つや5つを並べるゲームは交点に描きます。</em>
 </td>
