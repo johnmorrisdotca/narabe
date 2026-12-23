@@ -6,6 +6,7 @@ test-results/
 playwright-report/
 .readme-examples/
 .docs-examples/
+.usage/
 coverage/
 .env*
 !.env.example
