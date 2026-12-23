@@ -99,7 +99,8 @@ const opened = async (run) => {
 const seesBoard = async (scope) => {
   await scope.locator("narabe-board svg").first().waitFor({ timeout: 60_000 });
   const step = scope.locator("narabe-board .nb-step");
-  if ((await step.textContent()) !== "Step 3 of 3") throw new Error(`three moves were expected: ${await step.textContent()}`);
+  if ((await step.textContent()) !== "Step 3 of 3")
+    throw new Error(`three moves were expected: ${await step.textContent()}`);
   await scope.getByRole("button", { name: "Previous position" }).click();
   if ((await step.textContent()) !== "Step 2 of 3") throw new Error("the replay did not step back");
 };
@@ -184,8 +185,7 @@ await step("cdn-unpkg", () =>
 );
 
 await step("iframe", () => {
-  if (!existsSync(at("site", "embed.html")))
-    throw new Error("site/ is not built: `pnpm test:usage` builds it");
+  if (!existsSync(at("site", "embed.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
   return opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/narabe");
     await showPage(page, "iframe.html");

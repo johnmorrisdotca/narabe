@@ -20,9 +20,25 @@ describe("the embed panel's code", () => {
   });
 
   it("carries every choice into the code and the embed page's address", () => {
-    const chosen = { ...USUAL, game: "go", grid: 13, moves: [], lastMove: false, legal: true, controls: false, size: 640 };
+    const chosen = {
+      ...USUAL,
+      game: "go",
+      grid: 13,
+      moves: [],
+      lastMove: false,
+      legal: true,
+      controls: false,
+      size: 640,
+    };
     const code = snippet("html", chosen);
-    for (const attribute of ['game="go"', 'grid="13"', 'legal="true"', 'last-move="false"', 'controls="false"', 'width="640"'])
+    for (const attribute of [
+      'game="go"',
+      'grid="13"',
+      'legal="true"',
+      'last-move="false"',
+      'controls="false"',
+      'width="640"',
+    ])
       expect(code).toContain(attribute);
     expect(code).not.toContain("moves=");
     expect(snippet("iframe", chosen)).toContain("embed/?game=go&amp;grid=13&amp;last-move=false&amp;legal=true");

@@ -149,7 +149,7 @@ writeFileSync(
   `export const FAMILY_EMBED_BUILDER_WORDS = ${JSON.stringify(FAMILY_EMBED_BUILDER_WORDS)};\nexport ${familyEmbedBuilder.toString()};\n`,
 );
 const builderParts = {
-  builderHead: familyHead({
+  head: familyHead({
     id,
     title: "Narabe · build a board position embed",
     description: "Choose a game and moves, preview the board and copy its embed code.",
@@ -189,4 +189,8 @@ await bundle({
   outfile: "site/page-frame.js",
 });
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.
-await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*", "./games.js"] });
+await bundle({
+  entryPoints: ["demo/embed-panel.js"],
+  outfile: "site/embed-panel.js",
+  external: ["./dist/*", "./games.js"],
+});

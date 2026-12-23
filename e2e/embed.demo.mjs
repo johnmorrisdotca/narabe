@@ -25,7 +25,9 @@ test("the embed page draws what its address says, with the credit line, and fits
   await expect(page.locator("narabe-board .nb-step")).toHaveText("2手中2手目");
   await expect(page.locator("kazoku-page-credits")).toContainText("Narabe パッケージ");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
-  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.then(() => undefined))));
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((animation) => animation.finished.then(() => undefined))),
+  );
   expect((await new AxeBuilder({ page }).analyze()).violations.map(({ id }) => id)).toEqual([]);
   expect(errors).toEqual([]);
 });
@@ -54,7 +56,10 @@ test("Put it in your page: the choices reach the code, the picture and the embed
 test("Put it in your page: every game has a few moves to show", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
   await page.getByTestId("embed-panel").scrollIntoViewIfNeeded();
-  const games = await page.getByTestId("embed-game").locator("option").evaluateAll((list) => list.map((o) => o.value));
+  const games = await page
+    .getByTestId("embed-game")
+    .locator("option")
+    .evaluateAll((list) => list.map((o) => o.value));
   const failed = [];
   for (const game of games) {
     await page.getByTestId("embed-game").selectOption(game);

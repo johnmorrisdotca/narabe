@@ -2,7 +2,7 @@
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import "./dist/element-define.js";
 import * as N from "./dist/index.js";
-import { GAMES, GROUPS } from "./games.js";
+import { GROUPS } from "./games.js";
 import { boardAttributes, embedAddress, snippet, USUAL } from "./snippets.js";
 
 const panel = document.getElementById("embed-panel");
@@ -51,8 +51,7 @@ function fillGames() {
     ...GROUPS.map((group) => {
       const optgroup = document.createElement("optgroup");
       optgroup.label = lang() === "ja" ? group.nameJa : group.name;
-      for (const game of group.games)
-        optgroup.append(new Option(lang() === "ja" ? game.kanji : game.name, game.key));
+      for (const game of group.games) optgroup.append(new Option(lang() === "ja" ? game.kanji : game.name, game.key));
       return optgroup;
     }),
   );
@@ -79,7 +78,8 @@ function fillGrids() {
 /** The picture the code makes: the board itself. */
 function preview() {
   const board = document.createElement("narabe-board");
-  for (const [name, value] of Object.entries(boardAttributes(now()))) if (name !== "width") board.setAttribute(name, value);
+  for (const [name, value] of Object.entries(boardAttributes(now())))
+    if (name !== "width") board.setAttribute(name, value);
   return board;
 }
 
@@ -110,8 +110,7 @@ for (const button of options.querySelectorAll("[data-toggle]"))
     refresh();
   });
 
-panel.generate = ({ kind, size, preview: picture }) =>
-  snippet(kind, { ...now(), size }, picture ? "" : undefined);
+panel.generate = ({ kind, size, preview: picture }) => snippet(kind, { ...now(), size }, picture ? "" : undefined);
 panel.preview = ({ kind }) => (kind === "iframe" ? undefined : preview());
 panel.credits = () =>
   lang() === "ja" ? "Narabe は MIT ライセンスのオープンソースです。" : "Narabe is open source under the MIT licence.";

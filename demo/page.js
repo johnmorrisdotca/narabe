@@ -11,15 +11,13 @@ const SQRT3_2 = Math.sqrt(3) / 2;
 // reader: the page says so in Japanese only. Set as text, never as HTML.
 const WORDS = {
   en: {
-    pitch:
-      "Pick a board game and play it here, with a friend or a random mover.",
+    pitch: "Pick a board game and play it here, with a friend or a random mover.",
     name: "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.",
     nameLink: "About the name",
     pageDocs: "Docs",
     pageApi: "API reference",
     pageBack: "The games",
-    pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment.",
+    pageApiIntro: "Every export of every entry point, with its signature and its doc comment.",
     game: "Game",
     board: "Board",
     opponent: "Opponent",
@@ -78,8 +76,7 @@ const WORDS = {
     foot: "Made by John Morris for Itsutsu. Nothing here is stored or sent anywhere.",
   },
   ja: {
-    pitch:
-      "ボードゲームを選んで、友だちやランダムに打つ相手と遊べます。",
+    pitch: "ボードゲームを選んで、友だちやランダムに打つ相手と遊べます。",
     name: "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
