@@ -1,3 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <!-- family:thumbnail -->
+    <link rel="icon" href="<!-- family:icon -->" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="narabe.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
       <div class="narabe-layout">
         <section class="fam-panels setup-panel" aria-label="Set up">
           <div class="fam-panel">
@@ -44,4 +57,42 @@
           </div>
         </section>
       </div>
-      __UNREVIEWED__
+      <!-- family:unreviewed -->
+      <section class="more" aria-labelledby="embed-title">
+        <h2 id="embed-title" data-say="embedTitle">Put it in your page</h2>
+        <p data-say="embedText"></p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
+          <div slot="options" class="embed-options" id="embed-options">
+            <div class="fam-row">
+              <label class="fam-label" for="embed-game" data-say="game">Game</label>
+              <select class="fam-field embed-game" id="embed-game" data-testid="embed-game"></select>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-grid-label" data-say="board">Board</span>
+              <fieldset class="fam-seg" id="embed-grid" aria-labelledby="embed-grid-label" data-testid="embed-grid"></fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-position-label" data-say="embedPosition">Position</span>
+              <fieldset class="fam-seg" aria-labelledby="embed-position-label" data-choice="position">
+                <button type="button" data-value="few" data-say="embedFew">A few moves</button>
+                <button type="button" data-value="empty" data-say="embedEmpty">Start</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-show-label" data-say="embedShow">Show</span>
+              <fieldset class="fam-seg" aria-labelledby="embed-show-label" data-toggles="">
+                <button type="button" data-toggle="lastMove" data-say="embedLast">Last move</button>
+                <button type="button" data-toggle="legal" data-say="embedLegal">Legal moves</button>
+                <button type="button" data-toggle="controls" data-say="embedControls">Replay buttons</button>
+              </fieldset>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="page.js"></script>
+  </body>
+</html>
