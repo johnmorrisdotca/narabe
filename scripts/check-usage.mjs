@@ -185,7 +185,8 @@ await step("cdn-unpkg", () =>
 );
 
 await step("iframe", () => {
-  if (!existsSync(at("site", "embed", "index.html"))) throw new Error("site/ is not built: `pnpm test:usage` builds it");
+  if (!existsSync(at("site", "embed", "index.html")))
+    throw new Error("site/ is not built: `pnpm test:usage` builds it");
   return opened(async (page) => {
     await serve(page, "https://johnmorrisdotca.github.io", at("site"), "/narabe");
     await showPage(page, "iframe.html");
