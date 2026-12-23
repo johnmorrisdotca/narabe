@@ -73,8 +73,8 @@ export type SlideMove = {
 /**
  * The squares each capture has passed through so far, move by move, or null
  * for a move that took nothing. A draughts multi-jump is kept as one move a hop,
- * so its second hop reads the whole chain: g5, e3, then c1. The owner, 2026-09-24,
- * from vint.ee's replays: "I found out how they do their moves".
+ * so its second hop reads the whole chain: g5, e3, then c1. The format follows
+ * vint.ee's replays.
  *
  * Read from the ENGINE's moves (`captured`, `continuedChain`), which a replay
  * of the record rebuilds; a stored move keeps neither.

@@ -5,10 +5,8 @@ import { VARIANT_SPECS } from "./variantSpecs.ts";
 /**
  * How long a game can get, and whether anything stops it.
  *
- * The owner's question is about cost rather than patience: a game that never ends
- * is a row written to, read and drawn for ever. The answer is not the same for
- * every game here, and the difference is mechanical rather than a matter of
- * degree.
+ * A game that never ends keeps costing writes, reads and draws. Whether play
+ * has a finite limit depends on the game's rules.
  *
  * A placement game is bounded by its own board. Every move fills a point and
  * no point is ever given back, so the longest possible game is the number of

@@ -309,10 +309,9 @@ describe("a stalled game names the rule that drew it", () => {
 
   it("names the no-progress rule for a stalled Chinese Checkers game, as it does for Halma", () => {
     /*
-     * The owner, 2026-09-15: a stalled Chinese Checkers game is a draw by the
-     * no-progress rule, in Halma's words. It used to be the one game whose
-     * stall said it "could not be finished"; all 50 measured bot games were
-     * won, so it can be.
+     * A stalled Chinese Checkers game uses the same no-progress draw wording
+     * as Halma. All 50 measured bot games ended in a win, so a stall alone
+     * gives no reason to call the game unfinishable.
      *
      * Every move here leaves its piece where it stood, so neither side gets any
      * nearer home whichever way the camps face — a stall on any board.

@@ -7,9 +7,8 @@ import { otherStone } from "./board.ts";
 /**
  * The pass nobody should have to click for.
  *
- * The owner, on Othello: "when you CANNOT make a move… probably don't need to wait
- * for the player to skip. we skip for him I presume." The flipping games always
- * did — `playFlip` hands the turn straight back when the other colour has
+ * Skip a turn automatically when the player has no legal move. The flipping
+ * games already do this: `playFlip` hands the turn back when the other colour has
  * nowhere to go — but every other game with a forced pass stopped and waited:
  * a piece that fits nowhere, a point every one of which a handicap forbids.
  * The player was sent a "your move" for a turn with nothing in it, and the game

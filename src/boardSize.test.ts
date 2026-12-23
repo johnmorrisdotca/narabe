@@ -15,7 +15,7 @@ import { sizeForVariant, VARIANT_SPECS } from "./variantSpecs.ts";
  */
 describe("sizeForVariant", () => {
   it("gives a game with a board of its own that board", () => {
-    // Reversi is 8×8 and nothing else. This is the case the owner found.
+    // Reversi always uses its 8×8 board, even with a different size in the settings.
     expect(sizeForVariant("reversi", 19)).toBe(8);
     expect(sizeForVariant("reversi", 8)).toBe(8);
     expect(sizeForVariant("grandReversi", 15)).toBe(10);

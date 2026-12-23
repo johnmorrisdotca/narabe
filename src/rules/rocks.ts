@@ -8,14 +8,12 @@ import type { RockLayout, RockRules } from "./rocks.types.ts";
 /**
  * The obstacle games' furniture as rules to tune.
  *
- * Obstacle Five scatters six dead points and two hotspots, and nothing says
- * why six or why two. The owner, 2026-09-16: make the numbers parameters, playtest
- * every combination with the computer players, and name only the two or three
- * that play well. So this module lays out rocks from a `RockRules` and a seed,
- * and lands them on a board — at the start or partway through — and decides
- * nothing about which combinations are games. `obstacles.playtest.test.ts`
- * is what asks that, and the two it named are rows in `VARIANT_SPECS` with a
- * `rocks` field: Scattered Rocks and Rockfall.
+ * Obstacle Five fixes the counts at six dead points and two hotspots. This
+ * module takes both counts from `RockRules` so every combination can be
+ * playtested with computer players. It uses the seed to lay out the rocks at
+ * the start or partway through. Only two or three combinations that play well
+ * get names. `obstacles.playtest.test.ts` yielded two rows with a `rocks` field
+ * in `VARIANT_SPECS`, Scattered Rocks and Rockfall.
  */
 
 /** A rock game's rules, read off its spec, or null for a game with no rocks. */
