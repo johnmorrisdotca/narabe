@@ -89,3 +89,8 @@ main {
 kazoku-page-header {
   margin-bottom: 12px;
 }
+
+kazoku-page-credits {
+  display: block;
+  margin-top: 24px;
+}
