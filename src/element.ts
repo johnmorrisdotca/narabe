@@ -396,6 +396,7 @@ export class NarabeBoard extends ElementBase {
       const style = this.ownerDocument.createElement("style");
       style.setAttribute("data-narabe-embed-style", "");
       const dark =
+        ":where([data-narabe-embed]) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
         "[data-narabe-embed]{--nb-wood:#66563c;--nb-wood-deep:#423c31;--nb-line:#ece8dc;--nb-cell-light:#6a604d;--nb-cell-dark:#423c31;--nb-white:#ece8dc;--nb-black:#121512}[data-narabe-embed] .nb-step{color:#ece8dc}";
       style.textContent =
         "[data-narabe-embed]{--nb-wood:#d9b36c;--nb-wood-deep:#a9824a;--nb-line:#3a2a1a;--nb-cell-light:#ecd9a8;--nb-cell-dark:#a9824a;--nb-white:#f6f3ea;--nb-black:#1c1c1c}[data-narabe-embed] svg{display:block;width:100%;height:auto}[data-narabe-embed] .nb-replay{display:flex;align-items:center;gap:8px;color:light-dark(#1f2320,#ece8dc)}[data-narabe-embed] .nb-replay input{min-width:0;flex:1;min-height:44px}[data-narabe-embed] button{min-width:44px;min-height:44px;font:inherit}[data-narabe-embed] .nb-step{font:14px/1.5 system-ui,sans-serif}" +
