@@ -674,9 +674,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md)をご覧ください。
 
-The latest release, 1.6.0, adds a tagged game catalogue that can be searched by name or kind; 1.5.1 let Go play a snapback; 1.5.0 added French to the command line and the replay element; 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
+The latest release, 1.6.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged; 1.6.0 added a tagged game catalogue that can be searched by name or kind; 1.5.1 let Go play a snapback; 1.5.0 added French to the command line and the replay element; 1.4.0 added Nine Men's Morris, Breakthrough, Lines of Action and Amazons.
 
-最新の1.6.0では、名前や種類で探せるタグ付きのゲーム一覧を追加しました。1.5.1で囲碁のウッテガエシを打てるようにし、1.5.0でコマンドラインと再生用の要素にフランス語を追加し、1.4.0でNine Men's Morris、Breakthrough、Lines of Action、Amazonsを追加しました。
+最新の1.6.1では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。1.6.0で名前や種類で探せるタグ付きのゲーム一覧を追加しました。1.5.1で囲碁のウッテガエシを打てるようにし、1.5.0でコマンドラインと再生用の要素にフランス語を追加し、1.4.0でNine Men's Morris、Breakthrough、Lines of Action、Amazonsを追加しました。
 
 ## Licence / ライセンス
 

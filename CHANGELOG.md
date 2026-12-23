@@ -6,9 +6,15 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-23
+
 ### Changed
 
 - The README is in English and Japanese in one file, with its longer parts moved into guides that have Japanese copies. The demo, the documentation site and a guide give the game count as 52, and the keywords are cut to 40.
+
+### Fixed
+
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
 
 ## [1.6.0] - 2026-12-22
 
@@ -160,7 +166,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   measures whether a head start settles a game, and the source and its tests
   ship in the package beside the build.
 
-[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.1...HEAD
+[1.6.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.4.0...v1.5.0
