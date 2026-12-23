@@ -81,3 +81,11 @@ main {
   border-radius: 12px;
   padding: 12px;
 }
+
+:root {
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
+}
+kazoku-page-header {
+  margin-bottom: 12px;
+}

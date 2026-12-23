@@ -148,9 +148,14 @@ test("the cloth patches in the header change the felt behind the board", async (
   await open(page);
   const felt = () => page.locator(".play").evaluate((el) => getComputedStyle(el).backgroundImage);
   const green = await felt();
-  await tap(page, 'button[data-cloth="blue"]');
+  const cloth = async (name) => {
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator(`header kazoku-menu.fam-menu [data-cloth="${name}"]`).click();
+    await page.keyboard.press("Escape");
+  };
+  await cloth("blue");
   expect(await felt()).not.toBe(green);
-  await tap(page, 'button[data-cloth="green"]');
+  await cloth("green");
   expect(await felt()).toBe(green);
 });
 
@@ -214,7 +219,12 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const surface = page.locator('[data-testid="board"]').first();
   const before = await surface.boundingBox();
-  await page.locator("[data-help-switch]").click();
+  const help = async () => {
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+    await page.keyboard.press("Escape");
+  };
+  await help();
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
     // A row in a tab that is not showing has its line, and shows it when the tab opens.
@@ -251,7 +261,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("[data-help-switch]").click();
+  await help();
   await expect(lines.first()).toBeHidden();
   expect(errors).toEqual([]);
 });

@@ -15,7 +15,7 @@ const WORDS = {
     name: "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.",
     nameLink: "About the name",
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pageBack: "The games",
     pageApiIntro: "Every export of every entry point, with its signature and its doc comment.",
     game: "Game",
@@ -80,7 +80,7 @@ const WORDS = {
     name: "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
-    pageApi: "API リファレンス",
+    pageApi: "API",
     pageBack: "ゲーム",
     pageApiIntro:
       "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",

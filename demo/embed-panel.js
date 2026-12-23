@@ -38,7 +38,12 @@ function fewMoves(game, grid) {
     if (N.canTwist(state)) state = N.twistBoard(state, 0, true);
     if (state === before) break;
   }
-  return state.moves;
+  // The element's move reader refuses a "shoot" kind (Amazons); replay reads the shot from the position without it.
+  return state.moves.map((move) => {
+    if (move.kind !== "shoot") return move;
+    const { kind: _shoot, ...shot } = move;
+    return shot;
+  });
 }
 
 function now() {
