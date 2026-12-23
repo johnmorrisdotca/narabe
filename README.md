@@ -291,6 +291,11 @@ onMounted(() => { void import("@johnmorrisdotca/narabe/element/define"); });
 | [API at a glance / APIの一覧](docs/guides/api-overview.md) ([日本語](docs/guides/ja/api-overview.md)) | Exports by task, and finding games by kind<br>用途別のエクスポートと、種類からゲームを探す方法 |
 | [Architecture / 構成](docs/guides/architecture.md) ([日本語](docs/guides/ja/architecture.md)) | How the source is laid out<br>ソースの配置 |
 | [Accessibility / アクセシビリティ](docs/guides/accessibility.md) ([日本語](docs/guides/ja/accessibility.md)) | What the drawing provides and where it falls short<br>描画が用意するものと足りない点 |
+| [Plain HTML and CDNs / 通常の HTML と CDN](docs/guides/html-and-cdn.md) ([日本語](docs/guides/ja/html-and-cdn.md)) | One script tag from jsDelivr or unpkg<br>jsDelivr か unpkg の script タグ1つで使います |
+| [Vite and webpack / Vite と webpack](docs/guides/bundlers.md) ([日本語](docs/guides/ja/bundlers.md)) | Install it and show a board in a bundled project<br>インストールして、バンドラーを使うプロジェクトで盤面を表示します |
+| [Embed in an iframe / iframe で埋め込む](docs/guides/embed-in-an-iframe.md) ([日本語](docs/guides/ja/embed-in-an-iframe.md)) | A board position, with no code of your own<br>コードを書かずに、局面を置きます |
+| [React, Vue, Svelte and Angular / React、Vue、Svelte、Angular](docs/guides/frameworks.md) ([日本語](docs/guides/ja/frameworks.md)) | The board element in each framework<br>各フレームワークで盤の要素を使います |
+| [TypeScript and Node / TypeScript と Node](docs/guides/typescript-and-node.md) ([日本語](docs/guides/ja/typescript-and-node.md)) | The types, and the rules on a server<br>型定義と、サーバーでのルールの使い方です |
 | [Embedding / 埋め込み](docs/embeds.md) | The board element and its options<br>盤の要素とオプション |
 
 ## Examples / 例
