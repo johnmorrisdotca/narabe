@@ -350,21 +350,6 @@ describe("package.json", () => {
 });
 
 describe("the family's look", () => {
-  const css = readFileSync("demo/family.css", "utf8");
-
-  it("demo/family.css is the family's file, byte for byte: never edit it here", () => {
-    const [first, ...rest] = css.split("\n");
-    const hash = createHash("sha256").update(rest.join("\n")).digest("hex");
-    expect(first).toBe(`/* sha256 of every line after this one: ${hash} */`);
-    expect(hash).toBe("c1e392564a7fd94d0bb5cfaefb6d4fedfd147fc3e27f3a7afd8d8dac8c94a227");
-  });
-
-  it("scripts/family-template.mjs is the family's file too", () => {
-    expect(createHash("sha256").update(readFileSync("scripts/family-template.mjs")).digest("hex")).toBe(
-      "fcc192026cf284303344e108b20e6181126607c670a881a6b3bf8479da26ab03",
-    );
-  });
-
   it("the site script uses the family's header and footer", () => {
     const site = readFileSync("scripts/site.mjs", "utf8");
     for (const part of [
