@@ -78,7 +78,7 @@ const WORDS = {
   ja: {
     pitch: "ボードゲームを選んで、友だちやランダムに打つ相手と遊べます。",
     name: "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
     pageBack: "ゲーム",

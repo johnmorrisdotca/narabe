@@ -148,7 +148,7 @@ writeFileSync(
         id: "narabe",
         words: {
           en: words("Every export of every entry point, with its signature and its doc comment.", "The games", "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.", "About the name", "Made by John Morris for Itsutsu."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。", "ゲーム", "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。", "名前について（英語）", "John Morris が Itsutsu のために作りました。"),
+          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。", "ゲーム", "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。", "名前について", "John Morris が Itsutsu のために作りました。"),
         },
       });
     </script>`,
