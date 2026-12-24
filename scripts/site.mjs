@@ -36,6 +36,18 @@ const HEADER = {
     description: "52種類の盤上ゲームを、ひとつのルールエンジンで遊べます。",
   },
 };
+const BUILDER_HEADER = {
+  en: {
+    name: "Narabe 並べ",
+    what: "Embed builder",
+    description: "Choose a board game and moves, preview a position and copy its embed code.",
+  },
+  ja: {
+    name: "並べ Narabe",
+    what: "埋め込みコードの作成",
+    description: "ゲームと棋譜を選び、局面のプレビューを確認して、ページに埋め込むコードをコピーできます。",
+  },
+};
 const API_HEADER = {
   en: {
     name: "Narabe 並べ",
@@ -170,7 +182,7 @@ const builderParts = {
 };
 writeFileSync(
   "site/builder.html",
-  filled("builder.html", builderParts, { header: pageHeaderHtml(HEADER), credits: credits() }),
+  filled("builder.html", builderParts, { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() }),
 );
 cpSync("demo/embed", "site/embed", { recursive: true });
 const embedCredits = pageCreditsHtml(

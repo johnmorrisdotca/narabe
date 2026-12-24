@@ -542,6 +542,8 @@ Every source file is listed in [the architecture guide](docs/guides/architecture
 
 すべてのソースファイルは[構成のガイド](docs/guides/ja/architecture.md)にあります。
 
+<a name="the-name"></a>
+
 ## The name / 名前
 
 *Narabe* (並べ) is Japanese for "line them up", the command form of *naraberu*
@@ -586,11 +588,11 @@ Narabe は、同じサイトのために作られた 49 個のパッケージの
 **Games — board / ボードゲーム**
 
 - [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
-  ドミノと Mexican Train。
+  ドミノとメキシカントレイン。
 - [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
   駒の階級を隠して遊ぶ戦略ゲーム。
 - [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games on one engine.
-  アブストラクトなボードゲームを一つのエンジンで。
+  アブストラクトゲームを一つのエンジンで。
 - [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
   バックギャモンとその派生ルール。
 - [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): a conquest game on a real map.
@@ -705,7 +707,7 @@ Narabe は、同じサイトのために作られた 49 個のパッケージの
 - [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
   横長の欧文・かな書体。
 - [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
-  オープンソースの文字エディター。
+  フォントの字形を描くオープンソースのエディター。
 
 **Developer tools / 開発ツール**
 

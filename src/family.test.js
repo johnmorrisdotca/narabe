@@ -29,7 +29,7 @@ const ELEMENT_FILES = {
 };
 // The Pages workflow is one text in every package. A package that also builds a documentation site adds the steps that
 // build and check it, and those lines are left out before the text is compared.
-const PAGES_SHA256 = "f45c33dd0403551588b8b00882cfd0c1d953d2095e558ffab0f7451b8cdb6ef6";
+const PAGES_SHA256 = "38c68ef24f88e4d4bf49873bbf75ffaf4c7bd4e1615c4f964f49661417ab32d0";
 
 describe("the family template", () => {
 
