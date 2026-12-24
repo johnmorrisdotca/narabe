@@ -11,15 +11,13 @@ const SQRT3_2 = Math.sqrt(3) / 2;
 // reader: the page says so in Japanese only. Set as text, never as HTML.
 const WORDS = {
   en: {
-    pitch:
-      "Fifty-two board games, one rules engine. Pick a game and play it here, two to a screen or against a random mover.",
+    pitch: "Pick a board game and play it here, with a friend or a random mover.",
     name: "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.",
     nameLink: "About the name",
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pageBack: "The games",
-    pageApiIntro:
-      "Every export of every entry point, with its signature and its doc comment. Made from the source when the site is built, so it cannot fall behind the code.",
+    pageApiIntro: "Every export of every entry point, with its signature and its doc comment.",
     game: "Game",
     board: "Board",
     opponent: "Opponent",
@@ -65,18 +63,27 @@ const WORDS = {
     reason_connection: "joining both sides",
     reason_blocked: "leaving the other side no move",
     reason_territory: "territory",
+    embedTitle: "Put it in your page",
+    embedText:
+      "Choose a game and a board, then take the code for your page. Each tab shows the same position: a script tag, your own code, or an iframe.",
+    embedPosition: "Position",
+    embedFew: "A few moves",
+    embedEmpty: "Start",
+    embedShow: "Show",
+    embedLast: "Last move",
+    embedLegal: "Legal moves",
+    embedControls: "Replay buttons",
     foot: "Made by John Morris for Itsutsu. Nothing here is stored or sent anywhere.",
   },
   ja: {
-    pitch:
-      "52種類の盤上ゲームを、ひとつのルールエンジンで。ゲームを選んで、ここで遊べます。ひとつの画面で二人で、またはランダムに打つ相手と。",
+    pitch: "ボードゲームを選んで、友だちやランダムに打つ相手と遊べます。",
     name: "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。",
     nameLink: "名前について（英語）",
     pageDocs: "ドキュメント",
-    pageApi: "API リファレンス",
+    pageApi: "API",
     pageBack: "ゲーム",
     pageApiIntro:
-      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。サイトをビルドするときにソースから作るので、コードとずれません。",
+      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",
     game: "ゲーム",
     board: "盤",
     opponent: "相手",
@@ -122,6 +129,16 @@ const WORDS = {
     reason_connection: "両側をつないだため",
     reason_blocked: "相手の打つ手がなくなったため",
     reason_territory: "陣地",
+    embedTitle: "自分のページに入れる",
+    embedText:
+      "ゲームと盤を選んで、ページに入れるコードをコピーします。どのタブも同じ局面を表示します。script タグ、自分のコード、iframe から選べます。",
+    embedPosition: "局面",
+    embedFew: "数手進めた形",
+    embedEmpty: "開始時",
+    embedShow: "表示",
+    embedLast: "最後の手",
+    embedLegal: "打てる手",
+    embedControls: "再生ボタン",
     foot: "John Morris が Itsutsu のために作りました。ここでは何も保存せず、どこにも送りません。",
   },
 };

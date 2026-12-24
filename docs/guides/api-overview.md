@@ -2,7 +2,7 @@
 title: The API at a glance
 section: explanation
 order: 13
-description: The exports by task: starting, playing, asking, records, drawing, React and the game catalogue.
+description: "The exports by task: starting, playing, asking, records, drawing, React and the game catalogue."
 ---
 
 Everything below is exported from the package root, and every type is

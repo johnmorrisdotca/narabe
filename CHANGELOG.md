@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. The embed page has a credit line. デモに、ページの説明とクレジット、「自分のページに入れる」パネルを加えました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページにもクレジットを加えました。
+- Guides for a plain page, bundlers, frameworks, an iframe and TypeScript, whose examples are built and run from the packed package. 通常のページ、バンドラー、フレームワーク、iframe、TypeScript のガイドを加えました。例は、npm で配るのと同じ形にまとめたパッケージを使って、ビルドして実行しています。
+
 ## [1.6.1] - 2026-12-23
 
 ### Changed

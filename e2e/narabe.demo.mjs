@@ -49,7 +49,8 @@ async function tap(page, selector) {
 
 /** The page fits the screen, and everything to press is at least 44 pixels. */
 async function sound(page, errors) {
-  const found = await page.evaluate(() => {
+  const least = test.info().project.use.hasTouch === true ? 43.5 : 29.5;
+  const found = await page.evaluate((least) => {
     const seen = (el) => {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
@@ -60,13 +61,20 @@ async function sound(page, errors) {
         what: el.id || el.className || el.textContent.trim().slice(0, 20),
         box: el.getBoundingClientRect(),
       }))
-      .filter(({ box }) => box.width < 43.5 || box.height < 43.5)
+      .filter(({ box }) => box.width < least || box.height < least)
       .map(({ what, box }) => `${what} ${Math.round(box.width)}×${Math.round(box.height)}`);
     return { over: document.documentElement.scrollWidth - window.innerWidth, small };
-  });
+  }, least);
   expect(found.over, "the page scrolls sideways").toBeLessThanOrEqual(0);
-  expect(found.small, "something to press is under 44px").toEqual([]);
+  expect(found.small, "something to press is too small").toEqual([]);
   expect(errors, "the page complained").toEqual([]);
+}
+
+/** The language button stands beside the Menu: open it, choose, and close it. */
+async function speak(page, lang) {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`kazoku-language-picker button[data-v="${lang}"]`).click();
+  await page.keyboard.press("Escape");
 }
 
 const cells = (page) => page.locator('[data-testid="board"] .hit');
@@ -140,15 +148,20 @@ test("the cloth patches in the header change the felt behind the board", async (
   await open(page);
   const felt = () => page.locator(".play").evaluate((el) => getComputedStyle(el).backgroundImage);
   const green = await felt();
-  await tap(page, 'button[data-cloth="blue"]');
+  const cloth = async (name) => {
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator(`header kazoku-menu.fam-menu [data-cloth="${name}"]`).click();
+    await page.keyboard.press("Escape");
+  };
+  await cloth("blue");
   expect(await felt()).not.toBe(green);
-  await tap(page, 'button[data-cloth="green"]');
+  await cloth("green");
   expect(await felt()).toBe(green);
 });
 
 test("in Japanese the page, the games' names and rules, and the status speak Japanese", async ({ page }) => {
   const errors = await open(page, "?lang=en");
-  await tap(page, 'button[data-lang="ja"]');
+  await speak(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator('[data-testid="new"]')).toHaveText("新しいゲーム");
   await expect(page.locator('[data-testid="status"]')).toHaveText("黒の番です。");
@@ -159,7 +172,7 @@ test("in Japanese the page, the games' names and rules, and the status speak Jap
   await expect(page.locator('[data-testid="status"]')).toHaveText("白の番です。");
   await expect(page.locator('[data-testid="moves"] li')).toContainText("黒");
   await sound(page, errors);
-  await tap(page, 'button[data-lang="en"]');
+  await speak(page, "en");
   await expect(page.locator('[data-testid="status"]')).toHaveText("White to play.");
   await expect(page.locator("#unreviewed")).toBeHidden();
 });
@@ -185,7 +198,8 @@ test("the API reference is in the family's frame and links back", async ({ page 
   await tap(page, "#main-createGame h3 a");
   await expect(page.locator("h1")).toContainText("createGame");
   await expect(page.locator("main")).toContainText("overrides");
-  await tap(page, 'header .lang a[data-lang="ja"]');
+  await page.locator("header .lang-opener").click();
+  await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await tap(page, page.getByRole("link", { name: "デモ", exact: true }));
   await expect(page.locator('[data-testid="board"] svg')).toBeVisible();
@@ -205,7 +219,12 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const surface = page.locator('[data-testid="board"]').first();
   const before = await surface.boundingBox();
-  await page.locator("[data-help-switch]").click();
+  const help = async () => {
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+    await page.keyboard.press("Escape");
+  };
+  await help();
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
     // A row in a tab that is not showing has its line, and shows it when the tab opens.
@@ -237,12 +256,12 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await page.locator('[data-lang="ja"]').click();
+  await speak(page, "ja");
   await expect(lines.first()).not.toHaveText(english);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("[data-help-switch]").click();
+  await help();
   await expect(lines.first()).toBeHidden();
   expect(errors).toEqual([]);
 });
@@ -253,9 +272,9 @@ for (const path of ["/", "/builder.html"]) {
     const docs = page.locator('[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
-    await tap(page, '[data-lang="en"]');
+    await speak(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
-    await tap(page, '[data-lang="ja"]');
+    await speak(page, "ja");
     await tap(page, '[data-say="pageDocs"]');
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");

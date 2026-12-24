@@ -9,7 +9,7 @@ const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
-    pageApi: "API reference",
+    pageApi: "API",
     pitch: "Choose a board game and moves, preview a position and copy its embed code.",
     name: "Narabe means arranging in Japanese.",
     nameLink: "About the name",
@@ -23,7 +23,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API リファレンス",
+    pageApi: "API",
     pitch: "ゲームと棋譜を選び、局面のプレビューを確認して、ページに埋め込むコードをコピーできます。",
     name: "「並べ」は物を並べることを表す言葉です。",
     nameLink: "名前について",

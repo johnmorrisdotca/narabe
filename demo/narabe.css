@@ -1,7 +1,7 @@
 /* Narabe's own: the setup, the board and its record, and the API reference. Everything shared is in family.css, loaded before this. */
 :root {
-  --intro-room: 9.5rem;
-  --intro-room-wide: 5.5rem;
+  --intro-room: 8rem;
+  --intro-room-wide: 5.25rem;
   --wood: #dcb67a;
   --wood-deep: #b88a4a;
   --line: #3b2f22;
@@ -29,6 +29,9 @@
   --line: #2a1f13;
 }
 
+kazoku-page-header {
+  margin-bottom: 12px;
+}
 .narabe-layout {
   display: grid;
   gap: 16px;
@@ -258,9 +261,23 @@ select.fam-field {
   background-repeat: no-repeat;
 }
 
-/* Keep navigation width stable when the language changes. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
+/* "Put it in your page": the panel's choices. */
+.embed-options {
+  display: grid;
+  gap: 8px;
+}
+.embed-options .fam-row {
+  gap: 8px 14px;
+}
+.embed-options fieldset {
+  min-inline-size: 0;
+  margin: 0;
+}
+.embed-game {
+  max-width: 100%;
+}
+
+kazoku-page-credits {
+  display: block;
+  margin-top: 24px;
 }
