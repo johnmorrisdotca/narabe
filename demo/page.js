@@ -11,13 +11,32 @@ const SQRT3_2 = Math.sqrt(3) / 2;
 // reader: the page says so in Japanese only. Set as text, never as HTML.
 const WORDS = {
   en: {
-    pitch: "Pick a board game and play it here, with a friend or a random mover.",
+    pitch: "Board games on one screen. Play any of 52 games with a friend or a random mover.",
     name: "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.",
+    foot: "Made by John Morris for Itsutsu. Nothing here is stored or sent anywhere.",
     nameLink: "About the name",
     pageDocs: "Docs",
     pageApi: "API",
-    pageBack: "The games",
-    pageApiIntro: "Every export of every entry point, with its signature and its doc comment.",
+    builderTitle: "Embed builder",
+    four: "Four in a row wins.",
+    five: "Five in a row wins.",
+    mill: "After placing the pieces, you win if your opponent has only two left or cannot move.",
+    discsGoal: "The player with more discs at the end wins.",
+    placeStone: "Tap an empty spot to place a stone.",
+    placeColour: "Choose a colour, then tap an empty square.",
+    dropStone: "Tap a column to drop a stone.",
+    movePiece: "Tap a piece, then tap where it should go.",
+    placeThenMove: "Tap to place a piece. To move it, tap the piece and then its destination.",
+    removePiece: "Tap the piece you want to take.",
+    shootArrow: "Tap a queen, its destination and then the square to block with an arrow.",
+    turnQuarter: "Tap to place a stone, then tap an arrow to turn that quarter.",
+    placePiece: "Tap a spot the next piece will cover.",
+    flipDiscs:
+      "Tap a spot that traps a row of opposing discs between yours. If your opponent has no move, you play again.",
+    goPass: "Tap to place a stone, or tap Pass. Two passes in a row end the game. The higher score wins.",
+    checkersGoal: "You win if your opponent cannot move.",
+    jump: "You must capture whenever you can. If you can keep jumping, tap the next landing square.",
+    setup: "Set up",
     game: "Game",
     board: "Board",
     opponent: "Opponent",
@@ -73,17 +92,33 @@ const WORDS = {
     embedLast: "Last move",
     embedLegal: "Legal moves",
     embedControls: "Replay buttons",
-    foot: "Made by John Morris for Itsutsu. Nothing here is stored or sent anywhere.",
   },
   ja: {
-    pitch: "ボードゲームを選んで、友だちやランダムに打つ相手と遊べます。",
+    pitch: "ひとつの画面で遊ぶボードゲーム。52種類のゲームを友だちやランダムに打つ相手と遊べます。",
     name: "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。",
+    foot: "John Morris が Itsutsu のために作りました。ここでは何も保存せず、どこにも送りません。",
     nameLink: "名前について",
     pageDocs: "ドキュメント",
     pageApi: "API",
-    pageBack: "ゲーム",
-    pageApiIntro:
-      "すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。",
+    builderTitle: "埋め込みコードの作成",
+    four: "4つ並べると勝ちです。",
+    five: "5つ並べると勝ちです。",
+    mill: "駒を置き終えたら、相手の駒が2つになるか、相手が動けなくなると勝ちです。",
+    discsGoal: "最後に石が多いほうの勝ちです。",
+    placeStone: "空いているところをタップして石を置きます。",
+    placeColour: "色を選んでから、空いているマスをタップします。",
+    dropStone: "石を落としたい列をタップします。",
+    movePiece: "動かす駒をタップしてから、行き先をタップします。",
+    placeThenMove: "置きたい場所をタップします。動かすときは駒をタップしてから、行き先をタップします。",
+    removePiece: "取りたい駒をタップします。",
+    shootArrow: "クイーン、行き先、矢でふさぐマスの順にタップします。",
+    turnQuarter: "石を置く場所をタップしてから、回したい区画の矢印をタップします。",
+    placePiece: "次の駒が重なる場所をタップします。",
+    flipDiscs: "相手の石をはさめる場所をタップします。相手が置けないときは、もう一度あなたの番です。",
+    goPass: "石を置く場所か「パス」をタップします。2回続けてパスすると対局が終わり、点数の高いほうが勝ちです。",
+    checkersGoal: "相手が動けなくなると勝ちです。",
+    jump: "取れるときは必ず取ります。続けて跳べるときは、次に着くマスをタップします。",
+    setup: "対局の設定",
     game: "ゲーム",
     board: "盤",
     opponent: "相手",
@@ -139,13 +174,17 @@ const WORDS = {
     embedLast: "最後の手",
     embedLegal: "打てる手",
     embedControls: "再生ボタン",
-    foot: "John Morris が Itsutsu のために作りました。ここでは何も保存せず、どこにも送りません。",
   },
 };
 
 const el = {
   game: document.getElementById("game"),
   rule: document.getElementById("rule"),
+  ruleGames: document.getElementById("rule-games"),
+  ruleName: document.getElementById("rule-name"),
+  ruleGoal: document.getElementById("rule-goal"),
+  ruleDetail: document.getElementById("rule-detail"),
+  ruleControls: document.getElementById("rule-controls"),
   size: document.getElementById("size"),
   opponent: document.getElementById("opponent"),
   newGame: document.getElementById("new"),
@@ -187,6 +226,7 @@ page = familyLanguage({
     docsLink();
     fillGames();
     fillSizes();
+    showRules(ruleGame);
     render();
   },
 });
@@ -205,11 +245,60 @@ function fillGames() {
     el.game.append(optgroup);
   }
   if (chosen !== "") el.game.value = chosen;
+  for (const [game, chip] of ruleChips) chip.textContent = japanese() ? game.kanji : game.name;
 }
+
+// Reading the rules of another game leaves the current position alone.
+let ruleGame;
+const ruleChips = new Map();
+for (const game of GAMES) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = "fam-chip";
+  chip.dataset.game = game.key;
+  chip.addEventListener("click", () => showRules(game));
+  el.ruleGames.append(chip);
+  ruleChips.set(game, chip);
+}
+
+function controlsFor(spec) {
+  if (spec.go) return "goPass";
+  if (spec.flips) return "flipDiscs";
+  if (spec.movers === "amazons") return "shootArrow";
+  if (spec.movers || spec.camps || spec.chineseCheckers || spec.checkers) return "movePiece";
+  if (spec.pieces !== null) return "placeThenMove";
+  if (spec.queue !== null) return "placePiece";
+  if (spec.quadrantSize !== null) return "turnQuarter";
+  if (spec.anyColour) return "placeColour";
+  if (spec.placement === N.PLACEMENTS.drop) return "dropStone";
+  return "placeStone";
+}
+
+function showRules(game) {
+  ruleGame = game;
+  const spec = N.VARIANT_SPECS[game.key];
+  for (const [choice, chip] of ruleChips) chip.setAttribute("aria-pressed", String(choice === game));
+  el.ruleName.textContent = gameName(game.key);
+  const goal = spec.checkers ? "checkersGoal" : game.goal;
+  el.ruleGoal.hidden = !goal;
+  el.ruleGoal.textContent = goal ? t(goal) : "";
+  el.ruleDetail.textContent = japanese() ? game.ruleJa : game.rule;
+  el.ruleControls.textContent = t(controlsFor(spec));
+  if (spec.mills) el.ruleControls.textContent += ` ${t("removePiece")}`;
+  if (spec.checkers) el.ruleControls.textContent += ` ${t("jump")}`;
+}
+
+document.addEventListener("family-tab", ({ detail }) => {
+  if (detail.tab !== "how") return;
+  const selected = ruleChips.get(ruleGame);
+  if (selected) el.ruleGames.scrollTop = selected.offsetTop - el.ruleGames.offsetTop;
+});
 
 const params = new URLSearchParams(location.search);
 fillGames();
 el.game.value = GAMES.some((game) => game.key === params.get("game")) ? params.get("game") : "freestyle";
+
+const gameForSetup = () => GAMES.find((game) => game.key === el.game.value);
 
 function fillSizes() {
   const variant = el.game.value;
@@ -220,8 +309,8 @@ function fillSizes() {
     sizes.includes(wanted) ? wanted : variant === N.RULE_VARIANTS.go ? 9 : N.defaultBoardFor(variant),
   );
   el.size.disabled = sizes.length < 2;
-  const game = GAMES.find((one) => one.key === variant);
-  el.rule.textContent = (japanese() ? game?.ruleJa : game?.rule) ?? "";
+  const game = gameForSetup();
+  el.rule.textContent = japanese() ? game.ruleJa : game.rule;
   el.colour.hidden = !N.VARIANT_SPECS[variant].anyColour;
 }
 
@@ -244,6 +333,7 @@ function newGame() {
 el.game.addEventListener("change", () => {
   params.delete("size");
   fillSizes();
+  showRules(gameForSetup());
   newGame();
 });
 el.size.addEventListener("change", newGame);
@@ -733,12 +823,14 @@ function renderText() {
 }
 
 fillSizes();
+showRules(gameForSetup());
 newGame();
 document.documentElement.dataset.ready = "true";
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  for (const link of document.querySelectorAll('[data-say="pageDocs"], #use .fam-actions a[href^="docs/"]')) {
+    link.setAttribute("href", href);
+  }
 }
 docsLink();

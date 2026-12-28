@@ -6,10 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-28
+
 ### Added
 
 - The demo has a page header and credits, and a "Put it in your page" panel with the code for a script tag, a module, React, Vue, Angular, Svelte and an iframe. The embed page has a credit line. デモに、ページの説明とクレジット、「自分のページに入れる」パネルを加えました。パネルでは、script タグ、モジュール、React、Vue、Angular、Svelte、iframe のコードを選べます。埋め込みページにもクレジットを加えました。
 - Guides for a plain page, bundlers, frameworks, an iframe and TypeScript, whose examples are built and run from the packed package. 通常のページ、バンドラー、フレームワーク、iframe、TypeScript のガイドを加えました。例は、npm で配るのと同じ形にまとめたパッケージを使って、ビルドして実行しています。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.6.1] - 2026-12-23
 
@@ -171,7 +174,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   measures whether a head start settles a game, and the source and its tests
   ship in the package beside the build.
 
-[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.2...HEAD
+[1.6.2]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...v1.6.0
 [1.5.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.0...v1.5.1

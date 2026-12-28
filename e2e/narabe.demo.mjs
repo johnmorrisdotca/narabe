@@ -26,6 +26,9 @@ async function open(page, address = "?lang=en", ready = 'html[data-ready="true"]
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) =>
+    route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" />', contentType: "image/svg+xml" }),
+  );
   await page.route(`${test.info().project.use.baseURL}/**`, (route) => {
     const { pathname } = new URL(route.request().url());
     const file = join(site, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
@@ -55,7 +58,7 @@ async function sound(page, errors) {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
     };
-    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .family a")]
+    const small = [...document.querySelectorAll("button:not(:disabled), input, select, nav a, footer .fam-kinds a")]
       .filter(seen)
       .map((el) => ({
         what: el.id || el.className || el.textContent.trim().slice(0, 20),
@@ -77,15 +80,22 @@ async function speak(page, lang) {
   await page.keyboard.press("Escape");
 }
 
+async function pageLink(page, selector) {
+  const direct = page.locator(`header nav > a${selector}`);
+  if (await direct.isVisible()) return direct;
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  return page.locator(`header kazoku-menu.fam-menu .fam-menu-pages > a${selector}`);
+}
+
 const cells = (page) => page.locator('[data-testid="board"] .hit');
 
 test("opens on gomoku, in the family's look, with an empty board to play on", async ({ page }) => {
   const errors = await open(page);
-  await expect(page.locator("h1")).toHaveText("Narabe並べ");
+  await expect(page.locator("h1")).toHaveText("Narabe 並べ");
   await expect(page.locator('[data-testid="game"]')).toHaveValue("freestyle");
   await expect(cells(page)).toHaveCount(81);
   await expect(page.locator('[data-testid="status"]')).toHaveText("Black to play.");
-  await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Narabe");
+  await expect(page.locator("footer .fam-kinds a[aria-current='page']")).toHaveText("Narabe");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toMatch(
     /^rgb\((244, 239, 228|20, 22, 20)\)$/,
   );
@@ -137,11 +147,37 @@ test("the board keeps one steady size as games change, and fits the screen", asy
   const box = async () =>
     page.locator('[data-testid="board"]').evaluate((el) => Math.round(el.getBoundingClientRect().width));
   const first = await box();
+  const board = await page.locator('[data-testid="board"]').boundingBox();
+  const setup = await page.locator(".setup-panel").boundingBox();
+  const { width, height } = page.viewportSize();
+  if (width < 960) {
+    expect(board.y + board.height).toBeLessThanOrEqual(setup.y);
+  } else {
+    expect(board.y + board.height).toBeLessThanOrEqual(height);
+    expect(setup.y + setup.height).toBeLessThanOrEqual(height);
+  }
   for (const game of ["tictactoe", "go", "honeycomb", "checkers"]) {
     await page.locator('[data-testid="game"]').selectOption(game);
     expect(await box()).toBe(first);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("How to play follows the game and lets you read other rules without losing a move", async ({ page }) => {
+  const errors = await open(page, "?lang=en&game=go");
+  await tap(page, cells(page).first());
+  await tap(page, '[data-family-tabs] [aria-controls="how"]');
+  const choices = page.locator("#rule-games .fam-chip");
+  await expect(choices).toHaveCount(await page.locator("#game option").count());
+  await expect(page.locator('#rule-games [data-game="go"]')).toHaveAttribute("aria-pressed", "true");
+  await tap(page, '#rule-games [data-game="freestyle"]');
+  await expect(page.locator("#rule-detail")).toContainText("Five or more");
+  await speak(page, "ja");
+  await expect(page.locator("#rule-detail")).toContainText("5つ以上");
+  await tap(page, '[data-family-tabs] [aria-controls="play"]');
+  await expect(page.locator("#game")).toHaveValue("go");
+  await expect(page.locator('[data-testid="moves"] li')).toHaveCount(1);
+  await sound(page, errors);
 });
 
 test("the cloth patches in the header change the felt behind the board", async ({ page }) => {
@@ -201,12 +237,14 @@ test("the API reference is in the family's frame and links back", async ({ page 
   await page.locator("header .lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
-  await tap(page, page.getByRole("link", { name: "デモ", exact: true }));
+  const demo = await pageLink(page, '[href$="index.html?lang=ja"]');
+  await expect(demo).toHaveText("デモ");
+  await tap(page, demo);
   await expect(page.locator('[data-testid="board"] svg')).toBeVisible();
   await sound(page, errors);
 });
 
-// The Help switch in the family header (scripts/family-template.mjs): off, the page is as it was; on, every
+// The Help switch in the family header: off, the page is as it was; on, every
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
 test("Help is off at first, and on it shows a line under each option row, in either language, without resizing the play area", async ({
   page,
@@ -268,14 +306,16 @@ test("Help is off at first, and on it shows a line under each option row, in eit
 
 for (const path of ["/", "/builder.html"]) {
   test(`Docs follows the selected language on ${path}`, async ({ page }) => {
-    const errors = await open(page, `${path.slice(1)}?lang=ja`);
-    const docs = page.locator('[data-say="pageDocs"]');
+    const ready = path === "/" ? 'html[data-ready="true"]' : "#bld-stage svg";
+    const errors = await open(page, `${path.slice(1)}?lang=ja`, ready);
+    const docs = await pageLink(page, '[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
+    await page.keyboard.press("Escape");
     await speak(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
     await speak(page, "ja");
-    await tap(page, '[data-say="pageDocs"]');
+    await tap(page, await pageLink(page, '[data-say="pageDocs"]'));
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     expect(errors).toEqual([]);
