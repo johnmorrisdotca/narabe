@@ -4,25 +4,27 @@
     <!--family:head-->
     <!-- family:thumbnail -->
     <link rel="icon" href="<!-- family:icon -->" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="narabe.css" />
+    <!-- family:styles -->
   </head>
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:play-->
       <div class="narabe-layout">
-        <section class="fam-panels setup-panel" aria-label="Set up">
+        <section class="fam-panels setup-panel" data-say-label="setup">
           <div class="fam-panel">
-            <label class="fam-label" for="game" data-say="game"></label>
-            <select id="game" class="fam-field" data-testid="game" data-help-en="Choose which of the games to play. Its rule is written just below." data-help-ja="遊ぶゲームを選びます。ルールはすぐ下に書かれています。" data-help-after></select>
+            <div class="fam-row">
+              <label class="fam-label" for="game" data-say="game"></label>
+              <select id="game" class="fam-field" data-testid="game" data-help-en="Choose which of the games to play. Its rule is written just below." data-help-ja="遊ぶゲームを選びます。ルールはすぐ下に書かれています。" data-help-after></select>
+            </div>
             <p id="rule" class="rule fam-muted" data-testid="rule"></p>
-            <div class="row" data-help-en="Board is how big the board is. Opponent is a friend who takes turns on this screen, or a computer that plays random moves. Changing either starts a new game." data-help-ja="「盤」は盤の大きさです。「相手」は、この画面で交代して打つ友だちか、ランダムに打つコンピューターです。どちらを変えても新しいゲームになります。">
-              <label class="fam-label">
+            <div class="fam-row settings" data-help-en="Board is how big the board is. Opponent is a friend who takes turns on this screen, or a computer that plays random moves. Changing either starts a new game." data-help-ja="「盤」は盤の大きさです。「相手」は、この画面で交代して打つ友だちか、ランダムに打つコンピューターです。どちらを変えても新しいゲームになります。">
+              <label class="fam-label fam-row">
                 <span data-say="board"></span>
                 <select id="size" class="fam-field" data-testid="size"></select>
               </label>
-              <label class="fam-label">
+              <label class="fam-label fam-row">
                 <span data-say="opponent"></span>
                 <select id="opponent" class="fam-field" data-testid="opponent">
                   <option value="friend" data-say="friend"></option>
@@ -30,7 +32,7 @@
                 </select>
               </label>
             </div>
-            <div class="row buttons" data-help-en="New game starts again. Undo takes back a move. Pass gives up your turn where the rules allow it. Random move plays a random move for you." data-help-ja="「新しいゲーム」で最初からやり直します。「一手戻す」で一手戻します。「パス」は、ルールで許されるときに番を譲ります。「ランダムに打つ」は、あなたの代わりにランダムな手を打ちます。">
+            <div class="fam-row buttons" data-help-en="New game starts again. Undo takes back a move. Pass gives up your turn where the rules allow it. Random move plays a random move for you." data-help-ja="「新しいゲーム」で最初からやり直します。「一手戻す」で一手戻します。「パス」は、ルールで許されるときに番を譲ります。「ランダムに打つ」は、あなたの代わりにランダムな手を打ちます。">
               <button id="new" type="button" class="fam-button" data-primary="true" data-say="newGame" data-testid="new"></button>
               <button id="undo" type="button" class="fam-button" data-say="undo" data-testid="undo"></button>
               <button id="pass" type="button" class="fam-button" data-say="pass" data-testid="pass"></button>
@@ -44,7 +46,7 @@
           </div>
         </section>
 
-        <section class="play fam-felt" aria-label="Board">
+        <section class="play fam-felt" data-say-label="board">
           <p id="status" class="status" role="status" aria-live="polite" data-testid="status"></p>
           <div id="board" class="board" data-testid="board"></div>
           <p id="score" class="score" data-testid="score"></p>
@@ -57,10 +59,19 @@
           </div>
         </section>
       </div>
-      <!-- family:unreviewed -->
+      <!--tab:how-->
+      <div class="fam-row" id="rule-games" role="group" data-say-label="game"></div>
+      <section aria-labelledby="rule-name" aria-live="polite">
+        <h2 id="rule-name"></h2>
+        <p id="rule-goal" hidden></p>
+        <p id="rule-detail"></p>
+        <p id="rule-controls"></p>
+      </section>
+      <!--tab:use-->
       <section class="more" aria-labelledby="embed-title">
         <h2 id="embed-title" data-say="embedTitle">Put it in your page</h2>
         <p data-say="embedText"></p>
+        <a href="builder.html" class="fam-button" data-say="builderTitle"></a>
         <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
           <div slot="options" class="embed-options" id="embed-options">
             <div class="fam-row">
@@ -89,7 +100,8 @@
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->

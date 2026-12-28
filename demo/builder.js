@@ -8,12 +8,13 @@ import { FAMILY_EMBED_BUILDER_WORDS, familyEmbedBuilder } from "./family-embed-b
 const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
+    builderTitle: "Embed builder",
     pageDocs: "Docs",
     pageApi: "API",
     pitch: "Choose a board game and moves, preview a position and copy its embed code.",
     name: "Narabe means arranging in Japanese.",
-    nameLink: "About the name",
     foot: "The setup is in the link. No personal data is stored.",
+    nameLink: "About the name",
     toGallery: "The board games",
     makerBoard: "A board position",
     makerBoardSays: "Show the native board and step through a JSON move record.",
@@ -22,12 +23,13 @@ const words = {
   },
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
+    builderTitle: "埋め込みコードの作成",
     pageDocs: "ドキュメント",
     pageApi: "API",
     pitch: "ゲームと棋譜を選び、局面のプレビューを確認して、ページに埋め込むコードをコピーできます。",
     name: "「並べ」は物を並べることを表す言葉です。",
-    nameLink: "名前について",
     foot: "設定はリンクに入ります。個人情報は保存しません。",
+    nameLink: "名前について",
     toGallery: "ボードゲームの一覧",
     makerBoard: "盤面",
     makerBoardSays: "盤面を表示し、JSON形式の棋譜を1手ずつ確認できます。",
@@ -243,8 +245,9 @@ mounted = builder.mount({
 });
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  for (const link of document.querySelectorAll('[data-say="pageDocs"]')) {
+    link.setAttribute("href", href);
+  }
 }
 docsLink();

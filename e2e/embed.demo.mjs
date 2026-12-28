@@ -6,6 +6,9 @@ import { serveSite } from "./site.mjs";
 
 async function open(page, address) {
   const errors = await serveSite(page, test.info().project.use.baseURL);
+  await page.route("https://johnmorrisdotca.github.io/kazoku-ui/cards/**", (route) =>
+    route.fulfill({ body: '<svg xmlns="http://www.w3.org/2000/svg" />', contentType: "image/svg+xml" }),
+  );
   await page.goto(address);
   return errors;
 }
@@ -14,8 +17,18 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
 
 test("the page says what it is, has a way home and a credit line", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
-  await expect(page.locator("kazoku-page-header")).toContainText("Board games on one screen");
-  await expect(page.locator("kazoku-page-credits")).toContainText("drawn by the package itself");
+  await expect(page.locator('header .intro [data-say="pitch"]')).toContainText("Board games on one screen");
+  await expect(page.locator("footer .fam-notes")).toContainText("drawn by the package itself");
+  await expect(page.locator("footer .fam-kinds a[aria-current='page']")).toHaveText("Narabe");
+  expect(errors).toEqual([]);
+});
+
+test("an embed link opens Use and keeps the game in the address", async ({ page }) => {
+  const errors = await open(page, "/?game=go&lang=en#embed-panel");
+  await expect(page.locator('[data-family-tabs] [aria-controls="use"]')).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByTestId("embed-panel")).toBeVisible();
+  await page.locator('[data-family-tabs] [aria-controls="play"]').click();
+  await expect(page.getByTestId("game")).toHaveValue("go");
   expect(errors).toEqual([]);
 });
 
@@ -34,6 +47,7 @@ test("the embed page draws what its address says, with the credit line, and fits
 
 test("Put it in your page: the choices reach the code, the picture and the embed page", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
+  await page.locator('[data-family-tabs] [aria-controls="use"]').click();
   const panel = page.getByTestId("embed-panel");
   await panel.scrollIntoViewIfNeeded();
   const code = panel.locator('[part="code"]');
@@ -55,6 +69,7 @@ test("Put it in your page: the choices reach the code, the picture and the embed
 
 test("Put it in your page: every game has a few moves to show", async ({ page }) => {
   const errors = await open(page, "/?lang=en");
+  await page.locator('[data-family-tabs] [aria-controls="use"]').click();
   await page.getByTestId("embed-panel").scrollIntoViewIfNeeded();
   const games = await page
     .getByTestId("embed-game")

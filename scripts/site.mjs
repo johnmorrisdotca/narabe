@@ -1,6 +1,4 @@
-// Builds the static demo for GitHub Pages into ./site: the table's page and the API reference, each put together
-// from Kazoku UI's shared header, footer and stylesheet
-// and this package's own pages, the two stylesheets, and the compiled library.
+// Builds the demo and embed pages. The docs build supplies the API reference.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import process from "node:process";
 
@@ -13,96 +11,39 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
-import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { pageCreditsHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { apiBody } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "narabe";
 const ALT =
   "Narabe: three games in progress on its boards, Go on nine by nine, the star of Chinese Checkers and the rhombus of Hex.";
 const icon = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dcb67a'/%3E%3Ccircle cx='11' cy='16' r='7' fill='%231d1b19'/%3E%3Ccircle cx='22' cy='16' r='7' fill='%23fbfaf6' stroke='%231d1b19'/%3E%3C/svg%3E`;
-const HEADER = {
-  en: {
-    name: "Narabe 並べ",
-    what: "Board games on one screen",
-    description: "Play fifty-two abstract board games, drawn and judged by one rules engine.",
-  },
-  ja: {
-    name: "並べ Narabe",
-    what: "ひとつの画面で遊ぶボードゲーム",
-    description: "52種類の盤上ゲームを、ひとつのルールエンジンで遊べます。",
-  },
-};
-const BUILDER_HEADER = {
-  en: {
-    name: "Narabe 並べ",
-    what: "Embed builder",
-    description: "Choose a board game and moves, preview a position and copy its embed code.",
-  },
-  ja: {
-    name: "並べ Narabe",
-    what: "埋め込みコードの作成",
-    description: "ゲームと棋譜を選び、局面のプレビューを確認して、ページに埋め込むコードをコピーできます。",
-  },
-};
-const API_HEADER = {
-  en: {
-    name: "Narabe 並べ",
-    what: "API reference",
-    description: "Every export of the Narabe package, with its signature and its documentation.",
-  },
-  ja: {
-    name: "並べ Narabe",
-    what: "API リファレンス",
-    description: "Narabe パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-  },
-};
-const credits = () =>
-  pageCreditsHtml(
-    {
-      en: ["Boards and stones are drawn by the package itself (MIT)."],
-      ja: ["盤と石は、このパッケージ（MIT）が描いています。"],
-    },
-    { href: "https://github.com/johnmorrisdotca/narabe/blob/main/LICENSE" },
-  );
-const frame = ({ title, description, links, body, scripts }) => `<!doctype html>
-<html lang="en">
-  <head>
-    ${familyHead({ id, title, description, ogTitle: "Narabe 並べ — Board game rules engine: gomoku, Reversi, Go, checkers", ogDescription: "Pick any of fifty-two abstract board games and play it on one screen, on one rules engine." })}
-    <link rel="icon" href="${icon}" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="narabe.css" />
-  </head>
-  <body>
-    <main>
-      ${familyHeader({ id, links })}
-      ${pageHeaderHtml(API_HEADER)}
-${body}
-      ${credits()}
-      ${familyFooter({ id })}
-    </main>
-    <script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="page-frame.js"></script>
-    ${scripts}
-  </body>
-</html>
-`;
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const cards = process.env.FAMILY_CARDS;
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href, cards });
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 for (const file of ["narabe.css", "page.js", "games.js"]) cpSync(`demo/${file}`, `site/${file}`);
-// The demo, builder and generated docs all read this palette. Dark mode keeps the family's muted colour.
-writeFileSync("site/family.css", `${readFileSync(familyCssPath(), "utf8").trimEnd()}\n\n:root { --muted: #62675f; }\n`);
+// Keep the footer links at the same touch height on the demo and the docs.
+writeFileSync(
+  "site/family.css",
+  `${readFileSync(familyCssPath(), "utf8").trimEnd()}
+
+.fam-foot .fam-kinds li a { min-height: var(--control-height); }
+`,
+);
 cpSync("dist", "site/dist", { recursive: true });
 
 // The pages are demo/index.html, demo/builder.html and demo/embed/index.html; each <!-- family:key --> and <!--frame:key-->
 // in them is replaced by the text below.
 const filled = (file, parts, frameParts) =>
   readFileSync(`demo/${file}`, "utf8")
-    .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (_match, key) => parts[key])
+    .replace(/<!-- ?family:([A-Za-z]+) ?-->/g, (match, key) => parts[key] ?? match)
     .replace(/<!--frame:([a-z]+)-->/g, (_match, key) => frameParts[key]);
 const parts = {
   head: familyHead({
@@ -115,6 +56,8 @@ const parts = {
   }),
   thumbnail: thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT }),
   icon,
+  styles: `<link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="narabe.css" />`,
   header: familyHeader({
     id,
     links: [
@@ -123,38 +66,14 @@ const parts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: `<script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>
     <script type="module" src="embed-panel.js"></script>`,
 };
-writeFileSync("site/index.html", filled("index.html", parts, { header: pageHeaderHtml(HEADER), credits: credits() }));
-// The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
+const page = withFamilyTabs(filled("index.html", parts, {}), { id, api: "api.html", cards });
+writeFileSync("site/index.html", page);
 publishThumbnails(".", "site");
-
-const api = apiBody();
-writeFileSync(
-  "site/api.html",
-  frame({
-    title: "Narabe API reference: every export, with its signature",
-    description:
-      "The API reference of the Narabe package: every export of every entry point, with its signature and its documentation, made from the source.",
-    links: [{ href: "./", say: "pageBack" }],
-    body: `      ${api.html}\n      ${familyUnreviewed({ id })}`,
-    scripts: `<script type="module">
-      const words = (pitch, back, name, nameLink, foot) => ({ pitch, pageBack: back, name, nameLink, foot });
-      familyLanguage({
-        id: "narabe",
-        words: {
-          en: words("Every export of every entry point, with its signature and its doc comment.", "The games", "Narabe is Japanese for “line them up”: the verb in gomoku-narabe, five in a row.", "About the name", "Made by John Morris for Itsutsu."),
-          ja: words("すべてのエントリポイントのすべてのエクスポートを、シグネチャとドキュメントコメントつきで載せています。", "ゲーム", "「並べ」は、五目並べの「並べ」。石を並べる、という意味です。", "名前について", "John Morris が Itsutsu のために作りました。"),
-        },
-      });
-    </script>`,
-  }),
-);
-console.log(`site/ is ready (${api.total} exports in api.html): serve it, or let the Pages workflow publish it.`);
 
 writeFileSync(
   "site/family-embed-builder.js",
@@ -166,7 +85,7 @@ const builderParts = {
     title: "Narabe · build a board position embed",
     description: "Choose a game and moves, preview the board and copy its embed code.",
   }),
-  builderHeader: familyHeader({
+  header: familyHeader({
     id,
     links: [
       { href: "./", say: "toGallery" },
@@ -174,15 +93,13 @@ const builderParts = {
       { href: "api.html", say: "pageApi" },
     ],
   }),
-  unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  unreviewed: parts.unreviewed,
   script: `<script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>`,
+    <script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync(
   "site/builder.html",
-  filled("builder.html", builderParts, { header: pageHeaderHtml(BUILDER_HEADER), credits: credits() }),
+  filled("builder.html", builderParts, { header: builderParts.header, credits: footer }),
 );
 cpSync("demo/embed", "site/embed", { recursive: true });
 const embedCredits = pageCreditsHtml(
@@ -193,7 +110,7 @@ const embedCredits = pageCreditsHtml(
   { href: "https://johnmorrisdotca.github.io/narabe/", embed: true },
 );
 writeFileSync("site/embed/index.html", filled("embed/index.html", {}, { credits: embedCredits }));
-for (const file of ["builder.js", "builder.css", "games.js"]) cpSync(`demo/${file}`, `site/${file}`);
+for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
 
 const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
 await bundle({
