@@ -46,7 +46,9 @@ test("the builder keeps its board, 15 choices, nine tabs and three buttons", asy
   ]);
   await expect(panel.locator('[part="copy"]')).toHaveText("Copy code");
   await expect(panel.locator('button[slot="actions"]')).toHaveText(["Copy a link to this position", "Start again"]);
-  await expect(panel.locator('[part="note"]')).toContainText("differ from the defaults");
+  await expect(panel.locator('[part="note"]')).toHaveText(
+    "The code includes the game, size and choices that differ from the defaults.",
+  );
   await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /^embed\/\?game=freestyle&moves=/);
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("Narabe package (MIT)");
@@ -60,7 +62,45 @@ test("the builder keeps its board, 15 choices, nine tabs and three buttons", asy
   expect(errors).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= globalThis.innerWidth)).toBe(true);
 });
-test("the builder copies the current code and link, restores the tab and starts again", async ({ page }) => {
+test("Open uses the same board language as the iframe", async ({ page }) => {
+  await serve(page);
+  await page.goto("/builder.html?lang=ja");
+  const panel = page.getByTestId("bld-embed");
+  const open = panel.locator('[part="open"]');
+  const code = panel.locator('[part="code"]');
+  await panel.locator('button[data-kind="iframe"]').click();
+  await page.locator('#opt-lang [data-value=""]').click();
+  await expect(open).toHaveAttribute("href", /&lang=ja$/);
+  const address = (await open.getAttribute("href")).replaceAll("&", "&amp;");
+  await expect(code).toContainText(`src="https://johnmorrisdotca.github.io/narabe/${address}"`);
+  await page.locator('#opt-lang [data-value="fr"]').click();
+  await expect(open).toHaveAttribute("href", /&lang=fr$/);
+  await expect(code).toContainText('&amp;lang=fr"');
+});
+test("a pending invalid record leaves the clipboard alone", async ({ page }) => {
+  await serve(page);
+  await page.goto("/builder.html?lang=en");
+  const copy = page.getByTestId("bld-embed").locator('[part="copy"]');
+  await expect(copy).toBeEnabled();
+  await copy.evaluate((button) => {
+    globalThis.copied = "keep this";
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          globalThis.copied = text;
+        },
+      },
+    });
+    const field = document.getElementById("opt-moves");
+    field.value = "bad";
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    button.click();
+  });
+  await expect(copy).toBeDisabled();
+  expect(await page.evaluate(() => globalThis.copied)).toBe("keep this");
+  await expect(page.getByTestId("bld-embed").getByRole("status")).toHaveText("");
+});
+test("the builder copies the current code and link, restores the tab and starts again", async ({ page, context }) => {
   await serve(page);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
@@ -77,6 +117,7 @@ test("the builder copies the current code and link, restores the tab and starts 
   const copy = panel.locator('[part="copy"]');
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(copy).toHaveText("コードをコピー");
+  await expect(panel.locator('[part="note"]')).toHaveText("コードには、ゲームと表示の大きさ、初期値と異なる設定が入ります。");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("Narabe パッケージ");
   await panel.locator('button[data-kind="url"]').click();
@@ -85,11 +126,18 @@ test("the builder copies the current code and link, restores the tab and starts 
   await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /size=large/);
   await copy.click();
   await expect.poll(() => page.evaluate(() => globalThis.copied)).toBe(await code.textContent());
+  await page.evaluate(() => globalThis.history.replaceState(null, "", "#make=board"));
   await panel.getByTestId("bld-link").click();
   await expect.poll(() => page.evaluate(() => globalThis.copied)).toBe(page.url());
-  await page.reload();
-  await expect(panel.locator('button[data-kind="url"]')).toHaveAttribute("aria-selected", "true");
-  await expect(code).toContainText("size=large");
+  const link = await page.evaluate(() => globalThis.copied);
+  const fresh = await context.newPage();
+  await serve(fresh);
+  await fresh.goto(link);
+  const restored = fresh.getByTestId("bld-embed");
+  await expect(restored.locator('button[data-kind="url"]')).toHaveAttribute("aria-selected", "true");
+  await expect(fresh.locator('#opt-size [data-value="large"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(restored.locator('[part="code"]')).toContainText("size=large");
+  await fresh.close();
   await panel.getByTestId("bld-reset").click();
   await expect(code).toContainText("size=medium");
   await page.locator("#opt-moves").fill("bad");

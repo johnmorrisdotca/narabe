@@ -10,6 +10,10 @@ All notable changes to this project are written here. The format follows
 
 - The embed builder keeps all nine tabs and puts Copy code, Copy a link and Start again together. You can open the embed page with your choices and read the docs in the same language. Game rules and results stay the same. / 埋め込みビルダーでは、9つのタブをそのままに、「コードをコピー」「この局面へのリンクをコピー」「最初からやり直す」を一か所にまとめました。選んだ設定で埋め込みページを開いたり、同じ言語でドキュメントを読んだりできます。ゲームのルールと結果は変わりません。
 
+### Fixed
+
+- Copy code leaves the clipboard alone when the move record is invalid. Open uses the page language when the board language is blank. On the home page, Open uses the chosen width. / 棋譜に誤りがあるときに「コードをコピー」を押しても、クリップボードの内容は変わりません。盤面の言語を指定しない場合は、ページと同じ言語で開きます。ホームページでは、選んだ幅で盤面を開きます。
+
 ## [1.6.2] - 2026-12-28
 
 ### Added

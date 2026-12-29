@@ -64,6 +64,9 @@ test("Put it in your page: the choices reach the code, the picture and the embed
   await expect(panel.locator('[part="credits"]')).toContainText("Narabe");
   const code = panel.locator('[part="code"]');
   await expect(code).toContainText('game="freestyle"');
+  await panel.locator('[part="size-button"][data-size="640"]').click();
+  await expect(code).toContainText('width="640"');
+  await expect(panel.locator('[part="open"]')).toHaveAttribute("href", /&width=640&/);
   await expect(panel.locator("narabe-board .nb-step")).toHaveText("Step 3 of 3");
   await page.getByTestId("embed-game").selectOption("reversi");
   await expect(code).toContainText('game="reversi"');

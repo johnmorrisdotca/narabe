@@ -20,6 +20,7 @@ const words = {
     makerBoard: "A board position",
     makerBoardSays: "Show the native board and step through a JSON move record.",
     copyLink: "Copy a link to this position",
+    onlyDifferent: "The code includes the game, size and choices that differ from the defaults.",
     badMoves: "Use a JSON array of board moves.",
   },
   ja: {
@@ -35,6 +36,7 @@ const words = {
     makerBoard: "盤面",
     makerBoardSays: "盤面を表示し、JSON形式の棋譜を1手ずつ確認できます。",
     copyLink: "この局面へのリンクをコピー",
+    onlyDifferent: "コードには、ゲームと表示の大きさ、初期値と異なる設定が入ります。",
     badMoves: "盤面の手をJSONの配列で指定してください。",
   },
 };
@@ -162,6 +164,7 @@ for (const name of ["state", "settings", "choices", "clocked", "draw", "onChange
   leftOut[`mount.${name}`] = "Structured host state, native engine/drawing options and callbacks belong to options.";
 let mounted;
 const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
 const page = globalThis.familyLanguage({
   id: "narabe",
   words,
@@ -203,6 +206,9 @@ const builder = familyEmbedBuilder({
     return undefined;
   },
 });
+const embedAddress = builder.embedAddress;
+builder.embedAddress = (list, settings, maker) =>
+  embedAddress(list, { ...settings, lang: settings.lang ?? page.lang }, maker);
 builder.validateCoverage({
   board: NarabeBoard.observedAttributes,
   mount: NARABE_EMBED_OPTION_KEYS,
@@ -226,7 +232,7 @@ mounted = builder.mount({
   renderPreview: ({ stage, attrs, settings, note, say }) => {
     const invalid = parseEmbedMoves(settings.moves ?? null) === null;
     panel.toggleAttribute("data-invalid", invalid);
-    panel.shadowRoot.querySelector('[part="copy"]').disabled = invalid;
+    copy.disabled = invalid;
     if (invalid) {
       note.textContent = say("badMoves");
       return {
@@ -249,6 +255,15 @@ mounted = builder.mount({
     };
   },
 });
+
+// The builder can disable Copy during the capture phase of the same click.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
+  },
+  true,
+);
 
 function docsLink() {
   const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";

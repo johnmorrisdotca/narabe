@@ -88,13 +88,17 @@ function preview() {
   return board;
 }
 
+function refreshOpen() {
+  panel.openHref = embedAddress({ ...now(), size: panel.size }, "");
+}
+
 function refresh() {
   panel.setAttribute("lang", lang());
   for (const button of options.querySelectorAll('[data-choice="position"] button'))
     button.setAttribute("aria-pressed", String(button.dataset.value === choices.position));
   for (const button of options.querySelectorAll("[data-toggle]"))
     button.setAttribute("aria-pressed", String(choices[button.dataset.toggle]));
-  panel.openHref = embedAddress({ ...now(), size: panel.size }, "");
+  refreshOpen();
   panel.update();
 }
 
@@ -115,6 +119,9 @@ for (const button of options.querySelectorAll("[data-toggle]"))
     refresh();
   });
 
+panel.addEventListener("kazoku-embedchange", (event) => {
+  if (event.detail.reason === "size") refreshOpen();
+});
 panel.generate = ({ kind, size, preview: picture }) => snippet(kind, { ...now(), size }, picture ? "" : undefined);
 panel.preview = ({ kind }) => (kind === "iframe" ? undefined : preview());
 panel.credits = () =>
