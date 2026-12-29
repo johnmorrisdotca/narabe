@@ -1,3 +1,4 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { NARABE_DRAW_OPTION_KEYS, NARABE_EMBED_OPTION_KEYS, NarabeBoard, parseEmbedMoves } from "./dist/element.js";
 import { ALL_BOARD_SIZES, RULE_VARIANT_LIST } from "./dist/index.js";
 import { NARABE_VERSION } from "./dist/version.js";
@@ -160,6 +161,7 @@ const leftOut = { "draw.selected": "Selected-piece coordinates belong to host dr
 for (const name of ["state", "settings", "choices", "clocked", "draw", "onChange"])
   leftOut[`mount.${name}`] = "Structured host state, native engine/drawing options and callbacks belong to options.";
 let mounted;
+const panel = document.getElementById("bld-embed");
 const page = globalThis.familyLanguage({
   id: "narabe",
   words,
@@ -177,6 +179,7 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/narabe/",
   title: "Narabe · board position",
   titleJa: "盤面の埋め込み",
+  credits: ({ lang }) => (lang === "ja" ? "Narabe パッケージ（MIT）の盤面です。" : "A board from the Narabe package (MIT)."),
   options,
   leftOut,
   groups: { board: { en: "The position", ja: "局面の設定" } },
@@ -221,7 +224,10 @@ mounted = builder.mount({
     },
   },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
-    if (parseEmbedMoves(settings.moves ?? null) === null) {
+    const invalid = parseEmbedMoves(settings.moves ?? null) === null;
+    panel.toggleAttribute("data-invalid", invalid);
+    panel.shadowRoot.querySelector('[part="copy"]').disabled = invalid;
+    if (invalid) {
       note.textContent = say("badMoves");
       return {
         destroy() {
@@ -246,6 +252,7 @@ mounted = builder.mount({
 
 function docsLink() {
   const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  panel.setAttribute("docs-href", href);
   for (const link of document.querySelectorAll('[data-say="pageDocs"]')) {
     link.setAttribute("href", href);
   }

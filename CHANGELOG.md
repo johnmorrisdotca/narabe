@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The embed builder keeps all nine tabs and puts Copy code, Copy a link and Start again together. You can open the embed page with your choices and read the docs in the same language. Game rules and results stay the same. / 埋め込みビルダーでは、9つのタブをそのままに、「コードをコピー」「この局面へのリンクをコピー」「最初からやり直す」を一か所にまとめました。選んだ設定で埋め込みページを開いたり、同じ言語でドキュメントを読んだりできます。ゲームのルールと結果は変わりません。
+
 ## [1.6.2] - 2026-12-28
 
 ### Added
