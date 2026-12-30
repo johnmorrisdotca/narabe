@@ -96,6 +96,6 @@ describe("narabe-board", () => {
     board.seed = 7;
     expect(board.state?.settings).toMatchObject({ size: 9, seed: 7 });
     expect(board.querySelector(".nb-step")?.textContent).toBe("0手中0手目");
-    expect(board.querySelector('input[type="range"]')?.getAttribute("aria-label")).toBe("棋譜の手順");
+    expect(board.querySelector('input[type="range"]')?.getAttribute("aria-label")).toBe("棋譜の手数");
   });
 });

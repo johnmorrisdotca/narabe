@@ -17,7 +17,7 @@ const REPLAY_WORDS = {
     position: "盤面、{at}手目",
     previous: "前の局面",
     next: "次の局面",
-    slider: "棋譜の手順",
+    slider: "棋譜の手数",
     step: "{of}手中{at}手目",
   },
   fr: {

@@ -36,7 +36,7 @@ const words = {
     makerBoard: "盤面",
     makerBoardSays: "盤面を表示し、JSON形式の棋譜を1手ずつ確認できます。",
     copyLink: "この局面へのリンクをコピー",
-    onlyDifferent: "コードには、ゲームと表示の大きさ、初期値と異なる設定が入ります。",
+    onlyDifferent: "コードには、ゲーム、表示の大きさと、初期値と異なる設定が入ります。",
     badMoves: "盤面の手をJSONの配列で指定してください。",
   },
 };
@@ -103,7 +103,7 @@ const options = [
     "step",
     "number",
     ["Replay step", "A position index; leave blank for the last position."],
-    ["棋譜の手順", "局面の番号です。空欄では最後の局面を表示します。"],
+    ["棋譜の手数", "局面の番号です。空欄では最後の局面を表示します。"],
     { range: { min: 0, max: 1000, step: 1 } },
   ),
   ...["last-move", "winning-line", "forbidden", "legal", "controls"].map((id, at) =>

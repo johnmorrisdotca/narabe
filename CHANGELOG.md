@@ -14,7 +14,7 @@ All notable changes to this project are written here. The format follows
 
 ### Fixed
 
-- Copy code leaves the clipboard alone when the move record is invalid. Open uses the page language when the board language is blank. On the home page, Open uses the chosen width. / 棋譜に誤りがあるときに「コードをコピー」を押しても、クリップボードの内容は変わりません。盤面の言語を指定しない場合は、ページと同じ言語で開きます。ホームページでは、選んだ幅で盤面を開きます。
+- Copy code leaves the clipboard alone when the move record is invalid. Open uses the page language when the board language is blank. On the home page, Open uses the chosen width. / 棋譜に誤りがあるときに「コードをコピー」を押しても、クリップボードの内容は変わりません。盤面の言語を指定しない場合、「埋め込みページを開く」はページと同じ言語で開きます。トップページの「埋め込みページを開く」では、選んだ幅で開きます。
 
 ## [1.6.2] - 2026-12-28
 

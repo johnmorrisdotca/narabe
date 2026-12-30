@@ -117,7 +117,7 @@ test("the builder copies the current code and link, restores the tab and starts 
   const copy = panel.locator('[part="copy"]');
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(copy).toHaveText("コードをコピー");
-  await expect(panel.locator('[part="note"]')).toHaveText("コードには、ゲームと表示の大きさ、初期値と異なる設定が入ります。");
+  await expect(panel.locator('[part="note"]')).toHaveText("コードには、ゲーム、表示の大きさと、初期値と異なる設定が入ります。");
   await expect(panel.locator('[part="docs"]')).toHaveAttribute("href", "docs/ja/index.html");
   await expect(panel.locator('[part="credits"]')).toContainText("Narabe パッケージ");
   await panel.locator('button[data-kind="url"]').click();
