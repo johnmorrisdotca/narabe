@@ -6,6 +6,16 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-29
+
+### Changed
+
+- The embed builder keeps all nine tabs and puts Copy code, Copy a link and Start again together. You can open the embed page with your choices and read the docs in the same language. Game rules and results stay the same. / 埋め込みビルダーでは、9つのタブをそのままに、「コードをコピー」「この局面へのリンクをコピー」「最初からやり直す」を一か所にまとめました。選んだ設定で埋め込みページを開いたり、同じ言語でドキュメントを読んだりできます。ゲームのルールと結果は変わりません。
+
+### Fixed
+
+- Copy code leaves the clipboard alone when the move record is invalid. Open uses the page language when the board language is blank. On the home page, Open uses the chosen width. / 棋譜に誤りがあるときに「コードをコピー」を押しても、クリップボードの内容は変わりません。盤面の言語を指定しない場合、「埋め込みページを開く」はページと同じ言語で開きます。トップページの「埋め込みページを開く」では、選んだ幅で開きます。
+
 ## [1.6.2] - 2026-12-28
 
 ### Added
@@ -174,7 +184,8 @@ Nothing about play changed: every rule, every legal move and every result is exa
   measures whether a head start settles a game, and the source and its tests
   ship in the package beside the build.
 
-[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.2...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/narabe/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.2...v1.7.0
 [1.6.2]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/johnmorrisdotca/narabe/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/johnmorrisdotca/narabe/compare/v1.5.1...v1.6.0

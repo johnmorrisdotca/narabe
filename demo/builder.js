@@ -1,3 +1,4 @@
+import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
 import { NARABE_DRAW_OPTION_KEYS, NARABE_EMBED_OPTION_KEYS, NarabeBoard, parseEmbedMoves } from "./dist/element.js";
 import { ALL_BOARD_SIZES, RULE_VARIANT_LIST } from "./dist/index.js";
 import { NARABE_VERSION } from "./dist/version.js";
@@ -19,6 +20,7 @@ const words = {
     makerBoard: "A board position",
     makerBoardSays: "Show the native board and step through a JSON move record.",
     copyLink: "Copy a link to this position",
+    onlyDifferent: "The code includes the game, size and choices that differ from the defaults.",
     badMoves: "Use a JSON array of board moves.",
   },
   ja: {
@@ -34,6 +36,7 @@ const words = {
     makerBoard: "盤面",
     makerBoardSays: "盤面を表示し、JSON形式の棋譜を1手ずつ確認できます。",
     copyLink: "この局面へのリンクをコピー",
+    onlyDifferent: "コードには、ゲーム、表示の大きさと、初期値と異なる設定が入ります。",
     badMoves: "盤面の手をJSONの配列で指定してください。",
   },
 };
@@ -100,7 +103,7 @@ const options = [
     "step",
     "number",
     ["Replay step", "A position index; leave blank for the last position."],
-    ["棋譜の手順", "局面の番号です。空欄では最後の局面を表示します。"],
+    ["棋譜の手数", "局面の番号です。空欄では最後の局面を表示します。"],
     { range: { min: 0, max: 1000, step: 1 } },
   ),
   ...["last-move", "winning-line", "forbidden", "legal", "controls"].map((id, at) =>
@@ -160,6 +163,8 @@ const leftOut = { "draw.selected": "Selected-piece coordinates belong to host dr
 for (const name of ["state", "settings", "choices", "clocked", "draw", "onChange"])
   leftOut[`mount.${name}`] = "Structured host state, native engine/drawing options and callbacks belong to options.";
 let mounted;
+const panel = document.getElementById("bld-embed");
+const copy = panel.shadowRoot.querySelector('[part="copy"]');
 const page = globalThis.familyLanguage({
   id: "narabe",
   words,
@@ -177,6 +182,8 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/narabe/",
   title: "Narabe · board position",
   titleJa: "盤面の埋め込み",
+  credits: ({ lang }) =>
+    lang === "ja" ? "Narabe パッケージ（MIT）の盤面です。" : "A board from the Narabe package (MIT).",
   options,
   leftOut,
   groups: { board: { en: "The position", ja: "局面の設定" } },
@@ -200,6 +207,9 @@ const builder = familyEmbedBuilder({
     return undefined;
   },
 });
+const embedAddress = builder.embedAddress;
+builder.embedAddress = (list, settings, maker) =>
+  embedAddress(list, { ...settings, lang: settings.lang ?? page.lang }, maker);
 builder.validateCoverage({
   board: NarabeBoard.observedAttributes,
   mount: NARABE_EMBED_OPTION_KEYS,
@@ -221,7 +231,10 @@ mounted = builder.mount({
     },
   },
   renderPreview: ({ stage, attrs, settings, note, say }) => {
-    if (parseEmbedMoves(settings.moves ?? null) === null) {
+    const invalid = parseEmbedMoves(settings.moves ?? null) === null;
+    panel.toggleAttribute("data-invalid", invalid);
+    copy.disabled = invalid;
+    if (invalid) {
       note.textContent = say("badMoves");
       return {
         destroy() {
@@ -244,8 +257,18 @@ mounted = builder.mount({
   },
 });
 
+// The builder can disable Copy during the capture phase of the same click.
+panel.addEventListener(
+  "click",
+  (event) => {
+    if (copy.disabled && event.composedPath().includes(copy)) event.stopPropagation();
+  },
+  true,
+);
+
 function docsLink() {
   const href = page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  panel.setAttribute("docs-href", href);
   for (const link of document.querySelectorAll('[data-say="pageDocs"]')) {
     link.setAttribute("href", href);
   }

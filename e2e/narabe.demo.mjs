@@ -311,9 +311,12 @@ for (const path of ["/", "/builder.html"]) {
     const docs = await pageLink(page, '[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
+    const panelDocs = page.locator('#bld-embed [part="docs"]');
+    if (path === "/builder.html") await expect(panelDocs).toHaveAttribute("href", "docs/ja/index.html");
     await page.keyboard.press("Escape");
     await speak(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
+    if (path === "/builder.html") await expect(panelDocs).toHaveAttribute("href", "docs/index.html");
     await speak(page, "ja");
     await tap(page, await pageLink(page, '[data-say="pageDocs"]'));
     await expect(page).toHaveURL("/docs/ja/index.html");

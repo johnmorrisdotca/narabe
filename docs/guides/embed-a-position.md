@@ -5,6 +5,12 @@ order: 6
 description: Embed a board as an element, an iframe or a module, and keep attributes and structured options apart.
 ---
 
+## Copy a position from the builder
+
+Open the [embed builder](https://johnmorrisdotca.github.io/narabe/builder.html). Choose a game and paste a JSON array of moves. Leave the replay step blank to show the last position. Check the board in the preview.
+
+Choose a tab and select **Copy code**. The nine tabs are Custom element, iframe, ES module, React 19, Vue, Svelte, Angular, Plain HTML and iframe URL. Use **Open the embed page** to see the position on its own. **Copy a link to this position** saves your choices and the selected tab in a link to the builder. **Start again** restores the sample position.
+
 ## Mount the native element
 
 ```ts no-run
@@ -18,7 +24,7 @@ document.body.append(board);
 console.log(board.state?.moves.length);
 ```
 
-The registration entry `@johnmorrisdotca/narabe/element/define` defines the default tag as a side effect. Before mounting or on invalid input, state can be null. Use the builder to copy native element, iframe, module or framework recipes.
+The registration entry `@johnmorrisdotca/narabe/element/define` defines the default tag as a side effect. Before mounting or on invalid input, state can be null.
 
 ## Reflect simple values and pass structured options
 

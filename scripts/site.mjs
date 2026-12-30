@@ -110,9 +110,14 @@ const embedCredits = pageCreditsHtml(
   { href: "https://johnmorrisdotca.github.io/narabe/", embed: true },
 );
 writeFileSync("site/embed/index.html", filled("embed/index.html", {}, { credits: embedCredits }));
-for (const file of ["builder.js", "builder.css"]) cpSync(`demo/${file}`, `site/${file}`);
+cpSync("demo/builder.css", "site/builder.css");
 
 const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  entryPoints: ["demo/builder.js"],
+  outfile: "site/builder.js",
+  external: ["./dist/*", "./games.js", "./family-embed-builder.js"],
+});
 await bundle({
   stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
   outfile: "site/page-frame.js",
