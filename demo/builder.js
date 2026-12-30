@@ -182,7 +182,8 @@ const builder = familyEmbedBuilder({
   site: "https://johnmorrisdotca.github.io/narabe/",
   title: "Narabe · board position",
   titleJa: "盤面の埋め込み",
-  credits: ({ lang }) => (lang === "ja" ? "Narabe パッケージ（MIT）の盤面です。" : "A board from the Narabe package (MIT)."),
+  credits: ({ lang }) =>
+    lang === "ja" ? "Narabe パッケージ（MIT）の盤面です。" : "A board from the Narabe package (MIT).",
   options,
   leftOut,
   groups: { board: { en: "The position", ja: "局面の設定" } },
